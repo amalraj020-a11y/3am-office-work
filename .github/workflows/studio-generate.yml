@@ -1,0 +1,33 @@
+name: Studio - generate next episode (twice a day)
+
+on:
+  schedule:
+    - cron: "30 0 * * *"         # 06:00 IST  -> rendered by ~10:00, published 15:00 IST
+    - cron: "30 12 * * *"        # 18:00 IST  -> rendered by ~22:00, published 03:00 IST
+  workflow_dispatch:
+
+permissions: { contents: write, actions: write }
+concurrency: { group: studio-generate, cancel-in-progress: false }
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Write script (LLM) + independent fact-check
+        id: gen
+        env: { GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}" }
+        run: echo "episode=$(python -m studio.script.generate)" >> "$GITHUB_OUTPUT"
+      - name: Commit episode
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add episodes
+          git commit -m "New episode ${{ steps.gen.outputs.episode }} [skip ci]"
+          git pull --rebase origin main; git push origin main
+      - name: Start 4K render for it
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run studio-render.yml -f episode="${{ steps.gen.outputs.episode }}" -f quality=production

@@ -1,0 +1,127 @@
+name: Studio - render episode (cloud)
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"        # safety net: renders any approved episode that has no video yet
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode id (blank = next approved)", required: false, default: "" }
+      quality: { description: "production or preview", required: false, default: "production" }
+      force:   { description: "Render even if not approved (manual test only; will not publish)", type: boolean, default: false }
+
+permissions: { contents: write }
+concurrency: { group: studio-render, cancel-in-progress: false }
+
+env:
+  STUDIO_WORK: ${{ github.workspace }}/out
+  PIPER_VOICES: ${{ github.workspace }}/.piper-voices
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      episode: ${{ steps.pick.outputs.episode }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - name: System tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+      - run: pip install -r requirements.txt piper-tts
+      - name: Pick episode
+        id: pick
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          EP="${{ inputs.episode }}"
+          if [ -z "$EP" ]; then EP="$(python scripts/next_episode.py render)"; fi
+          if [ -z "$EP" ] && [ "${{ inputs.force }}" = "true" ]; then EP="$(ls episodes | head -1)"; fi
+          echo "episode=$EP" >> "$GITHUB_OUTPUT"
+          [ -n "$EP" ] || echo "::notice::No approved, unpublished episode - nothing to render"
+      - name: Download open-source Piper voices
+        if: steps.pick.outputs.episode != ''
+        run: |
+          mkdir -p "$PIPER_VOICES"
+          python -m piper.download_voices en_US-ryan-medium en_US-lessac-medium --data-dir "$PIPER_VOICES"
+      - name: Prepare (voice, subtitles, audio, shard plan)
+        id: plan
+        if: steps.pick.outputs.episode != ''
+        run: |
+          python -m studio.pipeline prepare "${{ steps.pick.outputs.episode }}" --quality "${{ inputs.quality || 'production' }}"
+          echo "matrix=$(cat out/${{ steps.pick.outputs.episode }}/shards.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.episode != ''
+        with: { name: prep, path: out/, retention-days: 3 }
+
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.episode != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install bpy==5.3.1 numpy
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: out/ }
+      - name: Render shard (Blender Cycles, CPU)
+        run: |
+          for attempt in 1 2 3; do
+            python -m studio.pipeline render "${{ needs.prepare.outputs.episode }}" ${{ matrix.scene }} ${{ matrix.start }} ${{ matrix.end }} --quality "${{ inputs.quality || 'production' }}" && break
+            echo "attempt $attempt failed"; sleep 20
+          done
+          test "$(ls out/${{ needs.prepare.outputs.episode }}/frames | wc -l)" -ge "$(( ${{ matrix.end }} - ${{ matrix.start }} ))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.scene }}-${{ matrix.start }}
+          path: out/${{ needs.prepare.outputs.episode }}/frames
+          retention-days: 2
+
+  finish:
+    needs: [prepare, render]
+    if: needs.prepare.outputs.episode != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - name: System tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt faster-whisper
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: out/ }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "frames-*"
+          path: out/${{ needs.prepare.outputs.episode }}/frames
+          merge-multiple: true
+      - name: Assemble, QA gates, tracker
+        env:
+          QA_WHISPER: "1"
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SHEETS_CLIENT_ID: ${{ secrets.GOOGLE_SHEETS_CLIENT_ID }}
+          GOOGLE_SHEETS_CLIENT_SECRET: ${{ secrets.GOOGLE_SHEETS_CLIENT_SECRET }}
+          GOOGLE_SHEETS_REFRESH_TOKEN: ${{ secrets.GOOGLE_SHEETS_REFRESH_TOKEN }}
+        run: python -m studio.pipeline finish "${{ needs.prepare.outputs.episode }}" --quality "${{ inputs.quality || 'production' }}"
+      - name: Store finished video (GitHub Release = free storage)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          EP="${{ needs.prepare.outputs.episode }}"; D="out/$EP"
+          gh release delete "$EP" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$EP" "$D/final.mp4" "$D/cover.jpg" "$D/quality-report.json" "$D/audio-licence-log.json" "$D/music-research.json" "$D/timeline.json" "$D/subtitles.ass" \
+            --title "$EP" --notes "Rendered $(date -u +%FT%TZ). Run ${{ github.run_id }}." --prerelease
+      - name: Commit state + tracker rows
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add state logs
+          git diff --cached --quiet || { git commit -m "Studio state ${{ needs.prepare.outputs.episode }} [skip ci]"; git pull --rebase origin main; git push origin main; }
+      - name: Temp cleanup
+        if: always()
+        run: rm -rf out/*/frames out/*/clips out/*/lines

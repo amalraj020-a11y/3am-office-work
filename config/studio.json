@@ -1,0 +1,64 @@
+{
+  "timezone": "Asia/Kolkata",
+  "publish_time_ist": "15:00",
+  "video": {
+    "width": 2160,
+    "height": 3840,
+    "fps": 30,
+    "max_seconds": 110,
+    "min_seconds": 20
+  },
+  "render": {
+    "production": {
+      "width": 2160,
+      "height": 3840,
+      "anim_fps": 8,
+      "samples": 14,
+      "denoise": true
+    },
+    "preview": {
+      "width": 270,
+      "height": 480,
+      "anim_fps": 6,
+      "samples": 3,
+      "denoise": false
+    },
+    "fallback_1080p": {
+      "width": 1080,
+      "height": 1920,
+      "anim_fps": 12,
+      "samples": 24,
+      "denoise": true
+    }
+  },
+  "retries": {
+    "max_attempts": 3,
+    "backoff_seconds": [
+      30,
+      120,
+      300
+    ]
+  },
+  "tracking": {
+    "sheet_id_env": "GOOGLE_SHEET_ID",
+    "tab": "Cinematic Video Log",
+    "known_sheet_id_from_amala_yt_repo": "1X0Zkn0JHzXhLUq7aCFdsAopoOephhvAdCT2Y1SgCb3w"
+  },
+  "secrets_required": {
+    "instagram": [
+      "IG_USER_ID",
+      "IG_ACCESS_TOKEN"
+    ],
+    "sheet": [
+      "GOOGLE_SHEETS_CLIENT_ID",
+      "GOOGLE_SHEETS_CLIENT_SECRET",
+      "GOOGLE_SHEETS_REFRESH_TOKEN",
+      "GOOGLE_SHEET_ID"
+    ],
+    "optional_storage": [
+      "AWS_ACCESS_KEY_ID",
+      "AWS_SECRET_ACCESS_KEY",
+      "S3_BUCKET"
+    ]
+  }
+}

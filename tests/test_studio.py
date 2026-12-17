@@ -1,0 +1,218 @@
+import json, os, sys, shutil, tempfile
+from pathlib import Path
+import pytest
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+os.environ["STUDIO_REAL_BACKOFF"] = "0"
+
+
+@pytest.fixture()
+def env(tmp_path, monkeypatch):
+    monkeypatch.setenv("STUDIO_WORK", str(tmp_path / "out"))
+    from studio import core
+    monkeypatch.setattr(core, "ROOT", tmp_path / "root")
+    (tmp_path / "root").mkdir()
+    real = Path(__file__).resolve().parents[1]
+    for d in ("episodes", "config"):
+        (tmp_path / "root" / d).symlink_to(real / d)
+    import studio.tracking.sheet as sh, studio.publish.instagram as ig
+    monkeypatch.setattr(sh, "ROOT", tmp_path / "root"); monkeypatch.setattr(sh, "QUEUE", tmp_path / "root/state/q.jsonl"); monkeypatch.setattr(sh, "CSV", tmp_path / "root/state/log.csv")
+    return tmp_path
+
+
+def test_episode_has_all_required_content():
+    ep = json.loads((Path(__file__).resolve().parents[1] / "episodes/ep01-full-stack-history/episode.json").read_text())
+    assert len(ep["scenes"]) == 8
+    text = " ".join(l["text"] for s in ep["scenes"] for l in s["lines"])
+    for must in ["How was Full Stack Development actually born?", "That's a long story! Do you want to see how it all started?", "Of course!", "Then come with me!"]:
+        assert must in text
+    assert len([l for l in ep["scenes"][5]["lines"]]) == 10          # ten history concepts
+    assert ep["series"] == "CODE THROUGH TIME" and ep["tagline"] == "Every Technology Has a Story."
+    assert "BC" not in text.split()                                 # no false BC-era claim
+
+
+def test_timeline_and_subtitles(env):
+    from studio.voice import build_timeline
+    from studio.compose import subtitles
+    tl = build_timeline.build("ep01-full-stack-history")
+    assert len(tl["scenes"]) == 8 and tl["total_seconds"] > 40
+    for sc in tl["scenes"]:
+        for ln in sc["lines"]:
+            assert 0 <= ln["start"] < ln["end"] <= sc["duration"], (sc["id"], ln["id"])
+    ass = Path(subtitles.build("ep01-full-stack-history")).read_text()
+    assert "CODE\\NTHROUGH TIME" in ass and "Every Technology Has a Story." in ass and "From frontend to backend" in ass
+
+
+def test_state_latch_and_retry(env):
+    from studio.core import State, retry
+    st = State("x"); st.set("publish", "done", media_id="1")
+    assert State("x").get("publish")["media_id"] == "1"
+    calls = []
+    def flaky():
+        calls.append(1)
+        if len(calls) < 3: raise RuntimeError("boom")
+        return "ok"
+    assert retry(flaky, 3, (0,)) == "ok" and len(calls) == 3
+
+
+class FakeSession:
+    def __init__(self, existing=None):
+        self.log, self.existing = [], existing or []
+    def request(self, method, url, params=None, **kw):
+        self.log.append((method, url.split("/v21.0/")[-1], dict(params or {})))
+        class R:
+            status_code = 200; text = ""
+            def __init__(s, j): s.j = j
+            def json(s): return s.j
+        path = url.split("/v21.0/")[-1]
+        if method == "POST" and path.endswith("/media"): return R({"id": "C1", "uri": "https://rupload.example/C1"})
+        if method == "GET" and path == "C1": return R({"status_code": "FINISHED"})
+        if method == "POST" and path.endswith("media_publish"): return R({"id": "M1"})
+        if method == "GET" and path == "M1": return R({"permalink": "https://instagram.com/reel/abc"})
+        if method == "GET" and path.endswith("/media"): return R({"data": self.existing})
+        raise AssertionError(path)
+    def post(self, url, **kw):
+        self.log.append(("UPLOAD", url, {})); 
+        class R: status_code = 200; text = ""
+        return R()
+
+
+def _ready(env, publishable=True):
+    from studio.core import work_dir
+    wd = work_dir("e1"); (wd / "final.mp4").write_bytes(b"x" * 100)
+    (wd / "quality-report.json").write_text(json.dumps({"publishable": publishable, "failed": [] if publishable else ["real_voice_not_placeholder"]}))
+
+
+EP = {"id": "e1", "caption": "c", "hashtags": ["#a"]}
+
+
+def test_publish_blocked_without_credentials(env, monkeypatch):
+    from studio.publish import instagram as ig
+    monkeypatch.delenv("IG_USER_ID", raising=False); monkeypatch.delenv("IG_ACCESS_TOKEN", raising=False)
+    _ready(env)
+    with pytest.raises(ig.PublishBlocked, match="IG_USER_ID"):
+        ig.publish("e1", EP, session=FakeSession())
+
+
+def test_publish_blocked_when_qa_fails(env, monkeypatch):
+    from studio.publish import instagram as ig
+    monkeypatch.setenv("IG_USER_ID", "1"); monkeypatch.setenv("IG_ACCESS_TOKEN", "t")
+    _ready(env, publishable=False)
+    s = FakeSession()
+    with pytest.raises(ig.PublishBlocked, match="QA"):
+        ig.publish("e1", EP, session=s)
+    assert not [l for l in s.log if l[0] == "UPLOAD"]
+
+
+def test_publish_once_only(env, monkeypatch):
+    from studio.publish import instagram as ig
+    monkeypatch.setenv("IG_USER_ID", "1"); monkeypatch.setenv("IG_ACCESS_TOKEN", "t")
+    _ready(env)
+    s = FakeSession()
+    r1 = ig.publish("e1", EP, session=s, poll_every=0)
+    r2 = ig.publish("e1", EP, session=s, poll_every=0)
+    assert r1["media_id"] == "M1" and r2["media_id"] == "M1"
+    assert sum(1 for l in s.log if l[1].endswith("media_publish")) == 1
+
+
+def test_publish_reconciles_instead_of_duplicating(env, monkeypatch):
+    from studio.publish import instagram as ig
+    monkeypatch.setenv("IG_USER_ID", "1"); monkeypatch.setenv("IG_ACCESS_TOKEN", "t")
+    _ready(env)
+    s = FakeSession(existing=[{"id": "OLD", "caption": "x [e1]", "permalink": "https://instagram.com/reel/old"}])
+    r = ig.publish("e1", EP, session=s, poll_every=0)
+    assert r["media_id"] == "OLD" and not [l for l in s.log if l[1].endswith("media_publish")]
+
+
+def test_slot_logic(monkeypatch):
+    from studio.publish import instagram as ig
+    import datetime as dt
+    from studio import core
+    now = dt.datetime(2026, 12, 18, 17, 30, tzinfo=core.IST)
+    monkeypatch.setattr(ig, "now_ist", lambda: now)
+    with pytest.raises(ig.PublishBlocked, match="passed"):
+        ig.wait_until_ist("15:00")           # 2.5 h late -> refuse stale post
+
+
+def test_tracker_never_marks_published_by_itself(env):
+    from studio.tracking import sheet
+    sheet.record("e1", **{"Publishing status": "NOT PUBLISHED - blocked", "Error details": "missing secrets"})
+    rows = sheet._load_rows()
+    assert rows["e1"]["Publishing status"].startswith("NOT PUBLISHED") and rows["e1"]["Instagram URL"] == ""
+    assert sheet.sync()["status"] == "skipped"
+
+
+def test_music_snap():
+    from studio.audio import synth
+    assert abs(synth.snap(1.0, 120) - 1.0) < 1e-9 and abs(synth.snap(0.74, 120) - 0.5) < 1e-9
+    assert len(synth.music("alarm_bed", 2.0)) == 2 * synth.SR
+
+
+def test_youtube_slots_and_metadata():
+    import datetime as dt
+    from studio import core
+    from studio.publish import youtube as yt
+    I = core.IST
+    assert yt.next_slot(dt.datetime(2026, 12, 18, 1, 0, tzinfo=I)).hour == 3
+    assert yt.next_slot(dt.datetime(2026, 12, 18, 2, 50, tzinfo=I)).hour == 15      # <20 min lead -> next slot
+    assert yt.next_slot(dt.datetime(2026, 12, 18, 16, 0, tzinfo=I)) == dt.datetime(2026, 12, 19, 3, 0, tzinfo=I)
+    m = yt.metadata({"title": "T", "series": "S", "caption": "c", "hashtags": ["#a"]}, dt.datetime(2026, 12, 18, 15, 0, tzinfo=I))
+    assert m["status"]["publishAt"] == "2026-12-18T09:30:00Z" and m["status"]["privacyStatus"] == "private" and "#Shorts" in m["snippet"]["title"]
+
+
+def test_youtube_publish_once_and_blocks(env, monkeypatch):
+    from studio.publish import youtube as yt
+    _ready(env)
+    for n in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"):
+        monkeypatch.delenv(n, raising=False)
+    with pytest.raises(yt.PublishBlocked, match="YOUTUBE_CLIENT_ID"):
+        yt.publish("e1", {**EP, "title": "T", "series": "S"}, session=None)
+    for n in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"):
+        monkeypatch.setenv(n, "x")
+    calls = []
+    class R:
+        def __init__(s, code=200, j=None, h=None): s.status_code, s._j, s.headers, s.text = code, j or {}, h or {}, ""
+        def json(s): return s._j
+    class S:
+        def post(s, url, **kw):
+            calls.append(url)
+            return R(j={"access_token": "t"}) if "oauth2" in url else R(h={"Location": "https://up/1"})
+        def put(s, url, **kw): calls.append(url); return R(j={"id": "VID1"})
+    ep = {**EP, "title": "T", "series": "S"}
+    r1 = yt.publish("e1", ep, session=S()); r2 = yt.publish("e1", ep, session=S())
+    assert r1["video_id"] == "VID1" == r2["video_id"] and sum(1 for c in calls if c == "https://up/1") == 1
+
+
+def test_generator_with_fake_llm(env, monkeypatch):
+    from studio.script import generate as g
+    import shutil
+    (env / "root" / "episodes").unlink()   # never write into the real repo
+    shutil.copytree(Path(__file__).resolve().parents[1] / "episodes", env / "root" / "episodes")
+    monkeypatch.setattr(g, "ROOT", env / "root")
+    good = {"question": "Where did the Internet come from?", "closing_line": "Every click travels a long road.", "caption": "Where did it start? Tell us!", "hashtags": ["#a", "#b", "#c", "#d"],
+            "beats": [{"text": f"Beat number {i} happened in the year {1960+i} somewhere.", "label": f"{1960+i} - Thing"} for i in range(10)],
+            "stack": [{"text": f"Step {i} does a thing", "label": "Node"} for i in range(6)], "claims": ["x"]}
+    calls = []
+    class R:
+        status_code = 200
+        def __init__(s, o): s.o = o
+        def json(s): return {"choices": [{"message": {"content": json.dumps(s.o)}}]}
+    class S:
+        def post(s, url, **kw):
+            calls.append(kw["json"]["model"]); return R(good if len(calls) == 1 else {"verdict": "pass", "issues": []})
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    ep_id = g.generate(session=S())
+    ep = json.loads((env / "root" / "episodes" / ep_id / "episode.json").read_text())
+    assert ep_id.startswith("ep02-") and ep["approved_for_publish"] is True and len(ep["scenes"]) == 6
+    assert len(ep["scenes"][3]["lines"]) == 10 and ep["scenes"][4]["generic"]
+    # a failed fact-check must NOT auto-approve
+    calls.clear()
+    class S2(S):
+        def post(s, url, **kw):
+            calls.append(1); return R(good if len(calls) == 1 else {"verdict": "fail", "issues": ["date wrong"]})
+    ep2 = g.generate(session=S2())
+    assert json.loads((env / "root" / "episodes" / ep2 / "episode.json").read_text())["approved_for_publish"] is False
+
+
+def test_validate_rejects_bad_script():
+    from studio.script import generate as g
+    assert g.validate({"beats": [], "stack": []})

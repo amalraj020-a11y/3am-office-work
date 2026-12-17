@@ -1,0 +1,2 @@
+Key,Date,Scheduled publish (IST),Video category,Topic,GitHub project,Song / audio source,Audio licensing status,Video generation status,Rendering status,Publishing status,Instagram URL,Error details,Last updated (IST)
+ep01-full-stack-history,2026-12-17,2026-12-17 15:00,TYPE B - 3D Animated IT Educational Story,How Was Full Stack Development Born?,n/a (educational story),Original procedural music + SFX (synth.py),"CLEARED (original, 0 third-party items)",complete,rendered,not published,,QA blocked: render_is_production_quality,2026-12-17T19:40:42+05:30

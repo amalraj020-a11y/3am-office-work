@@ -1,0 +1,49 @@
+name: Studio - YouTube Shorts (public at 3:00 AM and 3:00 PM IST)
+
+on:
+  schedule:
+    - cron: "0 21 * * *"         # 02:30 IST -> uploads private + publishAt 03:00 IST (YouTube releases it on the second)
+    - cron: "0 9 * * *"          # 14:30 IST -> uploads private + publishAt 15:00 IST
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode id (blank = next approved)", required: false, default: "" }
+
+permissions: { contents: write }
+concurrency: { group: studio-youtube, cancel-in-progress: false }
+
+env: { STUDIO_WORK: "${{ github.workspace }}/out" }
+
+jobs:
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Pick episode and fetch rendered video
+        id: pick
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          EP="${{ inputs.episode }}"; [ -n "$EP" ] || EP="$(python scripts/next_episode.py youtube)"
+          echo "episode=$EP" >> "$GITHUB_OUTPUT"
+          if [ -z "$EP" ]; then echo "::notice::Nothing approved and not yet on YouTube"; exit 0; fi
+          mkdir -p "out/$EP"; gh release download "$EP" --dir "out/$EP" --clobber
+      - name: Upload via YouTube Data API (scheduled public release)
+        if: steps.pick.outputs.episode != ''
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SHEETS_CLIENT_ID: ${{ secrets.GOOGLE_SHEETS_CLIENT_ID }}
+          GOOGLE_SHEETS_CLIENT_SECRET: ${{ secrets.GOOGLE_SHEETS_CLIENT_SECRET }}
+          GOOGLE_SHEETS_REFRESH_TOKEN: ${{ secrets.GOOGLE_SHEETS_REFRESH_TOKEN }}
+        run: python -m studio.pipeline publish-youtube "${{ steps.pick.outputs.episode }}"
+      - name: Commit state (the duplicate-upload latch)
+        if: always() && steps.pick.outputs.episode != ''
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add state logs
+          git diff --cached --quiet || { git commit -m "Studio YouTube state ${{ steps.pick.outputs.episode }} [skip ci]"; git pull --rebase origin main; git push origin main; }

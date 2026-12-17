@@ -1,0 +1,419 @@
+{
+  "id": "ep01-full-stack-history",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 1,
+  "title": "How Was Full Stack Development Born?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "From frontend to backend, everything works together.",
+    "follow": "Follow for Episode 02: How did the Internet begin?"
+  },
+  "caption": "How was Full Stack Development born? Time-travel with our robot buddy from room-sized computers to the cloud. Every Technology Has a Story.\n\nFollow for Episode 02!",
+  "hashtags": [
+    "#FullStack",
+    "#WebDevelopment",
+    "#CodeThroughTime",
+    "#LearnToCode",
+    "#ComputerHistory",
+    "#Programming",
+    "#TechStory",
+    "#Reels"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Morning",
+      "set": "bedroom",
+      "min_seconds": 7.0,
+      "music": "alarm_bed",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "alarm"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s01l1",
+          "who": "dev",
+          "text": "Mmm... five more minutes.",
+          "gap_before": 3.2,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Morning Routine",
+      "set": "bathroom",
+      "min_seconds": 6.0,
+      "music": "brush_groove",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 3.6,
+          "name": "pop"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s02l1",
+          "who": "dev",
+          "text": "Mint tastes like cold. Why does it taste like cold?",
+          "gap_before": 1.4,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "How was Full Stack Development actually born?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. How was Full Stack Development born?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "Dates checked against: ENIAC 1945; IBM System/360 1964; client-server 1980s; WWW proposal 1989 and first site 1991; JavaScript 1995; PHP 1995; MySQL 1995; Ajax term 2005; Node.js 2009.",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "In the 1940s, computers like ENIAC filled whole rooms.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1945 - Early computers",
+          "icon": "eniac"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "By the 1960s, mainframes served many users at once.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1960s - Mainframes",
+          "icon": "mainframe"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "In the 1980s, client-server split the work.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "1980s - Client-Server",
+          "icon": "clientserver"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "In 1989, Tim Berners-Lee proposed the World Wide Web.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "1989 - World Wide Web",
+          "icon": "web"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "HTML gave pages structure, CSS style, and JavaScript behavior.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "HTML + CSS + JavaScript",
+          "icon": "trio"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "Server-side code, like CGI and PHP, built pages on demand.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "Server-side programming",
+          "icon": "server"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "Databases like MySQL kept the data safe.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "Databases and backends",
+          "icon": "database"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "Around 2005, Ajax let pages talk to servers without reloading.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2005 - Frontend meets backend",
+          "icon": "ajax"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "People who worked on both sides became full-stack developers.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "Full-stack developer",
+          "icon": "fullstack"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Today, full-stack apps add cloud services and AI.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "Cloud + AI today",
+          "icon": "cloudai"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. You tap the user interface.",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "User Interface"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "A frontend framework sends an API request.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Frontend Framework"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Authentication checks who you are.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Authentication"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "The backend server runs the logic.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Backend Server"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "The database saves your data.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Database"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "And the cloud keeps it all online.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Cloud Deployment"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! So everything works together!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": false,
+  "approval_note": "Set to true after the owner has watched the production render. Scheduled runs never publish an unapproved episode."
+}

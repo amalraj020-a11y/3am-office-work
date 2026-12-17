@@ -1,0 +1,125 @@
+{
+ "_note": "Order = generation order. An episode is 'used' once episodes/<id>/ exists.",
+ "topics": [
+  {
+   "slug": "internet-began",
+   "title": "How Did the Internet Begin?",
+   "question": "Where did the Internet actually come from?",
+   "angle": "ARPANET 1969, TCP/IP 1983, WWW 1989-91"
+  },
+  {
+   "slug": "what-is-an-api",
+   "title": "How Were APIs Born?",
+   "question": "What is an API and where did the idea come from?",
+   "angle": "subroutines, RPC, SOAP, REST (2000), JSON APIs, modern web APIs"
+  },
+  {
+   "slug": "databases-story",
+   "title": "How Did Databases Begin?",
+   "question": "How did we go from file cabinets to databases?",
+   "angle": "hierarchical/network DBs, Codd 1970 relational model, SQL, MySQL, NoSQL, cloud DBs"
+  },
+  {
+   "slug": "cloud-computing-story",
+   "title": "How Was Cloud Computing Born?",
+   "question": "Where did the cloud come from?",
+   "angle": "time-sharing, virtualization, AWS S3/EC2 2006, containers, serverless"
+  },
+  {
+   "slug": "git-and-version-control",
+   "title": "How Was Git Born?",
+   "question": "Why do we use Git?",
+   "angle": "SCCS, RCS, CVS, SVN, BitKeeper, Git 2005 by Linus Torvalds, GitHub 2008"
+  },
+  {
+   "slug": "javascript-story",
+   "title": "How Was JavaScript Born?",
+   "question": "How was JavaScript created so fast?",
+   "angle": "Netscape 1995 Brendan Eich 10 days, ECMAScript, Ajax, Node.js 2009, frameworks"
+  },
+  {
+   "slug": "passwords-and-security",
+   "title": "How Did Passwords Begin?",
+   "question": "Why do we have passwords?",
+   "angle": "CTSS 1961 passwords, hashing, salting, 2FA, passkeys"
+  },
+  {
+   "slug": "operating-systems-story",
+   "title": "How Were Operating Systems Born?",
+   "question": "What did computers do before operating systems?",
+   "angle": "batch systems, Unix 1969-71, Linux 1991, Windows, macOS, Android"
+  },
+  {
+   "slug": "https-and-encryption",
+   "title": "How Did HTTPS Begin?",
+   "question": "How did the web become secure?",
+   "angle": "SSL 1995, TLS, HTTPS adoption, Let's Encrypt 2015"
+  },
+  {
+   "slug": "ai-and-machine-learning",
+   "title": "How Was Machine Learning Born?",
+   "question": "Where did AI come from?",
+   "angle": "Turing 1950, Dartmouth 1956, perceptron, backprop, deep learning 2012, transformers 2017"
+  },
+  {
+   "slug": "programming-languages-story",
+   "title": "How Were Programming Languages Born?",
+   "question": "Who invented programming languages?",
+   "angle": "machine code, assembly, FORTRAN 1957, C 1972, Python 1991, Rust"
+  },
+  {
+   "slug": "docker-and-containers",
+   "title": "How Were Containers Born?",
+   "question": "Why does Docker exist?",
+   "angle": "chroot 1979, FreeBSD jails, LXC, Docker 2013, Kubernetes 2014"
+  },
+  {
+   "slug": "mobile-apps-story",
+   "title": "How Were Mobile Apps Born?",
+   "question": "How did phones become app machines?",
+   "angle": "early smartphones, iPhone 2007, App Store 2008, Android, cross-platform"
+  },
+  {
+   "slug": "search-engines-story",
+   "title": "How Did Search Engines Begin?",
+   "question": "How did we find things on the web?",
+   "angle": "Archie 1990, Yahoo directory, AltaVista, Google 1998 PageRank"
+  },
+  {
+   "slug": "open-source-story",
+   "title": "How Did Open Source Begin?",
+   "question": "Why is so much software free?",
+   "angle": "GNU 1983, Linux 1991, Apache, Mozilla, GitHub era"
+  },
+  {
+   "slug": "frontend-frameworks",
+   "title": "How Were Frontend Frameworks Born?",
+   "question": "Why are there so many JavaScript frameworks?",
+   "angle": "jQuery 2006, Angular 2010, React 2013, Vue 2014, modern meta-frameworks"
+  },
+  {
+   "slug": "rest-vs-graphql",
+   "title": "How Did GraphQL Begin?",
+   "question": "Why did GraphQL appear after REST?",
+   "angle": "REST 2000, mobile bandwidth problem, GraphQL Facebook 2012 open-sourced 2015"
+  },
+  {
+   "slug": "devops-story",
+   "title": "How Was DevOps Born?",
+   "question": "Why did developers and operations merge?",
+   "angle": "waterfall, agile 2001, DevOps 2009, CI/CD, infrastructure as code"
+  },
+  {
+   "slug": "cybersecurity-history",
+   "title": "How Did Cybersecurity Begin?",
+   "question": "When was the first computer virus?",
+   "angle": "Creeper 1971, Morris worm 1988, antivirus, firewalls, modern threats"
+  },
+  {
+   "slug": "blockchain-story",
+   "title": "How Was Blockchain Born?",
+   "question": "What is blockchain really?",
+   "angle": "hash chains, Bitcoin whitepaper 2008, Ethereum 2015, smart contracts"
+  }
+ ]
+}

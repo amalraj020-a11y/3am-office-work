@@ -22,7 +22,8 @@ jobs:
         id: gen
         env: { GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}" }
         run: |
-          python -m studio.script.generate | tee gen.out
+          [ -n "$GROQ_API_KEY" ] || { echo "::error title=Missing secret::GROQ_API_KEY is not set (or empty) in Settings > Secrets and variables > Actions"; exit 1; }
+          python -m studio.script.generate | tee gen.out; [ "${PIPESTATUS[0]}" = 0 ] || exit 1
           echo "episode=$(tail -n1 gen.out)" >> "$GITHUB_OUTPUT"
           rm -f gen.out
       - name: Commit episode

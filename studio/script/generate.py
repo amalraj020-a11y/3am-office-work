@@ -103,4 +103,11 @@ def generate(session=requests) -> str:
 
 
 if __name__ == "__main__":
-    print(generate())
+    import sys
+    try:
+        eid = generate()
+    except Exception as e:  # surface the real reason on the GitHub run summary
+        msg = f"{type(e).__name__}: {e}".replace("\n", " ")[:400]
+        print(f"::error title=Episode generation failed::{msg}")
+        sys.exit(1)
+    print(eid)

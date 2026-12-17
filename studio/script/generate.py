@@ -13,16 +13,46 @@ VERIFY_MODEL = os.environ.get("VERIFY_MODEL", "llama-3.3-70b-versatile")
 FIXED = {"series": "CODE THROUGH TIME", "tagline": "Every Technology Has a Story."}
 
 
+PREFERRED = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "qwen/qwen3-32b", "meta-llama/llama-4-scout-17b-16e-instruct",
+             "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
+_avail: list[str] | None = None
+
+
+def _models(key: str, session) -> list[str]:
+    """Models this API key can really use (cached). Empty list if the lookup fails."""
+    global _avail
+    if _avail is None:
+        try:
+            r = session.get(API.rsplit("/chat/", 1)[0] + "/models", headers={"Authorization": f"Bearer {key}"}, timeout=30)
+            _avail = [m["id"] for m in r.json().get("data", [])] if r.status_code < 400 else []
+        except Exception:
+            _avail = []
+    return _avail
+
+
 def chat(model: str, system: str, user: str, session=requests) -> dict:
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         raise RuntimeError("GROQ_API_KEY missing")
-    r = session.post(API, headers={"Authorization": f"Bearer {key}"}, timeout=120,
-                     json={"model": model, "temperature": 0.2, "response_format": {"type": "json_object"},
-                           "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
-    if r.status_code >= 400:
-        raise RuntimeError(f"LLM {r.status_code}: {r.text[:300]}")
-    return json.loads(r.json()["choices"][0]["message"]["content"])
+    have = _models(key, session) if hasattr(session, "get") else []
+    cands = [model] + [m for m in PREFERRED if m != model]
+    if have:
+        cands = [m for m in cands if m in have] or [m for m in have if "whisper" not in m and "guard" not in m and "tts" not in m][:3]
+    last = ""
+    for m in cands:
+        r = session.post(API, headers={"Authorization": f"Bearer {key}"}, timeout=180,
+                         json={"model": m, "temperature": 0.2, "response_format": {"type": "json_object"},
+                               "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
+        if r.status_code < 400:
+            try:
+                return json.loads(r.json()["choices"][0]["message"]["content"])
+            except Exception as e:
+                last = f"{m}: bad JSON ({e})"
+                continue
+        last = f"{m}: {r.status_code} {r.text[:200]}"
+        if r.status_code in (401, 403):
+            break
+    raise RuntimeError(f"LLM failed - {last}")
 
 
 GEN_SYS = """You write 90-second educational animated shorts for the series CODE THROUGH TIME. A curious young developer and his time-travelling robot companion visit the past.

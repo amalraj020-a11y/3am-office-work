@@ -1,0 +1,24 @@
+name: Studio - YouTube login check
+
+on: { workflow_dispatch: }
+
+permissions: { contents: read }
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refresh the YouTube token (no upload, no video)
+        env:
+          CID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CSEC: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          RT: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          for v in CID CSEC RT; do [ -n "${!v}" ] || { echo "::error title=Missing secret::$v is empty - add YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN"; exit 1; }; done
+          R=$(curl -s -X POST https://oauth2.googleapis.com/token -d client_id="$CID" -d client_secret="$CSEC" -d refresh_token="$RT" -d grant_type=refresh_token)
+          echo "$R" | python3 -c "
+          import sys,json
+          d=json.load(sys.stdin)
+          if 'access_token' in d: print('OK - YouTube login works. Scopes:', d.get('scope')); sys.exit(0)
+          print('::error title=YouTube login failed::'+str(d.get('error'))+' - '+str(d.get('error_description'))); sys.exit(1)"

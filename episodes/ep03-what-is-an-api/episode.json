@@ -159,17 +159,17 @@
         {
           "id": "s06l01",
           "who": "bot",
-          "text": "In 1957, Fortran added subroutines for reusable code.",
+          "text": "In 1958, FORTRAN II added subroutines for reusable code.",
           "gap_before": 0.3,
           "caption": true,
           "era": 0,
-          "label": "1957 Subroutines",
+          "label": "1958 FORTRAN II",
           "icon": "card"
         },
         {
           "id": "s06l02",
           "who": "bot",
-          "text": "Early 1980s saw Remote Procedure Calls linking programs across machines.",
+          "text": "In the 1980s, Remote Procedure Calls let programs call code on other machines.",
           "gap_before": 0.25,
           "caption": true,
           "era": 1,
@@ -367,6 +367,7 @@
     "fact_check_verdict": "pass",
     "issues": [],
     "generated_by": "llama-3.3-70b-versatile",
-    "verified_by": "llama-3.3-70b-versatile"
+    "verified_by": "llama-3.3-70b-versatile",
+    "human_corrections": "Fixed FORTRAN subroutine year (1958) and softened RPC wording"
   }
 }

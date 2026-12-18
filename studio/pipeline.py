@@ -33,7 +33,7 @@ def stage(ep_id, name, fn, *, st: State, force=False):
         raise
 
 
-def prepare(ep_id: str, shard_frames: int = 25, quality: str = "production"):
+def prepare(ep_id: str, shard_frames: int = 12, quality: str = "production"):
     from .voice import build_timeline
     from .compose import subtitles
     from .audio import mix
@@ -82,7 +82,11 @@ def finish(ep_id, quality="production"):
     res = validate.check(ep_id)
     if os.environ.get("QA_WHISPER") == "1":
         from .qa import transcript
-        t = transcript.check(ep_id)
+        try:
+            t = transcript.check(ep_id)
+        except Exception as e:  # never throw away a finished 4K render because the checker broke; block publishing instead
+            log(ep_id, "transcript", f"checker crashed: {type(e).__name__}: {e}", level="error")
+            t = {"ok": False}
         res["gates"]["transcript_matches_script"] = t["ok"]
         res["publishable"] = all(res["gates"].values())
         res["failed"] = [k for k, v in res["gates"].items() if not v]

@@ -58,10 +58,10 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.episode != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 15
+      max-parallel: 18
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4

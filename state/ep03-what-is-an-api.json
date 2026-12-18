@@ -1,0 +1,14 @@
+{
+  "episode": "ep03-what-is-an-api",
+  "stages": {
+    "assemble": {
+      "status": "done",
+      "updated": "2026-12-18T20:11:56+05:30"
+    },
+    "qa": {
+      "status": "done",
+      "updated": "2026-12-18T20:12:02+05:30",
+      "failed": []
+    }
+  }
+}

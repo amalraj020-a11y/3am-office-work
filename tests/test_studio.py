@@ -188,6 +188,7 @@ def test_generator_with_fake_llm(env, monkeypatch):
     (env / "root" / "episodes").unlink()   # never write into the real repo
     shutil.copytree(Path(__file__).resolve().parents[1] / "episodes", env / "root" / "episodes")
     monkeypatch.setattr(g, "ROOT", env / "root")
+    n_before = len(list((env / "root" / "episodes").iterdir()))
     good = {"question": "Where did the Internet come from?", "closing_line": "Every click travels a long road.", "caption": "Where did it start? Tell us!", "hashtags": ["#a", "#b", "#c", "#d"],
             "beats": [{"text": f"Beat number {i} happened in the year {1960+i} somewhere.", "label": f"{1960+i} - Thing"} for i in range(10)],
             "stack": [{"text": f"Step {i} does a thing", "label": "Node"} for i in range(6)], "claims": ["x"]}
@@ -202,7 +203,7 @@ def test_generator_with_fake_llm(env, monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "k")
     ep_id = g.generate(session=S())
     ep = json.loads((env / "root" / "episodes" / ep_id / "episode.json").read_text())
-    assert ep_id.startswith("ep02-") and ep["approved_for_publish"] is True and len(ep["scenes"]) == 6
+    assert ep_id.startswith(f"ep{n_before + 1:02d}-") and ep["approved_for_publish"] is True and len(ep["scenes"]) == 6
     assert len(ep["scenes"][3]["lines"]) == 10 and ep["scenes"][4]["generic"]
     # a failed fact-check must NOT auto-approve
     calls.clear()

@@ -1,0 +1,375 @@
+{
+  "id": "ep03-what-is-an-api",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 3,
+  "title": "How Were APIs Born?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "So APIs turned code sharing into a global language.",
+    "follow": "Follow for Episode 04"
+  },
+  "caption": "From 1950s subroutines to today's cloud‑native JSON services, APIs have evolved into the backbone of modern software. Which API milestone surprised you the most? Share your thoughts!",
+  "hashtags": [
+    "#APIs",
+    "#WebDevelopment",
+    "#TechHistory",
+    "#REST",
+    "#OpenAPI",
+    "#JSON",
+    "#CloudComputing",
+    "#Programming"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "How did APIs first appear?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. How did APIs first appear?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "Subroutines began being used in the 1950s; Remote Procedure Calls were described in the 1970s; CORBA standard released in 1991; SOAP defined in 1998; REST emerged around 2000; JSON introduced in 2005; Public cloud APIs rose in 2010; Swagger 1.0 released in 2011",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "In the 1950s, programmers began using subroutines to reuse code.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1950s - Subroutines",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "By the 1970s, researchers described Remote Procedure Calls for networked functions.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1970s - RPC",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "In 1991, the CORBA standard let different languages call each other remotely.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "1991 - CORBA",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "1998 saw SOAP defined as an XML protocol for web services.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "1998 - SOAP",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "Around 2000, REST emerged, using simple HTTP verbs for resources.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "2000 - REST",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "2005 introduced JSON as a lightweight data format for APIs.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "2005 - JSON",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "2010 marked the rise of public cloud APIs for storage and compute.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "2010 - Cloud APIs",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "In 2011, Swagger 1.0 offered a standard way to document APIs.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2011 - Swagger",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "Today, OpenAPI lets developers design, test, and share API contracts.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "2020s - OpenAPI",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Modern APIs power apps, IoT devices, and AI services worldwide.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "Today - APIs",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Define endpoints with OpenAPI spec",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Spec"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Implement logic in server framework",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Server"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Secure with OAuth tokens",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Auth"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Deploy to cloud container",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Deploy"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Monitor traffic with analytics",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Monitor"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Version and iterate via CI/CD",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "CI/CD"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": false,
+  "review_notes": {
+    "fact_check_verdict": "fail",
+    "issues": [
+      "JSON was first specified in 2002 (and RFC in 2006); saying it was introduced in 2005 is inaccurate"
+    ],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

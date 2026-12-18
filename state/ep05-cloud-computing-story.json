@@ -1,0 +1,14 @@
+{
+  "episode": "ep05-cloud-computing-story",
+  "stages": {
+    "assemble": {
+      "status": "done",
+      "updated": "2026-12-19T01:49:41+05:30"
+    },
+    "qa": {
+      "status": "done",
+      "updated": "2026-12-19T01:49:45+05:30",
+      "failed": []
+    }
+  }
+}

@@ -217,3 +217,26 @@ def test_generator_with_fake_llm(env, monkeypatch):
 def test_validate_rejects_bad_script():
     from studio.script import generate as g
     assert g.validate({"beats": [], "stack": []})
+
+
+def test_generator_revises_after_failed_factcheck(env, monkeypatch):
+    import shutil
+    from studio.script import generate as g
+    (env / "root" / "episodes").unlink()
+    shutil.copytree(Path(__file__).resolve().parents[1] / "episodes", env / "root" / "episodes")
+    monkeypatch.setattr(g, "ROOT", env / "root")
+    base = {"question": "Q?", "closing_line": "Bye now friends.", "caption": "Cap?", "hashtags": ["#a", "#b", "#c", "#d"],
+            "beats": [{"text": f"Beat number {i} happened in the year {1960+i} somewhere.", "label": f"{1960+i} - Thing"} for i in range(10)],
+            "stack": [{"text": f"Step {i} does a thing", "label": "Node"} for i in range(6)], "claims": []}
+    fixed = {k: base[k] for k in ("beats", "stack", "claims")}  # revision omits caption/hashtags on purpose
+    seq = iter([base, {"verdict": "fail", "issues": ["x wrong"]}, fixed, {"verdict": "pass", "issues": []}])
+    class R:
+        status_code = 200
+        def __init__(s, o): s.o = o
+        def json(s): return {"choices": [{"message": {"content": json.dumps(s.o)}}]}
+    class S:
+        def post(s, url, **kw): return R(next(seq))
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    ep_id = g.generate(session=S())
+    ep = json.loads((env / "root" / "episodes" / ep_id / "episode.json").read_text())
+    assert ep["approved_for_publish"] is True and ep["caption"] == "Cap?"

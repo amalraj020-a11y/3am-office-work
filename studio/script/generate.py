@@ -129,11 +129,15 @@ def generate(session=requests) -> str:
             break
         log("-", "generate", f"fact-check failed, revision {rev+1}: {verdict.get('issues')}")
         try:
-            d2 = chat(GEN_MODEL, GEN_SYS, f"Topic: {topic['title']}\nStory angle: {topic['angle']}\n\nYour previous script had these factual problems:\n- "
-                      + "\n- ".join(verdict.get("issues", []) or ["unspecified"]) + "\n\nRewrite the WHOLE script (same JSON format). Fix each problem. "
-                      ("Remove or soften any claim you are not 100% sure of (drop the date or use general words). Prefer fewer, solid facts." if rev < 2 else
-                      "LAST RESORT: write the story with NO years, NO version numbers and NO 'first' claims at all. Show the order of events with words like 'early on', 'later', 'then', 'today'. Labels must be short era words (e.g. 'Early days', 'Growth', 'Today'), never years. Keep every statement broad and undisputed." if rev == 3 else
-                      "FINAL ATTEMPT: be extremely conservative. Delete every flagged claim completely. Use only broad, undisputed statements; give a year ONLY for events that every encyclopedia agrees on (and never 'first' / 'invented' claims unless universally agreed). Vague but true beats specific but risky."), session)
+            instr = [
+                "Remove or soften any claim you are not 100% sure of (drop the date or use general words). Prefer fewer, solid facts.",
+                "Remove or soften any claim you are not 100% sure of (drop the date or use general words). Prefer fewer, solid facts.",
+                "FINAL ATTEMPT: be extremely conservative. Delete every flagged claim completely. Use only broad, undisputed statements; give a year ONLY for events every encyclopedia agrees on, and never 'first' or 'invented' claims.",
+                "LAST RESORT: write the story with NO years, NO version numbers and NO 'first' claims at all. Show the order of events with words like 'early on', 'later', 'then', 'today'. Labels must be short era words (e.g. 'Early days', 'Growth', 'Today'), never years. Keep every statement broad and undisputed.",
+            ][rev]
+            issues_txt = "\n- ".join(verdict.get("issues", []) or ["unspecified"])
+            d2 = chat(GEN_MODEL, GEN_SYS, f"Topic: {topic['title']}\nStory angle: {topic['angle']}\n\nYour previous script had these factual problems:\n- {issues_txt}\n\n"
+                      f"Rewrite the WHOLE script (same JSON format, include caption and hashtags). Fix each problem. {instr}", session)
             d2 = {**{k: v for k, v in d.items() if k in ("caption", "hashtags", "question", "closing_line")}, **d2}
             if validate(d2):
                 log("-", "generate", f"revision {rev+1} rejected: {validate(d2)}", level="error")

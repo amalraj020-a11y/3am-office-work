@@ -1,0 +1,372 @@
+{
+  "id": "ep04-databases-story",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 4,
+  "title": "How Did Databases Begin?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "From cabinets to clouds, data keeps evolving.",
+    "follow": "Follow for Episode 05"
+  },
+  "caption": "We traveled from wooden file cabinets to cloud‑native, serverless databases. See how each era reshaped data storage. Which database era excites you the most?",
+  "hashtags": [
+    "#Databases",
+    "#History",
+    "#SQL",
+    "#NoSQL",
+    "#Cloud",
+    "#TechEvolution",
+    "#Coding"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "How did file cabinets become databases?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. How did file cabinets become databases?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "1960 companies stored data in physical file cabinets; 1966 IBM introduced IMS hierarchical database; 1969 CODASYL defined network database model; 1970 Edgar Codd published relational model; 1974 IBM System R demonstrated SQL; 1979 Oracle released first commercial relational database; 1995 MySQL launched as open-source relational engine; 2009 NoSQL term gained popularity; 2009 Amazon introduced RDS cloud relational service; 2020s serverless databases auto-scale and charge per request",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "1960: Companies stored data in physical file cabinets.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1960 - Files",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "1966: IBM introduced IMS, a hierarchical database system.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1966 - IMS",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "1969: CODASYL defined a network database model for complex data.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "1969 - Network",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "1970: Edgar Codd published the relational model theory.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "1970 - Relational",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "1974: IBM's System R prototype demonstrated SQL query language.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "1974 - SQL",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "1979: Oracle released the first commercial relational database product.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "1979 - Oracle",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "1995: MySQL launched as an open‑source relational database engine.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "1995 - MySQL",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "2009: The term NoSQL gained popularity for non‑relational stores.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2009 - NoSQL",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "2009: Amazon introduced RDS, a managed cloud relational database service.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "2009 - Cloud",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "2020s: Serverless databases auto‑scale and charge per request.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "2020s - Serverless",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Data stored across distributed nodes.",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Store"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "SQL engine parses and optimizes queries.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Parse"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Indexes speed up data retrieval.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Index"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Replication provides high availability.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Replicate"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Auto‑scaling adjusts resources on demand.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Scale"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "APIs let applications read and write data.",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "API"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

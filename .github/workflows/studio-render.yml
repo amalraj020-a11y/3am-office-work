@@ -9,7 +9,7 @@ on:
       quality: { description: "production or preview", required: false, default: "production" }
       force:   { description: "Render even if not approved (manual test only; will not publish)", type: boolean, default: false }
 
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 concurrency: { group: studio-render, cancel-in-progress: false }
 
 env:
@@ -122,6 +122,10 @@ jobs:
           git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
           git add state logs
           git diff --cached --quiet || { git commit -m "Studio state ${{ needs.prepare.outputs.episode }} [skip ci]"; git pull --rebase origin main; git push origin main; }
+      - name: Upload to YouTube right away (scheduled for the next 3:00 AM / 3:00 PM IST slot)
+        if: always() && hashFiles(format('out/{0}/final.mp4', needs.prepare.outputs.episode)) != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run studio-youtube.yml -f episode="${{ needs.prepare.outputs.episode }}" || echo "::warning::could not auto-start the YouTube upload; run Studio - youtube by hand"
       - name: Temp cleanup
         if: always()
         run: rm -rf out/*/frames out/*/clips out/*/lines

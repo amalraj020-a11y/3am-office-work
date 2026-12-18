@@ -124,14 +124,15 @@ def generate(session=requests) -> str:
         raise RuntimeError(f"script failed validation 3x: {errs}")
     script_text = "\n".join(x["text"] for x in d["beats"] + d["stack"]) + "\n" + d["closing_line"]
     verdict = chat(VERIFY_MODEL, VER_SYS, f"Topic: {topic['title']}\nScript:\n{script_text}\nClaims listed by author: {d.get('claims')}", session)
-    for rev in range(2):  # auto-revise: feed the checker's issues back, then re-verify
+    for rev in range(3):  # auto-revise: feed the checker's issues back, then re-verify
         if verdict.get("verdict") == "pass" and not verdict.get("issues"):
             break
         log("-", "generate", f"fact-check failed, revision {rev+1}: {verdict.get('issues')}")
         try:
             d2 = chat(GEN_MODEL, GEN_SYS, f"Topic: {topic['title']}\nStory angle: {topic['angle']}\n\nYour previous script had these factual problems:\n- "
                       + "\n- ".join(verdict.get("issues", []) or ["unspecified"]) + "\n\nRewrite the WHOLE script (same JSON format). Fix each problem. "
-                      "Remove or soften any claim you are not 100% sure of (drop the date or use general words). Prefer fewer, solid facts.", session)
+                      ("Remove or soften any claim you are not 100% sure of (drop the date or use general words). Prefer fewer, solid facts." if rev < 2 else
+                      "FINAL ATTEMPT: be extremely conservative. Delete every flagged claim completely. Use only broad, undisputed statements; give a year ONLY for events that every encyclopedia agrees on (and never 'first' / 'invented' claims unless universally agreed). Vague but true beats specific but risky."), session)
             if validate(d2):
                 continue
             t2 = "\n".join(x["text"] for x in d2["beats"] + d2["stack"]) + "\n" + d2["closing_line"]

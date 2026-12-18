@@ -16,6 +16,11 @@ jobs:
           RT: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
           for v in CID CSEC RT; do [ -n "${!v}" ] || { echo "::error title=Missing secret::$v is empty - add YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN"; exit 1; }; done
+          echo "Client ID looks right (ends with apps.googleusercontent.com): $( [[ "$CID" == *.apps.googleusercontent.com ]] && echo yes || echo NO )"
+          echo "Client ID project prefix: ${CID%%-*}"
+          echo "Client ID has stray spaces/newlines: $( [[ "$CID" =~ [[:space:]] ]] && echo YES || echo no )"
+          echo "Client secret starts with GOCSPX-: $( [[ "$CSEC" == GOCSPX-* ]] && echo yes || echo NO ) ; has stray spaces: $( [[ "$CSEC" =~ [[:space:]] ]] && echo YES || echo no )"
+          echo "Refresh token starts with 1//: $( [[ "$RT" == 1//* ]] && echo yes || echo NO ) ; length ${#RT} ; has stray spaces: $( [[ "$RT" =~ [[:space:]] ]] && echo YES || echo no )"
           R=$(curl -s -X POST https://oauth2.googleapis.com/token -d client_id="$CID" -d client_secret="$CSEC" -d refresh_token="$RT" -d grant_type=refresh_token)
           echo "$R" | python3 -c "
           import sys,json

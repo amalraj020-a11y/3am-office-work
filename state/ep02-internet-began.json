@@ -9,6 +9,11 @@
       "status": "done",
       "updated": "2026-12-18T13:05:01+05:30",
       "failed": []
+    },
+    "publish_attempt": {
+      "status": "blocked",
+      "updated": "2026-12-18T21:02:08+05:30",
+      "reason": "Scheduled slot 15:00 IST passed 362 min ago; not publishing stale content automatically"
     }
   }
 }

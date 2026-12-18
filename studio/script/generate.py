@@ -39,18 +39,24 @@ def chat(model: str, system: str, user: str, session=requests) -> dict:
     if have:
         cands = [m for m in cands if m in have] or [m for m in have if "whisper" not in m and "guard" not in m and "tts" not in m][:3]
     last = ""
+    import time
     for m in cands:
-        r = session.post(API, headers={"Authorization": f"Bearer {key}"}, timeout=180,
-                         json={"model": m, "temperature": 0.2, "response_format": {"type": "json_object"},
-                               "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
-        if r.status_code < 400:
-            try:
-                return json.loads(r.json()["choices"][0]["message"]["content"])
-            except Exception as e:
-                last = f"{m}: bad JSON ({e})"
-                continue
-        last = f"{m}: {r.status_code} {r.text[:200]}"
-        if r.status_code in (401, 403):
+        for attempt in range(3):  # small models sometimes return empty/invalid JSON: retry the same model
+            r = session.post(API, headers={"Authorization": f"Bearer {key}"}, timeout=180,
+                             json={"model": m, "temperature": 0.2 + 0.2 * attempt, "response_format": {"type": "json_object"},
+                                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
+            if r.status_code < 400:
+                try:
+                    return json.loads(r.json()["choices"][0]["message"]["content"])
+                except Exception as e:
+                    last = f"{m}: bad JSON ({e})"
+                    continue
+            last = f"{m}: {r.status_code} {r.text[:200]}"
+            if r.status_code in (401, 403, 404):
+                break
+            if attempt < 2:
+                time.sleep(3 * (attempt + 1))
+        if "401" in last or "403" in last:
             break
     raise RuntimeError(f"LLM failed - {last}")
 

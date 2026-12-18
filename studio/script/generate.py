@@ -134,7 +134,9 @@ def generate(session=requests) -> str:
                       ("Remove or soften any claim you are not 100% sure of (drop the date or use general words). Prefer fewer, solid facts." if rev < 2 else
                       "LAST RESORT: write the story with NO years, NO version numbers and NO 'first' claims at all. Show the order of events with words like 'early on', 'later', 'then', 'today'. Labels must be short era words (e.g. 'Early days', 'Growth', 'Today'), never years. Keep every statement broad and undisputed." if rev == 3 else
                       "FINAL ATTEMPT: be extremely conservative. Delete every flagged claim completely. Use only broad, undisputed statements; give a year ONLY for events that every encyclopedia agrees on (and never 'first' / 'invented' claims unless universally agreed). Vague but true beats specific but risky."), session)
+            d2 = {**{k: v for k, v in d.items() if k in ("caption", "hashtags", "question", "closing_line")}, **d2}
             if validate(d2):
+                log("-", "generate", f"revision {rev+1} rejected: {validate(d2)}", level="error")
                 continue
             t2 = "\n".join(x["text"] for x in d2["beats"] + d2["stack"]) + "\n" + d2["closing_line"]
             v2 = chat(VERIFY_MODEL, VER_SYS, f"Topic: {topic['title']}\nScript:\n{t2}\nClaims listed by author: {d2.get('claims')}", session)

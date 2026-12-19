@@ -1,0 +1,372 @@
+{
+  "id": "ep06-git-and-version-control",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 6,
+  "title": "How Was Git Born?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "And that's how Git reshaped code collaboration forever.",
+    "follow": "Follow for Episode 07"
+  },
+  "caption": "From SCCS in the 70s to GitHub today, the evolution of version control shows how developers needed faster, safer tools. What part of Git's history surprises you the most?",
+  "hashtags": [
+    "#GitHistory",
+    "#VersionControl",
+    "#OpenSource",
+    "#LinusTorvalds",
+    "#GitHub",
+    "#Coding",
+    "#DevCommunity"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "How did Git come to exist?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. How did Git come to exist?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "1972: SCCS introduced the first source control system.; 1982: RCS added revision tracking with delta storage.; 1990: CVS extended RCS to support concurrent editing.; 2000: BitKeeper offered distributed version control for large projects.; 2004: Subversion provided a centralized alternative to CVS.; 2005: Linus Torvalds created Git to replace BitKeeper.; 2005: Git was built for speed, data integrity, and decentralization.; 2008: GitHub launched, making Git collaboration web‑based.; By 2010 many open‑source projects adopted Git.; Today Git powers millions of repositories worldwide.",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "1972: SCCS introduced the first source control system.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1972 - SCCS",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "1982: RCS added revision tracking with delta storage.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1982 - RCS",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "1990: CVS extended RCS to support concurrent editing.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "1990 - CVS",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "2000: BitKeeper offered distributed version control for large projects.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "2000 - BK",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "2004: Subversion provided a centralized alternative to CVS.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "2004 - SVN",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "2005: Linus Torvalds created Git to replace BitKeeper.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "2005 - Git",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "2005: Git was built for speed, data integrity, and decentralization.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "2005 - Design",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "2008: GitHub launched, making Git collaboration web‑based.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2008 - GH",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "By 2010 many open‑source projects adopted Git.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "2010 - Adoption",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Today Git powers millions of repositories worldwide.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "2023 - Today",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Clone repository to local machine",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Clone"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Create or edit files locally",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Edit"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Stage changes with git add",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Stage"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Commit snapshot with git commit",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Commit"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Push commits to remote with git push",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Push"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Collaborate via pull requests",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "PR"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

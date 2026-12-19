@@ -1,6 +1,9 @@
 Key,Date,Scheduled publish (IST),Video category,Topic,GitHub project,Song / audio source,Audio licensing status,Video generation status,Rendering status,Publishing status,Instagram URL,YouTube status,YouTube URL,Error details,Last updated (IST)
 ep01-full-stack-history,2026-12-17,2026-12-17 15:00,TYPE B - 3D Animated IT Educational Story,How Was Full Stack Development Born?,n/a (educational story),Original procedural music + SFX (synth.py),"CLEARED (original, 0 third-party items)",complete,rendered,not published,,,,QA blocked: render_is_production_quality,2026-12-17T19:40:42+05:30
-ep02-internet-began,2026-12-18,2026-12-18 15:00,TYPE B - 3D Animated IT Educational Story,How Did the Internet Begin?,n/a (educational story),,,complete,rendered,NOT PUBLISHED - blocked,,NOT PUBLISHED - failed,,Scheduled slot 15:00 IST passed 362 min ago; not publishing stale content automatically,2026-12-18T21:02:08+05:30
+ep02-internet-began,2026-12-19,2026-12-19 15:00,TYPE B - 3D Animated IT Educational Story,How Did the Internet Begin?,n/a (educational story),,,complete,rendered,NOT PUBLISHED - blocked,,NOT PUBLISHED - failed,,"YouTube OAuth refresh failed 400: {
+  ""error"": ""invalid_grant"",
+  ""error_description"": ""Token has been expired or revoked.""
+}",2026-12-19T05:37:43+05:30
 ep04-databases-story,2026-12-18,2026-12-18 15:00,TYPE B - 3D Animated IT Educational Story,How Did Databases Begin?,n/a (educational story),,,,,,,NOT PUBLISHED - failed,,"YouTube OAuth refresh failed 400: {
   ""error"": ""invalid_grant"",
   ""error_description"": ""Token has been expired or revoked.""

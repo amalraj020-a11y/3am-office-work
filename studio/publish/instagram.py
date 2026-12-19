@@ -27,7 +27,10 @@ def wait_until_ist(hhmm: str, max_wait_min: int = 120):
     target = now.replace(hour=h, minute=m, second=0, microsecond=0)
     if target < now:
         late = (now - target).total_seconds() / 60
-        if late > 90:
+        # GitHub Actions scheduled triggers are frequently delayed by hours under load (observed up to
+        # ~5.5h on this account), not minutes. A tight 90-min cutoff was discarding every already-approved,
+        # already-rendered episode on nearly every run. Still refuse genuinely abandoned (multi-day) content.
+        if late > 360:
             raise PublishBlocked(f"Scheduled slot {hhmm} IST passed {late:.0f} min ago; not publishing stale content automatically")
         return
     secs = (target - now).total_seconds()

@@ -1,4 +1,13 @@
 {
   "episode": "ep01-full-stack-history",
-  "stages": {}
+  "stages": {
+    "youtube": {
+      "status": "done",
+      "updated": "2026-12-20T04:11:16+05:30",
+      "video_id": "a--L-eSS_rc",
+      "url": "https://youtube.com/shorts/a--L-eSS_rc",
+      "scheduled_public_at_ist": "2026-12-20T15:00:00+05:30",
+      "uploaded_at": "2026-12-20T04:11:16+05:30"
+    }
+  }
 }

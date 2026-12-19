@@ -14,6 +14,14 @@
       "status": "blocked",
       "updated": "2026-12-18T21:02:08+05:30",
       "reason": "Scheduled slot 15:00 IST passed 362 min ago; not publishing stale content automatically"
+    },
+    "youtube": {
+      "status": "done",
+      "updated": "2026-12-20T05:14:30+05:30",
+      "video_id": "MkBRkpbHDOQ",
+      "url": "https://youtube.com/shorts/MkBRkpbHDOQ",
+      "scheduled_public_at_ist": "2026-12-20T15:00:00+05:30",
+      "uploaded_at": "2026-12-20T05:14:30+05:30"
     }
   }
 }

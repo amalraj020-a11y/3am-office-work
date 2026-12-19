@@ -1,32 +1,4 @@
 {
   "episode": "ep01-full-stack-history",
-  "stages": {
-    "research": {
-      "status": "done",
-      "updated": "2026-12-17T19:27:58+05:30"
-    },
-    "voice": {
-      "status": "done",
-      "updated": "2026-12-17T19:28:31+05:30"
-    },
-    "subtitles": {
-      "status": "done",
-      "updated": "2026-12-17T19:28:31+05:30"
-    },
-    "audio": {
-      "status": "done",
-      "updated": "2026-12-17T19:28:31+05:30"
-    },
-    "assemble": {
-      "status": "done",
-      "updated": "2026-12-17T19:40:42+05:30"
-    },
-    "qa": {
-      "status": "failed",
-      "updated": "2026-12-17T19:40:42+05:30",
-      "failed": [
-        "render_is_production_quality"
-      ]
-    }
-  }
+  "stages": {}
 }

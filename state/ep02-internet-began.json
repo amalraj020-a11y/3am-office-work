@@ -12,8 +12,8 @@
     },
     "publish_attempt": {
       "status": "blocked",
-      "updated": "2026-12-18T21:02:08+05:30",
-      "reason": "Scheduled slot 15:00 IST passed 362 min ago; not publishing stale content automatically"
+      "updated": "2026-12-20T20:29:50+05:30",
+      "reason": "Missing GitHub secrets: IG_USER_ID, IG_ACCESS_TOKEN (Instagram Professional account + Meta app with instagram_content_publish)"
     },
     "youtube": {
       "status": "done",

@@ -11,6 +11,7 @@
 #
 # Usage: scripts/git_commit_state.sh "<commit message>"
 set -euo pipefail
+export GIT_EDITOR=true  # CI has no interactive editor; "rebase --continue" needs one to write the merge commit message
 MSG="${1:?commit message required}"
 NONCRITICAL=("state/sheet-queue.jsonl" "state/cinematic-video-log.csv")
 

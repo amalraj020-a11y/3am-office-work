@@ -1,0 +1,14 @@
+{
+  "episode": "ep09-operating-systems-story",
+  "stages": {
+    "assemble": {
+      "status": "done",
+      "updated": "2026-12-21T01:17:49+05:30"
+    },
+    "qa": {
+      "status": "done",
+      "updated": "2026-12-21T01:17:55+05:30",
+      "failed": []
+    }
+  }
+}

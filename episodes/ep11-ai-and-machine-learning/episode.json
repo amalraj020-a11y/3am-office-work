@@ -1,0 +1,372 @@
+{
+  "id": "ep11-ai-and-machine-learning",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 11,
+  "title": "How Was Machine Learning Born?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "And that’s how AI traveled from Turing to today.",
+    "follow": "Follow for Episode 12"
+  },
+  "caption": "From Turing’s 1950 question to today’s chatbots, AI’s journey spans decades of ideas and breakthroughs. Which moment in AI history excites you the most?",
+  "hashtags": [
+    "#AI",
+    "#MachineLearning",
+    "#DeepLearning",
+    "#Transformers",
+    "#HistoryOfTech",
+    "#Coding",
+    "#TechEducation"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "Where did AI come from?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. Where did AI come from?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "1950: Alan Turing published 'Computing Machinery and Intelligence'.; 1956: Dartmouth workshop coined the term Artificial Intelligence.; 1957: Frank Rosenblatt invented the perceptron.; 1986: Backpropagation popularized by Rumelhart, Hinton, and Williams.; 2012: AlexNet won the ImageNet competition using GPUs.; 2017: Transformer architecture introduced in 'Attention Is All You Need'.",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "In 1950, Alan Turing asked, 'Can machines think?'",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1950 - Turing",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "Four years later, 1956, Dartmouth workshop officially named Artificial Intelligence.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1956 - Dartmouth",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "In 1957, Frank Rosenblatt built the perceptron, a simple neural net.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "1957 - Perceptron",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "Early perceptrons could only solve linearly separable problems.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "1957 - Limits",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "By 1986, backpropagation allowed multi‑layer networks to learn.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "1986 - Backprop",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "Backprop made deep networks feasible, but hardware limited them.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "1986 - Limits",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "In 2012, AlexNet used GPUs to win ImageNet, sparking deep learning.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "2012 - AlexNet",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "AlexNet’s success showed massive data and compute unlock performance.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2012 - Data",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "2017 introduced the Transformer, handling sequences without recurrence.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "2017 - Transformers",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Transformers now power chatbots, translation, and code generation.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "2017 - Impact",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Gather large labeled datasets",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Data"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Choose a neural network architecture",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Model"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Initialize weights and set hyperparameters",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Setup"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Train using backpropagation on GPUs",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Train"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Validate performance on held‑out data",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Eval"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Deploy model via API or app",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Deploy"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

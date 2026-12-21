@@ -1,0 +1,373 @@
+{
+  "id": "ep10-https-and-encryption",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 10,
+  "title": "How Did HTTPS Begin?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "Secure connections start with a handshake, then protect everything.",
+    "follow": "Follow for Episode 11"
+  },
+  "caption": "From early SSL in the mid‑90s to free certificates today, HTTPS has transformed online privacy. What moment in its history surprised you the most?",
+  "hashtags": [
+    "#HTTPS",
+    "#TLS",
+    "#SSL",
+    "#LetsEncrypt",
+    "#WebSecurity",
+    "#InternetHistory",
+    "#Encryption",
+    "#TechEvolution"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "How did HTTPS become the web’s default security?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. How did HTTPS become the web’s default security?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "SSL 2.0 released by Netscape in 1995.; SSL 3.0 released in 1996.; TLS 1.0 standardized by IETF in 1999.; HTTPS adoption grew by the mid‑2000s for user logins.; Google began marking search results with HTTPS in 2011.; Industry push for universal HTTPS announced in 2014.; Let’s Encrypt launched in 2016.; Over 80% of web traffic used HTTPS by 2020.",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "In 1995, Netscape released SSL 2.0 to secure web traffic.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1995 - SSL",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "SSL 3.0 arrived in 1996, fixing many security flaws.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1996 - SSL",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "In 1999, the IETF standardized TLS 1.0, an upgrade of SSL.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "1999 - TLS",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "Early HTTPS was rare, used mainly by banks and e‑commerce sites.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "Early HTTPS",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "By the mid‑2000s, large sites adopted HTTPS for user logins.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "2000s - Adoption",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "Google began marking search results with HTTPS in 2011, boosting trust.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "2011 - Google",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "In 2014, the industry announced a push for universal HTTPS.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "2014 - Push",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "Let’s Encrypt launched in 2016, offering free automated certificates.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2016 - Let’s Encrypt",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "By 2020, over 80% of web traffic used HTTPS.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "2020 - Stats",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Today, HTTPS protects privacy for billions of daily connections.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "Today - HTTPS",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Browser initiates HTTPS request",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Request"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Server returns TLS certificate chain",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Cert"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Browser validates certificate authority",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Validate"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "TLS handshake negotiates cipher suite",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Handshake"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Both sides derive session keys",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Keys"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Data is encrypted for the session",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Encrypt"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

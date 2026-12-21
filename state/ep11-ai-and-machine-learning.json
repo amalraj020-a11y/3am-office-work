@@ -9,6 +9,14 @@
       "status": "done",
       "updated": "2026-12-22T05:04:40+05:30",
       "failed": []
+    },
+    "youtube": {
+      "status": "done",
+      "updated": "2026-12-22T05:05:12+05:30",
+      "video_id": "zlrkA5mWSzk",
+      "url": "https://youtube.com/shorts/zlrkA5mWSzk",
+      "scheduled_public_at_ist": "2026-12-22T15:00:00+05:30",
+      "uploaded_at": "2026-12-22T05:05:12+05:30"
     }
   }
 }

@@ -49,6 +49,7 @@ jobs:
             [ -e "$f" ] || continue
             d="voice-tests/$(basename "$f" .json)"
             [ -f "$d/audition.json" ] && continue
+            grep -q '"variants"' "$f" || continue
             python -m studio.voice.audition "$f" "$d"
           done
       - name: Keep the voices on this review branch

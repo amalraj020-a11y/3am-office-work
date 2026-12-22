@@ -63,7 +63,7 @@ jobs:
   iitm-arun:
     # Native Tamil male voice from IIT Madras (FastSpeech2 + HiFi-GAN, CC BY 4.0). No token needed.
     runs-on: ubuntu-latest
-    container: python:3.9-bullseye
+    container: python:3.9-bookworm
     timeout-minutes: 60
     steps:
       - run: apt-get update && apt-get install -y git git-lfs libsndfile1 && git config --global --add safe.directory '*'

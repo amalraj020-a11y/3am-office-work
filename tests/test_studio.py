@@ -367,3 +367,12 @@ def test_bharth_youtube_reschedule(tmp_path, monkeypatch):
     assert P.reschedule_youtube("qbX") == 0
     assert moved[0][0] == "v1" and store["scheduled_public_at_ist"].startswith("2099-12-23T03:30")
     assert "2099-12-23T03:30:00+05:30" in json.loads((tmp_path / "s.json").read_text())
+
+
+def test_instagram_graph_base(monkeypatch):
+    from studio.publish import instagram as ig
+    monkeypatch.setattr(ig, "GRAPH", "")
+    monkeypatch.setenv("IG_ACCESS_TOKEN", "IGAAxyz")
+    assert ig.graph_base().startswith("https://graph.instagram.com")
+    monkeypatch.setenv("IG_ACCESS_TOKEN", "EAAxyz")
+    assert ig.graph_base().startswith("https://graph.facebook.com")

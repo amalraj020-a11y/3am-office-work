@@ -8,7 +8,15 @@ import requests
 from ..core import State, log, now_ist, work_dir, IST, config
 import datetime as dt
 
-GRAPH = os.environ.get("IG_GRAPH_BASE", "https://graph.facebook.com/v21.0")
+GRAPH = os.environ.get("IG_GRAPH_BASE", "")
+
+
+def graph_base() -> str:
+    """Instagram Login tokens (start with "IG") use graph.instagram.com; Facebook Login tokens use graph.facebook.com."""
+    if GRAPH:
+        return GRAPH
+    tok = os.environ.get("IG_ACCESS_TOKEN", "")
+    return "https://graph.instagram.com/v21.0" if tok.startswith("IG") else "https://graph.facebook.com/v21.0"
 
 
 class PublishBlocked(Exception):
@@ -103,7 +111,7 @@ def mark_posted_today(series: str):
 def _api(method, path, token, session=requests, **kw):
     params = kw.pop("params", {})
     params["access_token"] = token
-    r = session.request(method, f"{GRAPH}/{path}", params=params, timeout=60, **kw)
+    r = session.request(method, f"{graph_base()}/{path}", params=params, timeout=60, **kw)
     if r.status_code >= 400:
         raise RuntimeError(f"Graph API {r.status_code}: {r.text[:500]}")
     return r.json()

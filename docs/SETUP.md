@@ -10,6 +10,9 @@ Keep it **public** (free Actions minutes). Nothing secret is committed.
 Reuse the three secrets you already have in `automated-YT-operations`: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (add them to this repo too). `studio-youtube.yml` runs at 02:30 and 14:30 IST and uploads the Short as *private* with `publishAt` set to exactly 03:00 / 15:00 IST, so YouTube itself makes it public on the second even if GitHub is late. One video per slot needs one approved episode per slot; only Episode 01 exists today, so it takes the first slot and later runs report nothing to post.
 
 ## 2b. Instagram publishing (official API)
+Simplest path (no Facebook Page needed): Meta app -> Use cases -> "Manage messaging & content on Instagram" -> API setup with Instagram business login -> Generate access tokens -> add the Instagram account. Store the token (starts with `IGAA`) as `IG_ACCESS_TOKEN` and the account ID shown beside it as `IG_USER_ID`; the code then uses graph.instagram.com automatically. The token lasts 60 days.
+
+Older Facebook Login path:
 1. Convert the Instagram account to **Professional** (Business or Creator).
 2. Create a Meta developer app, add the **Instagram** product, give your account a role (admin/tester) and request `instagram_content_publish` (+ `instagram_basic`, `pages_show_list`/`pages_read_engagement` if using Facebook Login).
 3. Generate a **long-lived user access token** and note the numeric **IG user id**.

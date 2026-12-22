@@ -1,4 +1,4 @@
-name: 3bharth video - daily Tamil Shorts/Reels (YouTube 3 AM and 3 PM IST; Instagram once its login exists)
+name: 3bharth video - daily Tamil Shorts/Reels (YouTube 3:30 AM and 3:30 PM IST; Instagram once its login exists)
 
 # Priya (AI4Bharat "Jaya") and Arun (AI4Bharat "Harish") explain one tech trick in Tamil over a real screen demo.
 #  make : write a new script (Groq + fact-check), Tamil voices (AI4Bharat Indic Parler-TTS), render, store as a Release
@@ -17,7 +17,7 @@ on:
     - cron: "30 11 * * *"    # 17:00 IST  retry
   workflow_dispatch:
     inputs:
-      action: { description: "make = write+voice+render+schedule on YouTube, youtube = schedule an existing one, post = Instagram now", type: choice, options: [make, youtube, post], default: make }
+      action: { description: "make = write+voice+render+schedule on YouTube, youtube = schedule an existing one, reschedule = move a scheduled one onto the current slot times, post = Instagram now", type: choice, options: [make, youtube, reschedule, post], default: make }
       short:  { description: "Reel id (blank = new / next)", required: false, default: "" }
 
 permissions: { contents: write }
@@ -64,7 +64,7 @@ jobs:
           S="${{ steps.w.outputs.short }}"; D="out/$S"
           gh release delete "$S" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$S" "$D/final.mp4" "$D/cover.jpg" "$D/quality-report.json" "$D/audio-licence-log.json" "$D/timeline.json" --title "$S" --notes "3bharth video render $(date -u +%FT%TZ)" --prerelease
-      - name: Schedule on YouTube (uploaded private, goes public at the next free 3:00 / 15:00 IST slot)
+      - name: Schedule on YouTube (uploaded private, goes public at the next free 3:30 / 15:30 IST slot)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -78,7 +78,7 @@ jobs:
           bash scripts/git_commit_state.sh "3bharth video state ${{ steps.w.outputs.short }} [skip ci]"
 
   youtube:
-    if: github.event_name == 'workflow_dispatch' && inputs.action == 'youtube'
+    if: github.event_name == 'workflow_dispatch' && (inputs.action == 'youtube' || inputs.action == 'reschedule')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     concurrency: { group: bharth-make, cancel-in-progress: false }
@@ -94,14 +94,16 @@ jobs:
           S="${{ inputs.short }}"; [ -n "$S" ] || S="$(python -m studio.quickbytes.pipeline next-youtube)"
           echo "short=$S" >> "$GITHUB_OUTPUT"
           [ -n "$S" ] || { echo "::notice::Nothing approved and not yet on YouTube"; exit 0; }
-          mkdir -p "out/$S"; gh release download "$S" --dir "out/$S" --clobber
+          [ "${{ inputs.action }}" = reschedule ] || { mkdir -p "out/$S"; gh release download "$S" --dir "out/$S" --clobber; }
       - name: Schedule on YouTube
         if: steps.p.outputs.short != ''
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python -m studio.quickbytes.pipeline youtube "${{ steps.p.outputs.short }}"
+        run: |
+          if [ "${{ inputs.action }}" = reschedule ]; then python -m studio.quickbytes.pipeline youtube-reschedule "${{ steps.p.outputs.short }}"
+          else python -m studio.quickbytes.pipeline youtube "${{ steps.p.outputs.short }}"; fi
       - name: Commit state (duplicate-upload latch)
         if: always() && steps.p.outputs.short != ''
         run: |
@@ -132,7 +134,7 @@ jobs:
           S="${{ inputs.short }}"; [ -n "$S" ] || S="$(python -m studio.quickbytes.pipeline next)"
           echo "short=$S" >> "$GITHUB_OUTPUT"
           [ -n "$S" ] || { echo "::notice::No approved, unposted 3bharth Reel"; exit 0; }
-          mkdir -p "out/$S"; gh release download "$S" --dir "out/$S" --clobber
+          [ "${{ inputs.action }}" = reschedule ] || { mkdir -p "out/$S"; gh release download "$S" --dir "out/$S" --clobber; }
       - name: Post via official Instagram Graph API
         if: steps.ig.outputs.ok == 'true' && steps.p.outputs.short != ''
         env: { IG_USER_ID: "${{ secrets.IG_USER_ID }}", IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}" }

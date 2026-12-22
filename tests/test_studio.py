@@ -342,8 +342,28 @@ def test_bharth_youtube_slots(tmp_path, monkeypatch):
     import datetime as dt
     monkeypatch.setattr(P, "YT_SLOTS", tmp_path / "s.json")
     now = dt.datetime(2026, 12, 22, 23, 0, tzinfo=core.IST)
-    assert P.youtube_slot(now).isoformat() == "2026-12-23T03:00:00+05:30"
+    assert P.youtube_slot(now).isoformat() == "2026-12-23T03:30:00+05:30"
+    (tmp_path / "s.json").write_text(json.dumps(["2026-12-23T03:30:00+05:30"]))
+    assert P.youtube_slot(now).isoformat() == "2026-12-23T15:30:00+05:30"
+    (tmp_path / "s.json").write_text(json.dumps(["2026-12-23T03:30:00+05:30", "2026-12-23T15:30:00+05:30"]))
+    assert P.youtube_slot(now).isoformat() == "2026-12-24T03:30:00+05:30"
+
+
+def test_bharth_youtube_reschedule(tmp_path, monkeypatch):
+    from studio.quickbytes import pipeline as P
+    from studio.publish import youtube
+    import datetime as dt
+    monkeypatch.setattr(P, "YT_SLOTS", tmp_path / "s.json")
     (tmp_path / "s.json").write_text(json.dumps(["2026-12-23T03:00:00+05:30"]))
-    assert P.youtube_slot(now).isoformat() == "2026-12-23T15:00:00+05:30"
-    (tmp_path / "s.json").write_text(json.dumps(["2026-12-23T03:00:00+05:30", "2026-12-23T15:00:00+05:30"]))
-    assert P.youtube_slot(now).isoformat() == "2026-12-24T03:00:00+05:30"
+    store = {"video_id": "v1", "status": "done", "scheduled_public_at_ist": "2099-12-23T03:00:00+05:30"}
+    class S:
+        def __init__(self, sid): pass
+        def get(self, k): return dict(store)
+        def set(self, k, status, **e): store.clear(); store.update(e, status=status)
+    monkeypatch.setattr(P, "State", S)
+    moved = []
+    monkeypatch.setattr(youtube, "reschedule", lambda vid, slot: moved.append((vid, slot)))
+    monkeypatch.setattr(P, "youtube_slot", lambda ignore=(): dt.datetime.fromisoformat("2099-12-23T03:30:00+05:30"))
+    assert P.reschedule_youtube("qbX") == 0
+    assert moved[0][0] == "v1" and store["scheduled_public_at_ist"].startswith("2099-12-23T03:30")
+    assert "2099-12-23T03:30:00+05:30" in json.loads((tmp_path / "s.json").read_text())

@@ -52,3 +52,13 @@ cloning so each presenter keeps the same voice). Runs on a free GitHub CPU runne
   "Jaya"; Arun = described male voice (Tamil has no named male speaker, so his voice may vary a little between lines).
   Needs the `HF_TOKEN` secret after accepting the model's terms on Hugging Face.
 * QA blocks posting any Reel whose voice model is not cleared for commercial use (OmniVoice samples cannot post).
+
+## 3bharth video (Tamil, Priya + Arun) - live schedule
+
+| IST | what happens |
+|---|---|
+| 23:00 and 11:00 | write a Tamil script (Groq, fact-checked), voice it (AI4Bharat Jaya + Harish), render, QA, GitHub Release, upload to YouTube as private |
+| 03:30 and 15:30 | YouTube makes the next video public (`publishAt`), one per slot; Instagram posts the same slot once IG secrets exist |
+
+3:30 keeps it clear of the CODE THROUGH TIME Shorts at 3:00 / 15:00. Slots live in `config/studio.json` (`3bharth_slots_ist`).
+To move an already-scheduled video onto new slot times: dispatch `quickbytes-daily.yml` with `action=reschedule` and the short id.

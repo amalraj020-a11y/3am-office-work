@@ -32,14 +32,14 @@ SERIES_KEY = "3bharth"
 
 
 def publish(sid: str, now: bool = False) -> int:
-    """Posts at the 3bharth video slots (config "3bharth_slots_ist", default 03:00 and 15:00 IST), one Reel per slot."""
+    """Posts at the 3bharth video slots (config "3bharth_slots_ist", default 03:30 and 15:30 IST), one Reel per slot."""
     from ..publish import instagram
     s = load_any(sid)
     if not s.get("approved_for_publish"):
         print(f"NOT PUBLISHED - {sid} is not approved (approved_for_publish=false)"); return 3
     try:
         if not now:
-            slot, key = instagram.pick_slot(config().get("3bharth_slots_ist", ["03:00", "15:00"]))
+            slot, key = instagram.pick_slot(config().get("3bharth_slots_ist", ["03:30", "15:30"]))
             if instagram.slot_done(SERIES_KEY, key):
                 print(f"NOT PUBLISHED - the {slot} IST Reel for {key[:10]} already went out"); return 0
             instagram.wait_for(key)
@@ -54,15 +54,45 @@ def publish(sid: str, now: bool = False) -> int:
 YT_SLOTS = ROOT / "state" / "youtube-3bharth-slots.json"
 
 
-def youtube_slot(now=None):
-    """Next 3:00/15:00 IST slot not already taken by another 3bharth video, so there is one per slot."""
+def bharth_slots():
+    """3bharth video slots (config "3bharth_slots_ist"). 3:30 so it never lands with CODE THROUGH TIME at 3:00."""
+    return [tuple(int(x) for x in t.split(":")) for t in config().get("3bharth_slots_ist", ["03:30", "15:30"])]
+
+
+def youtube_slot(now=None, ignore=()):
+    """Next 3bharth slot not already taken by another 3bharth video, so there is one per slot."""
     from ..publish import youtube
     import datetime as dt
-    taken = set(json.loads(YT_SLOTS.read_text())) if YT_SLOTS.exists() else set()
-    slot = youtube.next_slot(now)
+    taken = (set(json.loads(YT_SLOTS.read_text())) if YT_SLOTS.exists() else set()) - set(ignore)
+    slots = bharth_slots()
+    slot = youtube.next_slot(now, slots)
     while slot.isoformat() in taken:
-        slot = youtube.next_slot(slot + dt.timedelta(minutes=1) - dt.timedelta(minutes=youtube.MIN_LEAD_MIN))
+        slot = youtube.next_slot(slot + dt.timedelta(minutes=1) - dt.timedelta(minutes=youtube.MIN_LEAD_MIN), slots)
     return slot
+
+
+def reschedule_youtube(sid: str) -> int:
+    """Moves an already-scheduled 3bharth video onto the current slot times (used when the slots change)."""
+    from ..publish import youtube
+    import datetime as dt
+    st = State(sid); y = st.get("youtube")
+    if not y.get("video_id"):
+        print(f"nothing to move - {sid} is not on YouTube"); return 3
+    old = y.get("scheduled_public_at_ist", "")
+    if old and dt.datetime.fromisoformat(old) <= dt.datetime.now(dt.timezone.utc):
+        print(f"not moved - {sid} already went public at {old}"); return 3
+    slot = youtube_slot(ignore=[old])
+    if slot.isoformat() == old:
+        print(json.dumps(y)); return 0
+    try:
+        youtube.reschedule(y["video_id"], slot)
+    except youtube.PublishBlocked as e:
+        print(f"not moved - {e}"); return 3
+    extra = {k: v for k, v in y.items() if k not in ("status", "updated")}
+    st.set("youtube", y.get("status", "done"), **{**extra, "scheduled_public_at_ist": slot.isoformat(), "rescheduled_from_ist": old})
+    taken = [t for t in (json.loads(YT_SLOTS.read_text()) if YT_SLOTS.exists() else []) if t != old]
+    YT_SLOTS.write_text(json.dumps(taken + [slot.isoformat()], indent=2))
+    print(f"moved {sid} {old} -> {slot.isoformat()}"); return 0
 
 
 def publish_youtube(sid: str) -> int:
@@ -99,6 +129,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("generate"); sp.add_parser("next"); sp.add_parser("generate-tamil"); sp.add_parser("next-youtube")
     y = sp.add_parser("youtube"); y.add_argument("id")
+    yr = sp.add_parser("youtube-reschedule"); yr.add_argument("id")
     r = sp.add_parser("render"); r.add_argument("id")
     p = sp.add_parser("publish"); p.add_argument("id"); p.add_argument("--now", action="store_true")
     a = ap.parse_args(argv)
@@ -110,6 +141,8 @@ def main(argv=None):
         print(generate())
     elif a.cmd == "next-youtube":
         print(next_for_youtube())
+    elif a.cmd == "youtube-reschedule":
+        sys.exit(reschedule_youtube(a.id))
     elif a.cmd == "youtube":
         sys.exit(publish_youtube(a.id))
     elif a.cmd == "next":

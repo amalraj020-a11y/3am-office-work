@@ -17,10 +17,10 @@ class PublishBlocked(Exception):
     pass
 
 
-def next_slot(now: dt.datetime | None = None) -> dt.datetime:
+def next_slot(now: dt.datetime | None = None, slots=None) -> dt.datetime:
     now = now or now_ist()
     for day in (0, 1):
-        for h, m in SLOTS_IST:
+        for h, m in (slots or SLOTS_IST):
             t = (now + dt.timedelta(days=day)).replace(hour=h, minute=m, second=0, microsecond=0)
             if t - now >= dt.timedelta(minutes=MIN_LEAD_MIN):
                 return t
@@ -75,3 +75,21 @@ def publish(ep_id: str, ep: dict, session=requests, now: dt.datetime | None = No
     st.set("youtube", **res)
     log(ep_id, "youtube", f"uploaded {vid}, goes public at {slot.isoformat()}")
     return res
+
+
+def reschedule(video_id: str, slot: dt.datetime, session=requests) -> dict:
+    """Moves a still-private scheduled video to a new publishAt, keeping every other status field."""
+    tok = access_token(session)
+    h = {"Authorization": f"Bearer {tok}"}
+    r = session.get("https://www.googleapis.com/youtube/v3/videos", params={"id": video_id, "part": "status"}, headers=h, timeout=60)
+    if r.status_code >= 400 or not r.json().get("items"):
+        raise RuntimeError(f"YouTube lookup failed {r.status_code}: {r.text[:300]}")
+    st = r.json()["items"][0]["status"]
+    if st.get("privacyStatus") != "private":
+        raise PublishBlocked(f"{video_id} is already {st.get('privacyStatus')}; not moving it")
+    keep = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
+    keep["publishAt"] = slot.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    u = session.put("https://www.googleapis.com/youtube/v3/videos?part=status", json={"id": video_id, "status": keep}, headers=h, timeout=60)
+    if u.status_code >= 400:
+        raise RuntimeError(f"YouTube reschedule failed {u.status_code}: {u.text[:300]}")
+    return u.json()["status"]

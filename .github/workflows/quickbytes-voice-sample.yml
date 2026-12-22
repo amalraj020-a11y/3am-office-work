@@ -77,9 +77,12 @@ jobs:
         run: |
           git lfs install
           GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/smtiitm/Fastspeech2_HS "$RUNNER_TEMP/fs2"
-          cd "$RUNNER_TEMP/fs2" && git lfs pull --include "tamil/male/model/model.pth"
+          cd "$RUNNER_TEMP/fs2"
+          # GitHub LFS for that repo is over its budget, so take the weights from the same project's Hugging Face copy
+          curl -fsSL -o tamil/male/model/model.pth "https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/main/tamil/male/model/model.pth"
           sed -i 's#/aryan/#/dravidian/#' inference.py
           ls -la tamil/male/model vocoder/male/dravidian/hifigan
+          head -c 200 vocoder/male/dravidian/hifigan/generator | grep -q "git-lfs" && curl -fsSL -o vocoder/male/dravidian/hifigan/generator "https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/main/vocoder/male/dravidian/hifigan/generator" || true
       - name: Install (CPU)
         if: steps.need.outputs.go == 'true'
         run: |

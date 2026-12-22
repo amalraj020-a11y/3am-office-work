@@ -66,7 +66,7 @@ jobs:
     container: python:3.9-bookworm
     timeout-minutes: 60
     steps:
-      - run: apt-get update && apt-get install -y git git-lfs libsndfile1 && git config --global --add safe.directory '*'
+      - run: dpkg --add-architecture i386 && apt-get update && apt-get install -y git git-lfs libsndfile1 perl libc6:i386 libstdc++6:i386 && git config --global --add safe.directory '*'
       - uses: actions/checkout@v4
       - name: Need a run?
         id: need

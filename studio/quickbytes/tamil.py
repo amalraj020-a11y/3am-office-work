@@ -21,7 +21,7 @@ SPEAKERS = {
 }
 
 GEN_SYS = """You write 40-55 second Instagram Reels in spoken Tamil (Chennai college-student style, friendly, natural, a little playful)
-for the tech page MULTIMAX QUICK BYTES. Two presenters talk to each other: Priya (girl, the one who knows the trick) and Arun (boy, curious).
+for MultiMax's Instagram series \"3bharth video\". Two presenters talk to each other: Priya (girl, the one who knows the trick) and Arun (boy, curious).
 Format: Priya opens with a scroll-stopping hook (who it is for + what they gain, e.g. "nobody tells you this before your first internship"),
 Arun reacts with the problem, Priya shows exactly 3 tips, Arun asks short natural follow-ups, Arun closes with a follow call.
 Return ONLY JSON:
@@ -92,7 +92,7 @@ def generate(session=requests) -> str:
                                                  "claims": d.get("claims", [])}, ensure_ascii=False), session)
     ok = v.get("verdict") == "pass" and not v.get("issues")
     sid = f"qb{number:03d}-{topic['slug']}-tamil"
-    conv = {"id": sid, "series": "QUICK BYTES", "format": "conversation", "language": "ta", "title": d.get("title", topic["brief"]),
+    conv = {"id": sid, "series": "3bharth video", "format": "conversation", "language": "ta", "title": d.get("title", topic["brief"]),
             "speakers": SPEAKERS, "lines": [{**l, "demo": "screen"} for l in d["lines"]],
             "caption": d["caption"], "hashtags": d["hashtags"], "claims": d.get("claims", []), "approved_for_publish": ok,
             "review_notes": {"fact_check_verdict": v.get("verdict"), "issues": v.get("issues", []), "generated_by": GEN_MODEL, "verified_by": VERIFY_MODEL,

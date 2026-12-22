@@ -42,7 +42,47 @@ def wait_until_ist(hhmm: str, max_wait_min: int = 120, max_late_min: int = 360):
     time.sleep(secs)
 
 
+def pick_slot(slots: list[str], max_wait_min: int = 120, max_late_min: int = 360) -> tuple[str, str]:
+    """For a series that posts several times a day: the slot this run belongs to, and its latch key
+    (e.g. "2026-12-23T03:00"). Raises PublishBlocked when no slot is within reach."""
+    now = now_ist()
+    best = None
+    for hhmm in slots:
+        h, m = map(int, hhmm.split(":"))
+        today = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        for cand in (today - dt.timedelta(days=1), today, today + dt.timedelta(days=1)):
+            diff = (now - cand).total_seconds() / 60   # >0 late, <0 early
+            if -max_wait_min <= diff <= max_late_min and (best is None or abs(diff) < abs(best[1])):
+                best = (cand, diff)
+    if best is None:
+        raise PublishBlocked(f"No slot of {slots} IST within reach right now")
+    cand, _ = best
+    return cand.strftime("%H:%M"), cand.strftime("%Y-%m-%dT%H:%M")
+
+
+def wait_for(slot_key: str):
+    target = dt.datetime.strptime(slot_key, "%Y-%m-%dT%H:%M").replace(tzinfo=IST)
+    secs = (target - now_ist()).total_seconds()
+    if secs > 0:
+        log("-", "publish", f"waiting {secs:.0f}s until {slot_key} IST")
+        time.sleep(secs)
+
+
 DAILY = Path(__file__).resolve().parents[2] / "state" / "instagram-daily.json"
+
+
+def slot_done(series: str, key: str) -> bool:
+    import json
+    d = json.loads(DAILY.read_text()) if DAILY.exists() else {}
+    return key in d.get(f"{series}:slots", [])
+
+
+def mark_slot(series: str, key: str):
+    import json
+    d = json.loads(DAILY.read_text()) if DAILY.exists() else {}
+    d[f"{series}:slots"] = (d.get(f"{series}:slots", []) + [key])[-60:]
+    DAILY.parent.mkdir(exist_ok=True)
+    DAILY.write_text(json.dumps(d, indent=2))
 
 
 def posted_today(series: str) -> bool:

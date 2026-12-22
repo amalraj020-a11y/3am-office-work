@@ -61,5 +61,8 @@
       "S3_BUCKET"
     ]
   },
-  "quickbytes_publish_time_ist": "19:00"
+  "3bharth_slots_ist": [
+    "03:00",
+    "15:00"
+  ]
 }

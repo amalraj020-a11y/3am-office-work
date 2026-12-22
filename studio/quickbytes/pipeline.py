@@ -28,18 +28,24 @@ def next_unposted() -> str:
     return ""
 
 
+SERIES_KEY = "3bharth"
+
+
 def publish(sid: str, now: bool = False) -> int:
+    """Posts at the 3bharth video slots (config "3bharth_slots_ist", default 03:00 and 15:00 IST), one Reel per slot."""
     from ..publish import instagram
     s = load_any(sid)
     if not s.get("approved_for_publish"):
         print(f"NOT PUBLISHED - {sid} is not approved (approved_for_publish=false)"); return 3
-    if not now and instagram.posted_today("quickbytes"):
-        print("NOT PUBLISHED - a QUICK BYTES Reel already went out today"); return 0
     try:
         if not now:
-            instagram.wait_until_ist(config().get("quickbytes_publish_time_ist", "19:00"))
+            slot, key = instagram.pick_slot(config().get("3bharth_slots_ist", ["03:00", "15:00"]))
+            if instagram.slot_done(SERIES_KEY, key):
+                print(f"NOT PUBLISHED - the {slot} IST Reel for {key[:10]} already went out"); return 0
+            instagram.wait_for(key)
         res = instagram.publish(sid, s)
-        instagram.mark_posted_today("quickbytes")
+        if not now:
+            instagram.mark_slot(SERIES_KEY, key)
     except instagram.PublishBlocked as e:
         print(f"NOT PUBLISHED - blocked: {e}"); return 3
     print(json.dumps(res)); return 0

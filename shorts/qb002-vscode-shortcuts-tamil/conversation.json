@@ -1,6 +1,6 @@
 {
   "id": "qb002-vscode-shortcuts-tamil",
-  "series": "QUICK BYTES",
+  "series": "3bharth video",
   "format": "conversation",
   "language": "ta",
   "title": "3 VS Code shortcuts nobody tells you before your first internship",
@@ -104,10 +104,11 @@
     "Ctrl+D adds the next occurrence of the selection (Cmd+D on macOS)",
     "Alt+Up/Down moves the current line (Option+Up/Down on macOS)"
   ],
-  "approved_for_publish": false,
+  "approved_for_publish": true,
   "review_notes": {
     "written_by": "Claude (sample for owner review)",
     "fact_check": "checked against code.visualstudio.com tips and tricks page",
-    "issues": []
+    "issues": [],
+    "owner_approval": "Som approved this Reel (Jaya + Harish voices) for daily posting on 2026-12-22"
   }
 }

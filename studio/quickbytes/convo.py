@@ -336,7 +336,7 @@ class Convo:
         self.demo(im, sg, lt, t)
         self.presenters(im, i, t, sg)
         self.caption(im, t, sg)
-        brand = self.c("brand", lambda: self._pill("MULTIMAX  \u2022  QUICK BYTES", 30))
+        brand = self.c("brand", lambda: self._pill("MULTIMAX  \u2022  " + self.conv.get("series", "QUICK BYTES").upper(), 30))
         paste_center(im, brand, W // 2, 110)
         d = ImageDraw.Draw(im); p = min(1, t / self.tl["total_seconds"])
         d.rounded_rectangle([60, 1872, W - 60, 1882], 5, fill=(255, 255, 255, 40)); d.rounded_rectangle([60, 1872, 60 + int((W - 120) * p), 1882], 5, fill=YELLOW)

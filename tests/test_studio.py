@@ -315,3 +315,22 @@ def test_tamil_generator_fake_llm(env, monkeypatch):
     sid = tamil.generate()
     conv = json.loads((core.ROOT / "shorts" / sid / "conversation.json").read_text())
     assert sid.endswith("-tamil") and conv["approved_for_publish"] is True and conv["speakers"]["priya"]["parler"].startswith("Jaya")
+
+
+def test_bharth_slots(tmp_path, monkeypatch):
+    from studio.publish import instagram as ig
+    from studio import core
+    import datetime as dt
+    monkeypatch.setattr(ig, "DAILY", tmp_path / "d.json")
+    def at(d, h, m):
+        monkeypatch.setattr(ig, "now_ist", lambda: dt.datetime(2026, 12, d, h, m, tzinfo=core.IST))
+    at(23, 2, 30); assert ig.pick_slot(["03:00", "15:00"]) == ("03:00", "2026-12-23T03:00")
+    at(23, 7, 0); assert ig.pick_slot(["03:00", "15:00"])[1] == "2026-12-23T03:00"      # 4 h late, still that slot
+    at(23, 14, 0); assert ig.pick_slot(["03:00", "15:00"])[1] == "2026-12-23T15:00"
+    at(23, 1, 30); assert ig.pick_slot(["03:00", "15:00"])[1] == "2026-12-23T03:00"     # yesterday 15:00 is 10.5 h ago
+    at(23, 11, 0)
+    with pytest.raises(ig.PublishBlocked):
+        ig.pick_slot(["03:00", "15:00"])
+    assert not ig.slot_done("3bharth", "2026-12-23T03:00")
+    ig.mark_slot("3bharth", "2026-12-23T03:00")
+    assert ig.slot_done("3bharth", "2026-12-23T03:00") and not ig.slot_done("3bharth", "2026-12-23T15:00")

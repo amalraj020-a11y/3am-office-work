@@ -86,7 +86,8 @@ jobs:
       - name: Install (CPU)
         if: steps.need.outputs.go == 'true'
         run: |
-          pip install torch==1.13.1 torchaudio==0.13.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -U pip typing-extensions
+          pip install torch==1.13.1 torchaudio==0.13.1 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
           pip install espnet==202209 "numpy==1.23.5" pandas scipy indic-num2words g2p_en "typeguard==2.13.3" pyyaml
       - name: Speak Arun's 3 audition lines
         if: steps.need.outputs.go == 'true'

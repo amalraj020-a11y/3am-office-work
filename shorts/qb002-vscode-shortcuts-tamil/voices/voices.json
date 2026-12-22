@@ -1,68 +1,69 @@
 {
-  "model": "k2-fsa/OmniVoice",
+  "model": "ai4bharat/indic-parler-tts",
+  "licence": "Apache-2.0",
   "device": "cpu",
-  "load_seconds": 19.3,
+  "load_seconds": 40.6,
   "lines": [
     {
       "i": 0,
       "who": "priya",
-      "seconds": 5.92,
-      "synth_seconds": 73.3
+      "seconds": 4.54,
+      "synth_seconds": 39.2
     },
     {
       "i": 1,
       "who": "arun",
-      "seconds": 4.6,
-      "synth_seconds": 62.8
+      "seconds": 3.7,
+      "synth_seconds": 31.7
     },
     {
       "i": 2,
       "who": "priya",
-      "seconds": 4.89,
-      "synth_seconds": 65.9
+      "seconds": 4.31,
+      "synth_seconds": 37.4
     },
     {
       "i": 3,
       "who": "arun",
-      "seconds": 5.8,
-      "synth_seconds": 72.3
+      "seconds": 4.5,
+      "synth_seconds": 39.3
     },
     {
       "i": 4,
       "who": "priya",
-      "seconds": 9.56,
-      "synth_seconds": 103.3
+      "seconds": 8.16,
+      "synth_seconds": 73.0
     },
     {
       "i": 5,
       "who": "arun",
-      "seconds": 3.96,
-      "synth_seconds": 58.0
+      "seconds": 4.1,
+      "synth_seconds": 35.7
     },
     {
       "i": 6,
       "who": "priya",
-      "seconds": 5.04,
-      "synth_seconds": 65.8
+      "seconds": 4.06,
+      "synth_seconds": 35.4
     },
     {
       "i": 7,
       "who": "arun",
-      "seconds": 1.4,
-      "synth_seconds": 36.0
+      "seconds": 0.74,
+      "synth_seconds": 6.7
     },
     {
       "i": 8,
       "who": "priya",
-      "seconds": 3.88,
-      "synth_seconds": 55.9
+      "seconds": 3.19,
+      "synth_seconds": 27.5
     },
     {
       "i": 9,
       "who": "arun",
-      "seconds": 4.2,
-      "synth_seconds": 59.7
+      "seconds": 3.3,
+      "synth_seconds": 28.7
     }
   ],
-  "total_seconds": 735.2
+  "total_seconds": 395.2
 }

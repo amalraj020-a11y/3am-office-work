@@ -81,6 +81,8 @@ jobs:
           # GitHub LFS for that repo is over its budget, so take the weights from the same project's Hugging Face copy
           curl -fsSL -o tamil/male/model/model.pth "https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/main/tamil/male/model/model.pth"
           sed -i 's#/aryan/#/dravidian/#' inference.py
+          # the parser's helper programs lost their run permission in that repo, so English loan words were skipped
+          chmod +x ssn_parser/Tamil_Parser/ssn_parser/scripts/* ssn_parser/unified_parser/unified-parser 2>/dev/null || true
           ls -la tamil/male/model vocoder/male/dravidian/hifigan
           head -c 200 vocoder/male/dravidian/hifigan/generator | grep -q "git-lfs" && curl -fsSL -o vocoder/male/dravidian/hifigan/generator "https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/main/vocoder/male/dravidian/hifigan/generator" || true
       - name: Install (CPU)

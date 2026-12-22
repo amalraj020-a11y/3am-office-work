@@ -1,0 +1,31 @@
+name: QUICK BYTES - Tamil voice sample (OmniVoice on CPU)
+
+# Runs on pushes to the review branch only. Makes voice files for review; it never posts anything.
+on:
+  push:
+    branches: [quick-bytes-reels]
+    paths: ["shorts/**/conversation.json", "studio/voice/omnivoice_tts.py", ".github/workflows/quickbytes-voice-sample.yml"]
+  workflow_dispatch:
+
+permissions: { contents: read }
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install OmniVoice (CPU build of PyTorch)
+        run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install omnivoice soundfile
+      - name: Synthesize every conversation that has no voices yet
+        run: |
+          for f in shorts/*/conversation.json; do
+            d=$(dirname "$f"); id=$(basename "$d")
+            python -m studio.voice.omnivoice_tts "$f" "voices/$id"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: tamil-voices, path: voices/, retention-days: 7 }

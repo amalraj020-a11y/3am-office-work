@@ -11,13 +11,18 @@ from ..core import ROOT, State, config
 from . import render as R
 
 
+def load_any(sid: str) -> dict:
+    d = ROOT / "shorts" / sid
+    f = d / "conversation.json" if (d / "conversation.json").exists() else d / "short.json"
+    return json.loads(f.read_text())
+
+
 def next_unposted() -> str:
     d = ROOT / "shorts"
     for p in sorted(d.iterdir()) if d.exists() else []:
-        f = p / "short.json"
-        if not f.exists():
+        if not ((p / "short.json").exists() or (p / "conversation.json").exists()):
             continue
-        s = json.loads(f.read_text())
+        s = load_any(p.name)
         if s.get("approved_for_publish") and not State(s["id"]).get("publish").get("media_id"):
             return s["id"]
     return ""
@@ -25,7 +30,7 @@ def next_unposted() -> str:
 
 def publish(sid: str, now: bool = False) -> int:
     from ..publish import instagram
-    s = R.load_short(sid)
+    s = load_any(sid)
     if not s.get("approved_for_publish"):
         print(f"NOT PUBLISHED - {sid} is not approved (approved_for_publish=false)"); return 3
     if not now and instagram.posted_today("quickbytes"):
@@ -42,17 +47,27 @@ def publish(sid: str, now: bool = False) -> int:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
-    sp.add_parser("generate"); sp.add_parser("next")
+    sp.add_parser("generate"); sp.add_parser("next"); sp.add_parser("generate-tamil")
     r = sp.add_parser("render"); r.add_argument("id")
     p = sp.add_parser("publish"); p.add_argument("id"); p.add_argument("--now", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "generate":
         from .generate import generate
         print(generate())
+    elif a.cmd == "generate-tamil":
+        from .tamil import generate
+        print(generate())
     elif a.cmd == "next":
         print(next_unposted())
     elif a.cmd == "render":
-        R.render(a.id); q = json.loads((R.work_dir(a.id) / "quality-report.json").read_text())
+        conv = ROOT / "shorts" / a.id / "conversation.json"
+        if conv.exists():
+            from . import convo
+            convo.render(str(conv), str(conv.parent / "voices"))
+            R.qa(a.id, json.loads((R.work_dir(a.id) / "timeline.json").read_text()))
+        else:
+            R.render(a.id)
+        q = json.loads((R.work_dir(a.id) / "quality-report.json").read_text())
         print(json.dumps(q)); sys.exit(0 if q["publishable"] else 4)
     else:
         sys.exit(publish(a.id, a.now))

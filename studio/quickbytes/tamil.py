@@ -1,0 +1,108 @@
+"""Daily Tamil Priya-and-Arun script writer: topic queue -> Groq LLM -> independent fact-check -> conversation.json.
+
+The writer returns, for every line, the Tamil to SPEAK (English tech words spelled in Tamil script so the voice
+reads them naturally), the CAPTION (Tamil with English key names kept in English), an English gloss (only for the
+fact-checker) and what to show on screen. Auto-approved only when the checker returns "pass" with zero issues.
+
+    python -m studio.quickbytes.tamil            # writes shorts/qbNNN-<slug>-tamil/conversation.json, prints the id
+"""
+from __future__ import annotations
+import json, re
+import requests
+from ..core import ROOT, log
+from ..script.generate import chat, GEN_MODEL, VERIFY_MODEL
+
+QUEUE = ROOT / "config" / "quickbytes_topics.json"
+SPEAKERS = {
+    "priya": {"name": "Priya", "color": [255, 112, 166],
+              "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."},
+    "arun": {"name": "Arun", "color": [88, 196, 255],
+             "parler": "A young male speaker with a slightly low pitch speaks in a friendly, expressive and slightly fast tone. Very clear audio, the voice sounds close up."},
+}
+
+GEN_SYS = """You write 40-55 second Instagram Reels in spoken Tamil (Chennai college-student style, friendly, natural, a little playful)
+for the tech page MULTIMAX QUICK BYTES. Two presenters talk to each other: Priya (girl, the one who knows the trick) and Arun (boy, curious).
+Format: Priya opens with a scroll-stopping hook (who it is for + what they gain, e.g. "nobody tells you this before your first internship"),
+Arun reacts with the problem, Priya shows exactly 3 tips, Arun asks short natural follow-ups, Arun closes with a follow call.
+Return ONLY JSON:
+{"title": str (English, <=10 words),
+ "lines": [8-12 objects {"who": "priya" or "arun",
+   "say": str (Tamil script ONLY - write English tech words in Tamil letters, e.g. "கண்ட்ரோல் பி", "கிட் கமிட்"; 3-28 words),
+   "caption": str (same sentence for on-screen captions: Tamil, but keep key names, commands and code in English letters),
+   "english": str (plain English meaning, for fact-checking),
+   "screen": one of {"kind":"code","file":str,"lines":[1-10 short code lines],"highlight":[line indexes]} |
+             {"kind":"terminal","lines":["$ command", "output line", ...]} |
+             {"kind":"card","text":str (<=8 words, Tamil or English)} | {"kind":"follow"},
+   optional "keys": [1-3 key labels like "Ctrl","D"] inside screen}],
+ "caption": str (Instagram caption in Tamil with English key words, <=300 chars, ends with a question, 1-2 emoji),
+ "hashtags": [5-8, include "#multimax" and "#tamilcoding"],
+ "claims": [every technical claim, in English]}
+Rules: lines alternate naturally (no speaker talks 3 times in a row); first line is priya, last line is arun with "follow" screen;
+only state things exactly true for current default versions, say the OS when it matters; no prices, no claims about people or companies;
+never copy any creator's wording."""
+VER_SYS = """You are a strict technical fact-checker. You get a short Tamil script with an English gloss per line and a list of claims.
+Check every command, shortcut and statement. Return ONLY JSON: {"verdict": "pass" or "fail", "issues": [short strings]}. Pass only if all are accurate."""
+
+SCREEN_KINDS = {"code", "terminal", "card", "follow"}
+
+
+def has_tamil(s: str) -> bool:
+    return any("\u0b80" <= c <= "\u0bff" for c in s)
+
+
+def validate(d: dict) -> list[str]:
+    e, L = [], d.get("lines", [])
+    if not 8 <= len(L) <= 12: e.append(f"need 8-12 lines, got {len(L)}")
+    for i, ln in enumerate(L):
+        if ln.get("who") not in SPEAKERS: e.append(f"line {i} speaker")
+        if not has_tamil(ln.get("say", "")): e.append(f"line {i} say must be Tamil")
+        if re.search(r"[A-Za-z]{3,}", ln.get("say", "")): e.append(f"line {i} say has English letters (write them in Tamil script)")
+        if not ln.get("caption") or not ln.get("english"): e.append(f"line {i} caption/english missing")
+        if (ln.get("screen") or {}).get("kind") not in SCREEN_KINDS: e.append(f"line {i} screen kind")
+        if i >= 2 and L[i - 1].get("who") == L[i - 2].get("who") == ln.get("who"): e.append(f"line {i}: same speaker 3 times")
+    if L and L[0].get("who") != "priya": e.append("first line must be priya")
+    if L and (L[-1].get("who") != "arun" or (L[-1].get("screen") or {}).get("kind") != "follow"): e.append("last line must be arun + follow")
+    tags = d.get("hashtags", [])
+    if not 4 <= len(tags) <= 10 or not all(t.startswith("#") and " " not in t for t in tags): e.append("hashtags")
+    if not d.get("caption"): e.append("caption missing")
+    return e
+
+
+def used() -> set[str]:
+    d = ROOT / "shorts"
+    return {re.sub(r"^qb\d+-|-tamil$", "", p.name) for p in d.iterdir() if p.is_dir()} if d.exists() else set()
+
+
+def generate(session=requests) -> str:
+    topics = json.loads(QUEUE.read_text())["topics"]
+    have = used()
+    topic = next((t for t in topics if t["slug"] not in have), None)
+    if not topic:
+        raise RuntimeError("topic queue exhausted - add topics to config/quickbytes_topics.json")
+    number = len(list((ROOT / "shorts").iterdir())) + 1 if (ROOT / "shorts").exists() else 1
+    d, errs = None, []
+    for _ in range(3):
+        d = chat(GEN_MODEL, GEN_SYS, json.dumps(topic, ensure_ascii=False), session)
+        errs = validate(d)
+        if not errs:
+            break
+    if errs:
+        raise RuntimeError(f"Tamil script failed validation: {errs}")
+    v = chat(VERIFY_MODEL, VER_SYS, json.dumps({"lines": [{"who": l["who"], "english": l["english"], "screen": l["screen"]} for l in d["lines"]],
+                                                 "claims": d.get("claims", [])}, ensure_ascii=False), session)
+    ok = v.get("verdict") == "pass" and not v.get("issues")
+    sid = f"qb{number:03d}-{topic['slug']}-tamil"
+    conv = {"id": sid, "series": "QUICK BYTES", "format": "conversation", "language": "ta", "title": d.get("title", topic["brief"]),
+            "speakers": SPEAKERS, "lines": [{**l, "demo": "screen"} for l in d["lines"]],
+            "caption": d["caption"], "hashtags": d["hashtags"], "claims": d.get("claims", []), "approved_for_publish": ok,
+            "review_notes": {"fact_check_verdict": v.get("verdict"), "issues": v.get("issues", []), "generated_by": GEN_MODEL, "verified_by": VERIFY_MODEL,
+                             "note": "Facts are checked by a second model from the English gloss; Tamil wording itself is not human-checked."}}
+    out = ROOT / "shorts" / sid
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "conversation.json").write_text(json.dumps(conv, indent=2, ensure_ascii=False))
+    log(sid, "quickbytes", f"Tamil script written, approved={ok}", issues=v.get("issues", []))
+    return sid
+
+
+if __name__ == "__main__":
+    print(generate())

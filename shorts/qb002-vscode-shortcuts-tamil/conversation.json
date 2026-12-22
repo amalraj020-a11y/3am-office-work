@@ -6,33 +6,108 @@
   "title": "3 VS Code shortcuts nobody tells you before your first internship",
   "hook_source": "youtube-agent-skill yt-script: 5 hooks scored with hookscore.py, winner 'Nobody told you these 3 VS Code shortcuts before your first internship.' (69, WORKABLE, The Comparison)",
   "speakers": {
-    "priya": {"name": "Priya", "instruct": "female, young adult, moderate pitch", "color": [255, 112, 166]},
-    "arun":  {"name": "Arun",  "instruct": "male, young adult, moderate pitch", "color": [88, 196, 255]}
+    "priya": {
+      "name": "Priya",
+      "instruct": "female, young adult, moderate pitch",
+      "color": [
+        255,
+        112,
+        166
+      ],
+      "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."
+    },
+    "arun": {
+      "name": "Arun",
+      "instruct": "male, young adult, moderate pitch",
+      "color": [
+        88,
+        196,
+        255
+      ],
+      "parler": "A young male speaker with a slightly low pitch speaks in a friendly, expressive and slightly fast tone. Very clear audio, the voice sounds close up."
+    }
   },
   "lines": [
-    {"who": "priya", "demo": "title", "say": "முதல் இன்டர்ன்ஷிப்புக்கு முன்னாடி யாருமே சொல்லித்தராத மூணு வீ எஸ் கோட் ஷார்ட்கட்ஸ் இது!",
-     "caption": "முதல் இன்டர்ன்ஷிப்புக்கு முன்னாடி யாருமே சொல்லித்தராத 3 VS Code ஷார்ட்கட்ஸ்!"},
-    {"who": "arun", "demo": "scroll", "say": "ஒரு ஃபைல தேடவே பத்து நிமிஷம் ஸ்க்ரோல் பண்ணிட்டு இருக்கேன், ப்ரியா!",
-     "caption": "ஒரு ஃபைல தேடவே 10 நிமிஷம் ஸ்க்ரோல் பண்ணிட்டு இருக்கேன்!"},
-    {"who": "priya", "demo": "quickopen", "say": "கண்ட்ரோல் பி அழுத்து. ஃபைல் பேர்ல ரெண்டு எழுத்து டைப் பண்ணு. அவ்வளவுதான்.",
-     "caption": "Ctrl + P அழுத்து. ஃபைல் பேர்ல 2 எழுத்து டைப் பண்ணு. அவ்வளவுதான்."},
-    {"who": "arun", "demo": "manyuses", "say": "ஓ, உடனே திறந்துடுச்சு! சரி, இந்த பேர் பத்து இடத்துல இருக்கு. ஒவ்வொண்ணா மாத்தணுமா?",
-     "caption": "உடனே திறந்துடுச்சு! இந்த பேர் 10 இடத்துல இருக்கு. ஒவ்வொண்ணா மாத்தணுமா?"},
-    {"who": "priya", "demo": "ctrld", "say": "வேணாம். அந்த வார்த்தைய செலக்ட் பண்ணி கண்ட்ரோல் டி அழுத்து. ஒவ்வொரு தடவையும் அடுத்த இடமும் சேரும். எல்லாத்தையும் ஒரே நேரத்துல மாத்திடலாம்.",
-     "caption": "வார்த்தைய செலக்ட் பண்ணி Ctrl + D. ஒவ்வொரு தடவையும் அடுத்த இடமும் சேரும். எல்லாத்தையும் ஒரே நேரத்துல மாத்திடலாம்."},
-    {"who": "arun", "demo": "cursorline", "say": "செம்ம! இந்த லைன மேல கொண்டு போக கட் பேஸ்ட் தான் பண்ணணுமா?",
-     "caption": "செம்ம! இந்த லைன மேல கொண்டு போக Cut, Paste தான் பண்ணணுமா?"},
-    {"who": "priya", "demo": "moveline", "say": "இல்ல. ஆல்ட் பிடிச்சுக்கிட்டு மேல் அம்புக்குறிய அழுத்து. லைனே மேல ஏறிடும்.",
-     "caption": "இல்ல. Alt பிடிச்சுக்கிட்டு ↑ அழுத்து. லைனே மேல ஏறிடும்."},
-    {"who": "arun", "demo": "mac", "say": "மேக்ல?", "caption": "Mac-ல?"},
-    {"who": "priya", "demo": "mac", "say": "கண்ட்ரோலுக்கு பதிலா கமாண்ட். ஆல்ட்டுக்கு பதிலா ஆப்ஷன்.",
-     "caption": "Ctrl-க்கு பதிலா Cmd. Alt-க்கு பதிலா Option."},
-    {"who": "arun", "demo": "follow", "say": "இந்த மாதிரி தினமும் ஒரு டெக் டிரிக் வேணும்னா, ஃபாலோ பண்ணுங்க!",
-     "caption": "தினமும் ஒரு டெக் டிரிக் வேணும்னா, Follow பண்ணுங்க!"}
+    {
+      "who": "priya",
+      "demo": "title",
+      "say": "முதல் இன்டர்ன்ஷிப்புக்கு முன்னாடி யாருமே சொல்லித்தராத மூணு வீ எஸ் கோட் ஷார்ட்கட்ஸ் இது!",
+      "caption": "முதல் இன்டர்ன்ஷிப்புக்கு முன்னாடி யாருமே சொல்லித்தராத 3 VS Code ஷார்ட்கட்ஸ்!"
+    },
+    {
+      "who": "arun",
+      "demo": "scroll",
+      "say": "ஒரு ஃபைல தேடவே பத்து நிமிஷம் ஸ்க்ரோல் பண்ணிட்டு இருக்கேன், ப்ரியா!",
+      "caption": "ஒரு ஃபைல தேடவே 10 நிமிஷம் ஸ்க்ரோல் பண்ணிட்டு இருக்கேன்!"
+    },
+    {
+      "who": "priya",
+      "demo": "quickopen",
+      "say": "கண்ட்ரோல் பி அழுத்து. ஃபைல் பேர்ல ரெண்டு எழுத்து டைப் பண்ணு. அவ்வளவுதான்.",
+      "caption": "Ctrl + P அழுத்து. ஃபைல் பேர்ல 2 எழுத்து டைப் பண்ணு. அவ்வளவுதான்."
+    },
+    {
+      "who": "arun",
+      "demo": "manyuses",
+      "say": "ஓ, உடனே திறந்துடுச்சு! சரி, இந்த பேர் பத்து இடத்துல இருக்கு. ஒவ்வொண்ணா மாத்தணுமா?",
+      "caption": "உடனே திறந்துடுச்சு! இந்த பேர் 10 இடத்துல இருக்கு. ஒவ்வொண்ணா மாத்தணுமா?"
+    },
+    {
+      "who": "priya",
+      "demo": "ctrld",
+      "say": "வேணாம். அந்த வார்த்தைய செலக்ட் பண்ணி கண்ட்ரோல் டி அழுத்து. ஒவ்வொரு தடவையும் அடுத்த இடமும் சேரும். எல்லாத்தையும் ஒரே நேரத்துல மாத்திடலாம்.",
+      "caption": "வார்த்தைய செலக்ட் பண்ணி Ctrl + D. ஒவ்வொரு தடவையும் அடுத்த இடமும் சேரும். எல்லாத்தையும் ஒரே நேரத்துல மாத்திடலாம்."
+    },
+    {
+      "who": "arun",
+      "demo": "cursorline",
+      "say": "செம்ம! இந்த லைன மேல கொண்டு போக கட் பேஸ்ட் தான் பண்ணணுமா?",
+      "caption": "செம்ம! இந்த லைன மேல கொண்டு போக Cut, Paste தான் பண்ணணுமா?"
+    },
+    {
+      "who": "priya",
+      "demo": "moveline",
+      "say": "இல்ல. ஆல்ட் பிடிச்சுக்கிட்டு மேல் அம்புக்குறிய அழுத்து. லைனே மேல ஏறிடும்.",
+      "caption": "இல்ல. Alt பிடிச்சுக்கிட்டு ↑ அழுத்து. லைனே மேல ஏறிடும்."
+    },
+    {
+      "who": "arun",
+      "demo": "mac",
+      "say": "மேக்ல?",
+      "caption": "Mac-ல?"
+    },
+    {
+      "who": "priya",
+      "demo": "mac",
+      "say": "கண்ட்ரோலுக்கு பதிலா கமாண்ட். ஆல்ட்டுக்கு பதிலா ஆப்ஷன்.",
+      "caption": "Ctrl-க்கு பதிலா Cmd. Alt-க்கு பதிலா Option."
+    },
+    {
+      "who": "arun",
+      "demo": "follow",
+      "say": "இந்த மாதிரி தினமும் ஒரு டெக் டிரிக் வேணும்னா, ஃபாலோ பண்ணுங்க!",
+      "caption": "தினமும் ஒரு டெக் டிரிக் வேணும்னா, Follow பண்ணுங்க!"
+    }
   ],
   "caption": "முதல் இன்டர்ன்ஷிப்புக்கு முன்னாடி இந்த 3 VS Code ஷார்ட்கட் தெரிஞ்சுக்கோங்க ⚡ Ctrl+P, Ctrl+D, Alt+↑/↓ (Mac: Cmd, Option). நீங்க அதிகமா யூஸ் பண்றது எது? 👇",
-  "hashtags": ["#vscode", "#tamilcoding", "#codingtamil", "#programmingtamil", "#techtamil", "#learntocode", "#multimax"],
-  "claims": ["Ctrl+P opens Quick Open in VS Code on Windows and Linux (Cmd+P on macOS)", "Ctrl+D adds the next occurrence of the selection (Cmd+D on macOS)", "Alt+Up/Down moves the current line (Option+Up/Down on macOS)"],
+  "hashtags": [
+    "#vscode",
+    "#tamilcoding",
+    "#codingtamil",
+    "#programmingtamil",
+    "#techtamil",
+    "#learntocode",
+    "#multimax"
+  ],
+  "claims": [
+    "Ctrl+P opens Quick Open in VS Code on Windows and Linux (Cmd+P on macOS)",
+    "Ctrl+D adds the next occurrence of the selection (Cmd+D on macOS)",
+    "Alt+Up/Down moves the current line (Option+Up/Down on macOS)"
+  ],
   "approved_for_publish": false,
-  "review_notes": {"written_by": "Claude (sample for owner review)", "fact_check": "checked against code.visualstudio.com tips and tricks page", "issues": []}
+  "review_notes": {
+    "written_by": "Claude (sample for owner review)",
+    "fact_check": "checked against code.visualstudio.com tips and tricks page",
+    "issues": []
+  }
 }

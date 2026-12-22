@@ -43,3 +43,12 @@ cloning so each presenter keeps the same voice). Runs on a free GitHub CPU runne
   alternative: `ai4bharat/indic-parler-tts` (Apache-2.0, gated: needs a Hugging Face token after accepting its terms).
 * **Duix-Avatar: non-commercial** unless you register with Duix and get written permission, and it needs an
   NVIDIA GPU PC (RTX 4070 recommended, ~100 GB disk, Docker). It cannot run on free GitHub runners.
+
+## Daily Tamil Reels (chosen Dec 22: AI4Bharat voices)
+* Script: `python -m studio.quickbytes.pipeline generate-tamil` (Groq, Priya/Arun, 8-12 lines, Tamil speech with English
+  words spelled in Tamil script, captions keep English key names, English gloss for the fact-checker, a screen per line:
+  code / terminal / card / follow).
+* Voices: `studio/voice/indicparler_tts.py` (ai4bharat/indic-parler-tts, Apache-2.0). Priya = named Tamil speaker
+  "Jaya"; Arun = described male voice (Tamil has no named male speaker, so his voice may vary a little between lines).
+  Needs the `HF_TOKEN` secret after accepting the model's terms on Hugging Face.
+* QA blocks posting any Reel whose voice model is not cleared for commercial use (OmniVoice samples cannot post).

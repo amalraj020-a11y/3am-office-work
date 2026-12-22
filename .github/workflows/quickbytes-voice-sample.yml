@@ -1,6 +1,7 @@
-name: QUICK BYTES - Tamil voice sample (OmniVoice on CPU)
+name: QUICK BYTES - Tamil voices (AI4Bharat Indic Parler-TTS on CPU)
 
-# Runs on pushes to the review branch only. Makes voice files for review; it never posts anything.
+# Makes Priya and Arun's voices for every conversation on the review branch that doesn't have AI4Bharat voices yet,
+# and keeps them on the branch. It never posts anything. Needs the HF_TOKEN secret (gated model).
 on:
   push:
     branches: [quick-bytes-reels]
@@ -12,26 +13,37 @@ permissions: { contents: write }
 jobs:
   voices:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - name: Install OmniVoice (CPU build of PyTorch)
+      - name: Check the Hugging Face key
+        id: key
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
         run: |
-          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install omnivoice soundfile
-      - name: Synthesize every conversation that has no voices yet
+          if [ -z "$HF_TOKEN" ]; then echo "::notice title=Waiting for HF_TOKEN::Add a Hugging Face read token as the HF_TOKEN secret after accepting the ai4bharat/indic-parler-tts terms"; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.ok == 'true'
+        with: { python-version: "3.11" }
+      - name: Install Indic Parler-TTS (CPU)
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install git+https://github.com/huggingface/parler-tts.git soundfile
+      - name: Make voices
+        if: steps.key.outputs.ok == 'true'
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
         run: |
           for f in shorts/*/conversation.json; do
             d=$(dirname "$f")
-            [ -f "$d/voices/voices.json" ] && { echo "skip $d (voices already made)"; continue; }
-            python -m studio.voice.omnivoice_tts "$f" "$d/voices"
+            if [ -f "$d/voices/voices.json" ] && grep -q indic-parler "$d/voices/voices.json"; then echo "skip $d"; continue; fi
+            rm -rf "$d/voices"
+            python -m studio.voice.indicparler_tts "$f" "$d/voices"
           done
-      - name: Save the voices on this review branch (so the Reel can be rendered anywhere)
+      - name: Keep the voices on this review branch
+        if: steps.key.outputs.ok == 'true'
         run: |
           git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
-          git add shorts/*/voices || true
+          git add -A shorts/*/voices || true
           git diff --cached --quiet && exit 0
-          git commit -m "Tamil voices (OmniVoice) [skip ci]"
+          git commit -m "Tamil voices (AI4Bharat Indic Parler-TTS) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"; git push origin "HEAD:${GITHUB_REF_NAME}"

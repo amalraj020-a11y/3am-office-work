@@ -1,4 +1,4 @@
-name: QUICK BYTES - daily Reel (write, render, post at 7 PM IST)
+name: QUICK BYTES - daily Tamil Reel (write, voice, render, post at 7 PM IST)
 
 # Writes and renders one QUICK BYTES Reel a day. Posting to Instagram stays OFF until the repo variable
 # QUICKBYTES_AUTOPOST is set to "true" (Settings > Secrets and variables > Actions > Variables) and the
@@ -6,7 +6,7 @@ name: QUICK BYTES - daily Reel (write, render, post at 7 PM IST)
 # scheduled runs hours late; a per-day latch (state/instagram-daily.json) makes sure only one Reel goes out a day.
 on:
   schedule:
-    - cron: "30 7 * * *"     # 13:00 IST  write + render today's Reel
+    - cron: "30 4 * * *"     # 10:00 IST  write + voice + render today's Reel (voices take ~30-60 min on CPU)
     - cron: "0 13 * * *"     # 18:30 IST  post (waits for 19:00 IST)
     - cron: "0 14 * * *"     # 19:30 IST  post retry if the first trigger was skipped or late
     - cron: "30 15 * * *"    # 21:00 IST  post retry
@@ -23,15 +23,17 @@ env:
 
 jobs:
   make:
-    if: (github.event_name == 'schedule' && github.event.schedule == '30 7 * * *') || (github.event_name == 'workflow_dispatch' && inputs.action == 'make')
+    if: (github.event_name == 'schedule' && github.event.schedule == '30 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.action == 'make')
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13", cache: pip }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-inter fonts-dejavu-core
-      - run: pip install -r requirements.txt piper-tts pillow
+      - run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt pillow soundfile git+https://github.com/huggingface/parler-tts.git
       - name: Write today's script (or use the one given)
         id: w
         env: { GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}" }
@@ -39,11 +41,15 @@ jobs:
           S="${{ inputs.short }}"
           if [ -z "$S" ]; then
             [ -n "$GROQ_API_KEY" ] || { echo "::error title=Missing secret::GROQ_API_KEY"; exit 1; }
-            S="$(python -m studio.quickbytes.pipeline generate | tail -n1)"
+            S="$(python -m studio.quickbytes.pipeline generate-tamil | tail -n1)"
           fi
           echo "short=$S" >> "$GITHUB_OUTPUT"
-      - name: Voices
-        run: python -m piper.download_voices en_US-ryan-medium --data-dir "$PIPER_VOICES"
+      - name: Tamil voices (AI4Bharat Indic Parler-TTS)
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: |
+          [ -n "$HF_TOKEN" ] || { echo "::error title=Missing secret::HF_TOKEN"; exit 1; }
+          D="shorts/${{ steps.w.outputs.short }}"
+          [ -f "$D/voices/voices.json" ] || python -m studio.voice.indicparler_tts "$D/conversation.json" "$D/voices"
       - name: Render + QA
         run: python -m studio.quickbytes.pipeline render "${{ steps.w.outputs.short }}"
       - name: Store video (GitHub Release)
@@ -55,11 +61,11 @@ jobs:
       - name: Commit script
         run: |
           git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
-          git add shorts state 2>/dev/null; git commit -m "QUICK BYTES ${{ steps.w.outputs.short }} [skip ci]" || exit 0
+          git add -A shorts state 2>/dev/null; git commit -m "QUICK BYTES ${{ steps.w.outputs.short }} [skip ci]" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"; git push origin "HEAD:${GITHUB_REF_NAME}"
 
   post:
-    if: (github.event_name == 'schedule' && github.event.schedule != '30 7 * * *' && vars.QUICKBYTES_AUTOPOST == 'true') || (github.event_name == 'workflow_dispatch' && inputs.action == 'post')
+    if: (github.event_name == 'schedule' && github.event.schedule != '30 4 * * *' && vars.QUICKBYTES_AUTOPOST == 'true') || (github.event_name == 'workflow_dispatch' && inputs.action == 'post')
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:

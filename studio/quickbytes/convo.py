@@ -139,10 +139,13 @@ def build_audio(conv: dict, vdir: Path, wd: Path) -> dict:
     level = np.clip(level / (np.percentile(level[level > 1e-3], 90) if (level > 1e-3).any() else 1), 0, 1)
     vrep = json.loads((vdir / "voices.json").read_text()) if (vdir / "voices.json").exists() else {}
     items.insert(0, {"kind": "music", "name": "brush_groove", "source": "procedurally generated (synth.py)", "licence": "Original work", "cleared": True})
-    items.insert(0, {"kind": "voice", "name": "OmniVoice designed voices (Priya, Arun)", "source": vrep.get("model", "k2-fsa/OmniVoice"),
-                     "licence": "Generated speech. Model licence CC-BY-NC: commercial use needs the owner's decision", "cleared": False})
+    model = vrep.get("model", "unknown")
+    commercial_ok = model == "ai4bharat/indic-parler-tts"
+    items.insert(0, {"kind": "voice", "name": "Priya and Arun (generated speech)", "source": model,
+                     "licence": "Apache-2.0 (commercial use allowed)" if commercial_ok else "Model licence does not allow commercial use (e.g. OmniVoice CC-BY-NC)",
+                     "cleared": commercial_ok})
     (wd / "audio-licence-log.json").write_text(json.dumps({"short": conv["id"], "generated": now_ist().isoformat(timespec="seconds"), "items": items}, indent=2, ensure_ascii=False))
-    tl = {"total_seconds": total, "segments": segs, "voice_providers": ["omnivoice"]}
+    tl = {"total_seconds": total, "segments": segs, "voice_providers": [model]}
     (wd / "timeline.json").write_text(json.dumps(tl, indent=2, ensure_ascii=False))
     return {"tl": tl, "level": level}
 
@@ -245,6 +248,20 @@ class Editor:
                 d.text((x, yy), s, font=self.f, fill=SYN[kind]); x += self.f.getlength(s)
 
 
+KW = {"def", "return", "import", "from", "const", "let", "var", "function", "if", "else", "for", "in", "while", "class",
+      "export", "default", "SELECT", "FROM", "WHERE", "GROUP", "BY", "ORDER", "print", "async", "await", "True", "False", "None"}
+
+
+def colorize(line: str):
+    """Tiny tokenizer for on-screen code: keywords, strings, numbers, comments, everything else."""
+    import re
+    out = []
+    for tok in re.findall(r'\s+|"[^"]*"|\'[^\']*\'|#.*|//.*|\w+|.', line):
+        kind = "kw" if tok in KW else "str" if tok[:1] in "\"'" else "cm" if tok.startswith(("#", "//")) else "num" if tok.isdigit() else "txt"
+        out.append((tok, kind))
+    return out
+
+
 def occurrences(lines):
     out = []
     for i, toks in enumerate(lines):
@@ -333,6 +350,8 @@ class Convo:
 
     # ---- screen demo per line
     def demo(self, im, sg, lt, t):
+        if sg.get("screen"):
+            return self.screen(im, sg["screen"], lt, t)
         ed, kind = self.ed, sg["demo"]
         segs = self.tl["segments"]
         done = {s["demo"] for s in segs if s["end"] < t}
@@ -378,6 +397,61 @@ class Convo:
             self.mac_card(im, lt if sg["who"] == "arun" else lt + 1.5)
         if kind == "follow":
             self.follow_card(im, lt, t)
+
+
+    # ---- generic screens used by the daily generator (any topic)
+    def screen(self, im, sc, lt, t):
+        kind = sc.get("kind")
+        if kind == "code":
+            ed = self.ed
+            ed.sidebar(im, sel=None)
+            ed.tab(im, sc.get("file", "main.py"))
+            lines = sc.get("lines", [])[:14]
+            shown = min(len(lines), 1 + int(lt * 6))
+            toks = [colorize(l) for l in lines[:shown]]
+            hl = sc.get("highlight", [])
+            boxes = [(i, len(lines[i]) - len(lines[i].lstrip()), len(lines[i].strip())) for i in hl if i < shown]
+            ed.code(im, toks, sel_boxes=boxes)
+        elif kind == "terminal":
+            self.terminal(im, sc.get("lines", []), lt)
+        else:
+            im.alpha_composite(self.c("dim", lambda: Image.new("RGBA", (W, H), (8, 10, 22, 0))))
+        if sc.get("keys"):
+            self.badge(im, sc["keys"], lt)
+        if kind == "card" or sc.get("text"):
+            card = self.c(("card", sc.get("text", "")), lambda: self._card(sc.get("text", "")))
+            a = ease_back(lt / 0.45)
+            paste_center(im, card, W // 2, 600, scale=max(0.01, 0.8 + 0.2 * a), alpha=min(1, max(0, a)))
+        if kind == "follow":
+            self.follow_card(im, lt, t)
+
+    def terminal(self, im, lines, lt):
+        x0, y0, x1, y1 = EX
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([x0, y0 + 56, x1, y1], 22, fill=(16, 18, 22)); d.rectangle([x0, y0 + 56, x1, y0 + 80], fill=(16, 18, 22))
+        d.text((x0 + 30, y0 + 70), "TERMINAL", font=latin_font("bold", 22), fill=(140, 146, 158))
+        f = MONO(40); y = y0 + 130; chars = int(lt * 22)
+        for ln in lines[:12]:
+            is_cmd = ln.startswith("$")
+            txt = ln if not is_cmd else ln[:max(0, min(len(ln), chars))]
+            d.text((x0 + 30, y), txt, font=f, fill=(152, 195, 121) if is_cmd else (200, 205, 214))
+            if is_cmd and chars < len(ln):
+                if int(lt * 3) % 2:
+                    d.rectangle([x0 + 30 + f.getlength(txt), y, x0 + 46 + f.getlength(txt), y + 34], fill=WHITE)
+                break
+            chars -= len(ln) if is_cmd else 0
+            y += 64
+
+    def _card(self, text):
+        size = 60; words = text.split(); lines = wrap_words(words, size, 820)
+        h = 80 + 92 * len(lines)
+        im = Image.new("RGBA", (900, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, 899, h - 1], 36, fill=(12, 14, 28, 240), outline=YELLOW, width=5)
+        sp = mixed_width(" ", size)
+        for r, idxs in enumerate(lines):
+            ln = " ".join(words[j] for j in idxs); w = mixed_width(ln, size)
+            draw_mixed(d, ((900 - w) / 2, 40 + r * 92), ln, size, WHITE if r else YELLOW)
+        return im
 
     def badge(self, im, keys, lt):
         b = self.c(("badge",) + tuple(keys), lambda: keybadge(keys))

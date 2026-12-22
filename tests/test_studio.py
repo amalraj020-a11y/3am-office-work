@@ -278,3 +278,40 @@ def test_generator_revises_after_failed_factcheck(env, monkeypatch):
     ep_id = g.generate(session=S())
     ep = json.loads((env / "root" / "episodes" / ep_id / "episode.json").read_text())
     assert ep["approved_for_publish"] is True and ep["caption"] == "Cap?"
+
+
+FAKE_TAMIL = {
+    "title": "3 Git commands to undo mistakes",
+    "lines": [
+        {"who": "priya", "say": "கிட்ல தப்பு பண்ணிட்டா பயப்படாத!", "caption": "Git-ல தப்பு பண்ணிட்டா பயப்படாத!", "english": "Don't panic about Git mistakes", "screen": {"kind": "card", "text": "3 Git UNDO tricks"}},
+        {"who": "arun", "say": "நான் தப்பான ஃபைல மாத்திட்டேன்!", "caption": "நான் தப்பான file-ஐ மாத்திட்டேன்!", "english": "I changed the wrong file", "screen": {"kind": "terminal", "lines": ["$ git status", "modified: app.js"]}},
+        {"who": "priya", "say": "கிட் ரிஸ்டோர் போடு.", "caption": "git restore போடு.", "english": "Use git restore", "screen": {"kind": "terminal", "lines": ["$ git restore app.js"]}},
+        {"who": "arun", "say": "கமிட் மெசேஜ் தப்பா இருக்கு!", "caption": "Commit message தப்பா இருக்கு!", "english": "The commit message is wrong", "screen": {"kind": "code", "file": "notes.txt", "lines": ["fix bug"], "highlight": [0]}},
+        {"who": "priya", "say": "கிட் கமிட் அமெண்ட் போடு.", "caption": "git commit --amend போடு.", "english": "Use git commit --amend", "screen": {"kind": "terminal", "lines": ["$ git commit --amend"]}},
+        {"who": "arun", "say": "பழைய கமிட்ட கேன்சல் பண்ணணும்.", "caption": "பழைய commit-ஐ cancel பண்ணணும்.", "english": "I need to undo an old commit", "screen": {"kind": "card", "text": "Undo old commit?"}},
+        {"who": "priya", "say": "கிட் ரிவர்ட் போடு. ஹிஸ்டரி அழியாது.", "caption": "git revert போடு. History அழியாது.", "english": "Use git revert; history is kept", "screen": {"kind": "terminal", "lines": ["$ git revert a1b2c3d"]}},
+        {"who": "arun", "say": "தினமும் ஒரு டெக் டிரிக் வேணும்னா ஃபாலோ பண்ணுங்க!", "caption": "தினமும் ஒரு டெக் டிரிக் வேணும்னா Follow பண்ணுங்க!", "english": "Follow for a daily tech trick", "screen": {"kind": "follow"}},
+    ],
+    "caption": "Git தப்புகளை எப்படி சரி பண்றது? 👇", "hashtags": ["#git", "#tamilcoding", "#multimax", "#coding", "#tech"],
+    "claims": ["git restore discards working-tree changes", "git commit --amend edits the last commit", "git revert makes a new commit that undoes an old one"],
+}
+
+
+def test_tamil_validate():
+    from studio.quickbytes import tamil
+    assert tamil.validate(FAKE_TAMIL) == []
+    bad = json.loads(json.dumps(FAKE_TAMIL)); bad["lines"][2]["say"] = "git restore போடு"
+    assert any("English letters" in e for e in tamil.validate(bad))
+
+
+def test_tamil_generator_fake_llm(env, monkeypatch):
+    from studio.quickbytes import tamil
+    from studio import core
+    monkeypatch.setattr(tamil, "ROOT", core.ROOT)
+    monkeypatch.setattr(tamil, "QUEUE", Path(__file__).resolve().parents[1] / "config/quickbytes_topics.json")
+    (core.ROOT / "shorts").mkdir()
+    answers = [FAKE_TAMIL, {"verdict": "pass", "issues": []}]
+    monkeypatch.setattr(tamil, "chat", lambda *a, **k: answers.pop(0))
+    sid = tamil.generate()
+    conv = json.loads((core.ROOT / "shorts" / sid / "conversation.json").read_text())
+    assert sid.endswith("-tamil") and conv["approved_for_publish"] is True and conv["speakers"]["priya"]["parler"].startswith("Jaya")

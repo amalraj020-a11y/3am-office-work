@@ -127,10 +127,48 @@ def test_slot_logic(monkeypatch):
     from studio.publish import instagram as ig
     import datetime as dt
     from studio import core
-    now = dt.datetime(2026, 12, 18, 17, 30, tzinfo=core.IST)
-    monkeypatch.setattr(ig, "now_ist", lambda: now)
-    with pytest.raises(ig.PublishBlocked, match="passed"):
-        ig.wait_until_ist("15:00")           # 2.5 h late -> refuse stale post
+    sleeps = []
+    monkeypatch.setattr(ig.time, "sleep", lambda s: sleeps.append(s))
+    def at(d, h, m):
+        monkeypatch.setattr(ig, "now_ist", lambda: dt.datetime(2026, 12, d, h, m, tzinfo=core.IST))
+    at(18, 17, 30); ig.wait_until_ist("15:00")            # 2.5 h late (GitHub delay) -> publish now
+    at(18, 20, 0); ig.wait_until_ist("15:00")             # 5 h late -> still inside the 6 h window
+    assert sleeps == []
+    at(19, 4, 0)
+    with pytest.raises(ig.PublishBlocked, match="away"):
+        ig.wait_until_ist("15:00")                         # 13 h late and 11 h early -> refuse
+    at(19, 14, 0); ig.wait_until_ist("15:00")             # 60 min early -> waits
+    assert sleeps == [3600]
+
+
+def test_daily_latch(tmp_path, monkeypatch):
+    from studio.publish import instagram as ig
+    monkeypatch.setattr(ig, "DAILY", tmp_path / "d.json")
+    assert not ig.posted_today("quickbytes")
+    ig.mark_posted_today("quickbytes")
+    assert ig.posted_today("quickbytes") and not ig.posted_today("cinematic")
+
+
+def test_quickbytes_validate_and_sample():
+    from studio.quickbytes import generate as g
+    s = json.loads((Path(__file__).resolve().parents[1] / "shorts/qb001-vscode-shortcuts/short.json").read_text())
+    assert g.validate(s) == []
+    bad = dict(s, beats=s["beats"][:2])
+    assert "need exactly 3 beats" in g.validate(bad)
+
+
+def test_quickbytes_generator_fake_llm(env, monkeypatch):
+    from studio.quickbytes import generate as g
+    from studio import core
+    sample = json.loads((Path(__file__).resolve().parents[1] / "shorts/qb001-vscode-shortcuts/short.json").read_text())
+    monkeypatch.setattr(g, "ROOT", core.ROOT)
+    monkeypatch.setattr(g, "QUEUE", Path(__file__).resolve().parents[1] / "config/quickbytes_topics.json")
+    (core.ROOT / "shorts").mkdir()
+    answers = [{k: sample[k] for k in ("title", "hook", "beats", "cta", "caption", "hashtags", "claims")}, {"verdict": "fail", "issues": ["x"]}]
+    monkeypatch.setattr(g, "chat", lambda *a, **k: answers.pop(0))
+    sid = g.generate()
+    out = json.loads((core.ROOT / "shorts" / sid / "short.json").read_text())
+    assert sid == "qb001-vscode-shortcuts" and out["approved_for_publish"] is False and out["review_notes"]["issues"] == ["x"]
 
 
 def test_tracker_never_marks_published_by_itself(env):
@@ -240,3 +278,59 @@ def test_generator_revises_after_failed_factcheck(env, monkeypatch):
     ep_id = g.generate(session=S())
     ep = json.loads((env / "root" / "episodes" / ep_id / "episode.json").read_text())
     assert ep["approved_for_publish"] is True and ep["caption"] == "Cap?"
+
+
+FAKE_TAMIL = {
+    "title": "3 Git commands to undo mistakes",
+    "lines": [
+        {"who": "priya", "say": "கிட்ல தப்பு பண்ணிட்டா பயப்படாத!", "caption": "Git-ல தப்பு பண்ணிட்டா பயப்படாத!", "english": "Don't panic about Git mistakes", "screen": {"kind": "card", "text": "3 Git UNDO tricks"}},
+        {"who": "arun", "say": "நான் தப்பான ஃபைல மாத்திட்டேன்!", "caption": "நான் தப்பான file-ஐ மாத்திட்டேன்!", "english": "I changed the wrong file", "screen": {"kind": "terminal", "lines": ["$ git status", "modified: app.js"]}},
+        {"who": "priya", "say": "கிட் ரிஸ்டோர் போடு.", "caption": "git restore போடு.", "english": "Use git restore", "screen": {"kind": "terminal", "lines": ["$ git restore app.js"]}},
+        {"who": "arun", "say": "கமிட் மெசேஜ் தப்பா இருக்கு!", "caption": "Commit message தப்பா இருக்கு!", "english": "The commit message is wrong", "screen": {"kind": "code", "file": "notes.txt", "lines": ["fix bug"], "highlight": [0]}},
+        {"who": "priya", "say": "கிட் கமிட் அமெண்ட் போடு.", "caption": "git commit --amend போடு.", "english": "Use git commit --amend", "screen": {"kind": "terminal", "lines": ["$ git commit --amend"]}},
+        {"who": "arun", "say": "பழைய கமிட்ட கேன்சல் பண்ணணும்.", "caption": "பழைய commit-ஐ cancel பண்ணணும்.", "english": "I need to undo an old commit", "screen": {"kind": "card", "text": "Undo old commit?"}},
+        {"who": "priya", "say": "கிட் ரிவர்ட் போடு. ஹிஸ்டரி அழியாது.", "caption": "git revert போடு. History அழியாது.", "english": "Use git revert; history is kept", "screen": {"kind": "terminal", "lines": ["$ git revert a1b2c3d"]}},
+        {"who": "arun", "say": "தினமும் ஒரு டெக் டிரிக் வேணும்னா ஃபாலோ பண்ணுங்க!", "caption": "தினமும் ஒரு டெக் டிரிக் வேணும்னா Follow பண்ணுங்க!", "english": "Follow for a daily tech trick", "screen": {"kind": "follow"}},
+    ],
+    "caption": "Git தப்புகளை எப்படி சரி பண்றது? 👇", "hashtags": ["#git", "#tamilcoding", "#multimax", "#coding", "#tech"],
+    "claims": ["git restore discards working-tree changes", "git commit --amend edits the last commit", "git revert makes a new commit that undoes an old one"],
+}
+
+
+def test_tamil_validate():
+    from studio.quickbytes import tamil
+    assert tamil.validate(FAKE_TAMIL) == []
+    bad = json.loads(json.dumps(FAKE_TAMIL)); bad["lines"][2]["say"] = "git restore போடு"
+    assert any("English letters" in e for e in tamil.validate(bad))
+
+
+def test_tamil_generator_fake_llm(env, monkeypatch):
+    from studio.quickbytes import tamil
+    from studio import core
+    monkeypatch.setattr(tamil, "ROOT", core.ROOT)
+    monkeypatch.setattr(tamil, "QUEUE", Path(__file__).resolve().parents[1] / "config/quickbytes_topics.json")
+    (core.ROOT / "shorts").mkdir()
+    answers = [FAKE_TAMIL, {"verdict": "pass", "issues": []}]
+    monkeypatch.setattr(tamil, "chat", lambda *a, **k: answers.pop(0))
+    sid = tamil.generate()
+    conv = json.loads((core.ROOT / "shorts" / sid / "conversation.json").read_text())
+    assert sid.endswith("-tamil") and conv["approved_for_publish"] is True and conv["speakers"]["priya"]["parler"].startswith("Jaya")
+
+
+def test_bharth_slots(tmp_path, monkeypatch):
+    from studio.publish import instagram as ig
+    from studio import core
+    import datetime as dt
+    monkeypatch.setattr(ig, "DAILY", tmp_path / "d.json")
+    def at(d, h, m):
+        monkeypatch.setattr(ig, "now_ist", lambda: dt.datetime(2026, 12, d, h, m, tzinfo=core.IST))
+    at(23, 2, 30); assert ig.pick_slot(["03:00", "15:00"]) == ("03:00", "2026-12-23T03:00")
+    at(23, 7, 0); assert ig.pick_slot(["03:00", "15:00"])[1] == "2026-12-23T03:00"      # 4 h late, still that slot
+    at(23, 14, 0); assert ig.pick_slot(["03:00", "15:00"])[1] == "2026-12-23T15:00"
+    at(23, 1, 30); assert ig.pick_slot(["03:00", "15:00"])[1] == "2026-12-23T03:00"     # yesterday 15:00 is 10.5 h ago
+    at(23, 11, 0)
+    with pytest.raises(ig.PublishBlocked):
+        ig.pick_slot(["03:00", "15:00"])
+    assert not ig.slot_done("3bharth", "2026-12-23T03:00")
+    ig.mark_slot("3bharth", "2026-12-23T03:00")
+    assert ig.slot_done("3bharth", "2026-12-23T03:00") and not ig.slot_done("3bharth", "2026-12-23T15:00")

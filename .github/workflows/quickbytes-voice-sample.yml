@@ -1,0 +1,175 @@
+name: QUICK BYTES - Tamil voices (AI4Bharat Indic Parler-TTS on CPU)
+# Re-run marker: AI4Bharat sample requested Dec 22.
+
+# Makes Priya and Arun's voices for every conversation on the review branch that doesn't have AI4Bharat voices yet,
+# and keeps them on the branch. It never posts anything. Needs the HF_TOKEN secret (gated model).
+on:
+  push:
+    branches: [quick-bytes-reels]
+    paths: ["shorts/**/conversation.json", "voice-tests/*.json", ".github/workflows/quickbytes-voice-sample.yml"]
+  workflow_dispatch:
+
+permissions: { contents: write }
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the Hugging Face key
+        id: key
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "::notice title=Waiting for HF_TOKEN::Add a Hugging Face read token as the HF_TOKEN secret after accepting the ai4bharat/indic-parler-tts terms"; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.ok == 'true'
+        with: { python-version: "3.11" }
+      - name: Install Indic Parler-TTS (CPU)
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install git+https://github.com/huggingface/parler-tts.git soundfile
+          pip install "sentencepiece==0.2.0"
+      - name: Make voices
+        if: steps.key.outputs.ok == 'true'
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: |
+          for f in shorts/*/conversation.json; do
+            d=$(dirname "$f")
+            if [ -f "$d/voices/voices.json" ] && grep -q indic-parler "$d/voices/voices.json"; then echo "skip $d"; continue; fi
+            rm -rf "$d/voices"
+            python -m studio.voice.indicparler_tts "$f" "$d/voices"
+          done
+      - name: Voice auditions (voice-tests/*.json without results yet)
+        if: steps.key.outputs.ok == 'true'
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: |
+          for f in voice-tests/*.json; do
+            [ -e "$f" ] || continue
+            d="voice-tests/$(basename "$f" .json)"
+            [ -f "$d/audition.json" ] && continue
+            grep -q '"variants"' "$f" || continue
+            python -m studio.voice.audition "$f" "$d"
+          done
+      - name: Keep the voices on this review branch
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add -A shorts/*/voices voice-tests || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Tamil voices (AI4Bharat Indic Parler-TTS) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"; git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  iitm-arun:
+    # Native Tamil male voice from IIT Madras (FastSpeech2 + HiFi-GAN, CC BY 4.0). No token needed.
+    runs-on: ubuntu-latest
+    container: python:3.9-bookworm
+    timeout-minutes: 60
+    steps:
+      - run: dpkg --add-architecture i386 && apt-get update && apt-get install -y git git-lfs libsndfile1 perl parallel valgrind libc6:i386 libstdc++6:i386 && git config --global --add safe.directory '*'
+      - uses: actions/checkout@v4
+      - name: Need a run?
+        id: need
+        run: |
+          if [ -f voice-tests/arun_iitm.json ] && [ ! -f voice-tests/arun/E_0.wav ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Get the IIT Madras Tamil male model
+        if: steps.need.outputs.go == 'true'
+        run: |
+          git lfs install
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/smtiitm/Fastspeech2_HS "$RUNNER_TEMP/fs2"
+          cd "$RUNNER_TEMP/fs2"
+          # GitHub LFS for that repo is over its budget, so take the weights from the same project's Hugging Face copy
+          curl -fsSL -o tamil/male/model/model.pth "https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/main/tamil/male/model/model.pth"
+          sed -i 's#/aryan/#/dravidian/#' inference.py
+          # the parser's helper programs lost their run permission in that repo, so English loan words were skipped
+          chmod +x ssn_parser/Tamil_Parser/ssn_parser/scripts/* ssn_parser/unified_parser/unified-parser 2>/dev/null || true
+          ls -la tamil/male/model vocoder/male/dravidian/hifigan
+          head -c 200 vocoder/male/dravidian/hifigan/generator | grep -q "git-lfs" && curl -fsSL -o vocoder/male/dravidian/hifigan/generator "https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/main/vocoder/male/dravidian/hifigan/generator" || true
+      - name: Install (CPU)
+        if: steps.need.outputs.go == 'true'
+        run: |
+          pip install -U pip typing-extensions
+          pip install torch==1.13.1 torchaudio==0.13.1 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          pip install espnet==202209 "numpy==1.23.5" pandas "scipy==1.10.1" "librosa==0.9.2" indic-num2words g2p_en "typeguard==2.13.3" pyyaml "matplotlib<3.8"
+      - name: Speak Arun's 3 audition lines
+        if: steps.need.outputs.go == 'true'
+        shell: bash
+        run: |
+          OUT="$GITHUB_WORKSPACE/voice-tests/arun"; mkdir -p "$OUT"
+          cd "$RUNNER_TEMP/fs2"
+          python - <<'PY'
+          import json, subprocess, os
+          lines = json.load(open(os.environ["GITHUB_WORKSPACE"] + "/voice-tests/arun.json"))["lines"]
+          for i, t in enumerate(lines):
+              subprocess.run(["python", "inference.py", "--language", "tamil", "--gender", "male", "--sample_text", t,
+                              "--output_file", os.environ["GITHUB_WORKSPACE"] + f"/voice-tests/arun/E_{i}.wav"], check=True)
+          PY
+          ls -la "$OUT"
+          cd ssn_parser/Tamil_Parser/ssn_parser && echo "ஃபைல" > /tmp/w && perl scripts/vuv.pl /tmp/w; cat lists/out_word 2>/dev/null; echo; ls ../../unified_parser 2>/dev/null | head || true
+      - name: Keep on this review branch
+        if: steps.need.outputs.go == 'true'
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add voice-tests/arun/E_*.wav
+          git commit -m "Arun audition: IIT Madras Tamil male voice [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+
+  clone-voices:
+    # AI4Bharat IndicF5 voice copying (MIT). Real voices come only from recordings of people who agreed,
+    # stored as repo secrets (never committed). Without them it runs a short install/speed check instead.
+    runs-on: ubuntu-latest
+    container: python:3.10-bookworm
+    timeout-minutes: 150
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      VOICE_REF_PRIYA_B64: ${{ secrets.VOICE_REF_PRIYA_B64 }}
+      VOICE_REF_ARUN_B64: ${{ secrets.VOICE_REF_ARUN_B64 }}
+    steps:
+      - run: apt-get update && apt-get install -y git ffmpeg && git config --global --add safe.directory '*'
+      - uses: actions/checkout@v4
+      - name: What to do
+        id: mode
+        shell: bash
+        run: |
+          if [ -n "$VOICE_REF_PRIYA_B64" ] && [ -n "$VOICE_REF_ARUN_B64" ]; then echo "mode=real" >> "$GITHUB_OUTPUT";
+          else echo "mode=none" >> "$GITHUB_OUTPUT"; fi
+      - name: Install IndicF5 (CPU)
+        if: steps.mode.outputs.mode != 'none'
+        run: |
+          pip install -U pip typing-extensions
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          pip install git+https://github.com/ai4bharat/IndicF5.git "transformers<4.50" "numpy<=1.26.4" soundfile
+      - name: Install check with AI4Bharat's own Jaya voice (not for posting)
+        if: steps.mode.outputs.mode == 'smoke'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, shutil
+          src = "shorts/qb002-vscode-shortcuts-tamil"
+          conv = json.load(open(f"{src}/conversation.json"))
+          os.makedirs("/tmp/refs", exist_ok=True)
+          shutil.copy(f"{src}/voices/line_00.wav", "/tmp/refs/priya.wav"); shutil.copy(f"{src}/voices/line_01.wav", "/tmp/refs/arun.wav")
+          json.dump({"priya": conv["lines"][0]["say"], "arun": conv["lines"][1]["say"]}, open("/tmp/refs/refs.json", "w"), ensure_ascii=False)
+          small = dict(conv, lines=conv["lines"][2:4])
+          json.dump(small, open("/tmp/smoke.json", "w"), ensure_ascii=False)
+          PY
+          python -m studio.voice.indicf5_tts /tmp/smoke.json voice-tests/indicf5-smoke /tmp/refs
+      - name: Copy Priya and Arun's voices for every conversation
+        if: steps.mode.outputs.mode == 'real'
+        shell: bash
+        run: |
+          for f in shorts/*/conversation.json; do
+            d=$(dirname "$f")
+            if [ -f "$d/voices/voices.json" ] && grep -q IndicF5 "$d/voices/voices.json"; then continue; fi
+            rm -rf "$d/voices"; python -m studio.voice.indicf5_tts "$f" "$d/voices"
+          done
+      - name: Keep results on this review branch
+        if: steps.mode.outputs.mode != 'none'
+        shell: bash
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add -A shorts/*/voices voice-tests || true
+          git diff --cached --quiet && exit 0
+          git commit -m "IndicF5 voices (${{ steps.mode.outputs.mode }}) [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

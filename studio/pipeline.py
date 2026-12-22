@@ -101,10 +101,14 @@ def finish(ep_id, quality="production"):
 def publish(ep_id, now=False):
     from .publish import instagram
     ep, st = load_episode(ep_id), State(ep_id)
+    if not now and instagram.posted_today("cinematic"):
+        log(ep_id, "publish", "a CODE THROUGH TIME Reel already went out today; leaving this one for tomorrow")
+        return 0
     try:
         if not now:
             instagram.wait_until_ist(config()["publish_time_ist"])
         res = instagram.publish(ep_id, ep)
+        instagram.mark_posted_today("cinematic")
         _track(ep_id, ep, **{"Publishing status": "PUBLISHED", "Instagram URL": res.get("permalink") or "", "Error details": ""})
         out = 0
     except instagram.PublishBlocked as e:

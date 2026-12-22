@@ -1,0 +1,14 @@
+{
+  "_note": "Arun voice audition for AI4Bharat Indic Parler-TTS. Each variant speaks the same 3 Tamil lines. Results go to voice-tests/arun/.",
+  "lines": [
+    "ஒரு ஃபைல தேடவே பத்து நிமிஷம் ஸ்க்ரோல் பண்ணிட்டு இருக்கேன், ப்ரியா!",
+    "செம்ம! இந்த லைன மேல கொண்டு போக கட் பேஸ்ட் தான் பண்ணணுமா?",
+    "இந்த மாதிரி தினமும் ஒரு டெக் டிரிக் வேணும்னா, ஃபாலோ பண்ணுங்க!"
+  ],
+  "variants": {
+    "A": "A young male speaker with a moderate pitch speaks in a friendly, highly expressive and animated tone at a moderate speed. Very clear audio, the voice sounds close up.",
+    "B": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up.",
+    "C": "Prakash speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up.",
+    "D": "Suresh speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_note": "QUICK BYTES daily Reels. Order = generation order; a topic is used once shorts/qbNNN-<slug>/ exists. Keep topics practical and evergreen.",
+  "topics": [
+    {"slug": "vscode-shortcuts", "brief": "3 VS Code shortcuts that feel illegal"},
+    {"slug": "git-undo", "brief": "3 Git commands to undo mistakes safely (restore, commit --amend, revert)"},
+    {"slug": "chrome-devtools", "brief": "3 Chrome DevTools tricks every web developer should know"},
+    {"slug": "python-one-liners", "brief": "3 Python one-liners beginners do not know (enumerate, zip, list comprehension)"},
+    {"slug": "terminal-shortcuts", "brief": "3 terminal shortcuts that save time (Ctrl+R history search, Ctrl+A/E, tab completion)"},
+    {"slug": "google-search-operators", "brief": "3 Google search operators developers should use (site:, quotes, minus)"},
+    {"slug": "css-centering", "brief": "3 ways to center a div in CSS (flexbox, grid place-items, margin auto)"},
+    {"slug": "sql-basics", "brief": "3 SQL clauses every beginner needs (WHERE, GROUP BY, ORDER BY)"},
+    {"slug": "password-safety", "brief": "3 habits that keep your accounts safe (password manager, 2FA, unique passwords)"},
+    {"slug": "github-profile", "brief": "3 things that make a GitHub profile look professional (README, pinned repos, clear commit messages)"},
+    {"slug": "js-array-methods", "brief": "3 JavaScript array methods to master (map, filter, reduce)"},
+    {"slug": "windows-shortcuts", "brief": "3 Windows shortcuts for developers (Win+V clipboard history, Win+Shift+S screenshot, Win+arrow snap)"},
+    {"slug": "http-status-codes", "brief": "3 HTTP status codes every developer must know (200, 404, 500) explained simply"},
+    {"slug": "linux-commands", "brief": "3 Linux commands beginners should learn first (ls, cd, grep)"},
+    {"slug": "debugging-habits", "brief": "3 debugging habits of senior developers (read the error, reproduce, change one thing at a time)"},
+    {"slug": "api-explained", "brief": "What an API is, explained in 3 steps with a restaurant waiter analogy"},
+    {"slug": "html-tags", "brief": "3 HTML tags that improve accessibility (button, label, alt on img)"},
+    {"slug": "regex-basics", "brief": "3 regex symbols to learn first (dot, star, brackets)"},
+    {"slug": "vscode-extensions", "brief": "3 features built into VS Code you can use without extensions (multi-cursor, rename symbol F2, integrated terminal)"},
+    {"slug": "resume-tips-devs", "brief": "3 resume tips for fresher developers (projects with links, measurable results, one page)"}
+  ]
+}

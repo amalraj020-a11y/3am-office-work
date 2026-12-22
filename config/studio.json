@@ -60,5 +60,9 @@
       "AWS_SECRET_ACCESS_KEY",
       "S3_BUCKET"
     ]
-  }
+  },
+  "3bharth_slots_ist": [
+    "03:00",
+    "15:00"
+  ]
 }

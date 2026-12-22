@@ -1,0 +1,106 @@
+name: 3bharth video - daily Tamil Reels (3 AM and 3 PM IST)
+
+# Priya (AI4Bharat "Jaya") and Arun (AI4Bharat "Harish") explain one tech trick in Tamil over a real screen demo.
+#  make : write a new script (Groq + fact-check), Tamil voices (AI4Bharat Indic Parler-TTS), render, store as a Release
+#  post : post the oldest approved, unposted Reel at the 03:00 or 15:00 IST slot via the official Instagram Graph API
+# Several post triggers per slot because GitHub often starts scheduled runs late; state/instagram-daily.json keeps it to
+# one Reel per slot. Posting needs the IG_USER_ID and IG_ACCESS_TOKEN secrets; without them the post job just skips.
+on:
+  schedule:
+    - cron: "30 17 * * *"    # 23:00 IST  make the 3 AM Reel
+    - cron: "30 5 * * *"     # 11:00 IST  make the 3 PM Reel
+    - cron: "0 21 * * *"     # 02:30 IST  post (waits for 03:00)
+    - cron: "45 21 * * *"    # 03:15 IST  retry
+    - cron: "30 23 * * *"    # 05:00 IST  retry
+    - cron: "0 9 * * *"      # 14:30 IST  post (waits for 15:00)
+    - cron: "45 9 * * *"     # 15:15 IST  retry
+    - cron: "30 11 * * *"    # 17:00 IST  retry
+  workflow_dispatch:
+    inputs:
+      action: { description: "make = write+voice+render, post = publish now", type: choice, options: [make, post], default: make }
+      short:  { description: "Reel id (blank = new / next)", required: false, default: "" }
+
+permissions: { contents: write }
+env:
+  STUDIO_WORK: ${{ github.workspace }}/out
+
+jobs:
+  make:
+    if: (github.event_name == 'schedule' && (github.event.schedule == '30 17 * * *' || github.event.schedule == '30 5 * * *')) || (github.event_name == 'workflow_dispatch' && inputs.action == 'make')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency: { group: bharth-make, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter fonts-dejavu-core
+      - name: Install (CPU)
+        run: |
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt pillow soundfile git+https://github.com/huggingface/parler-tts.git
+          pip install "sentencepiece==0.2.0"
+      - name: Write the script (or use the one given)
+        id: w
+        env: { GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}" }
+        run: |
+          S="${{ inputs.short }}"
+          if [ -z "$S" ]; then
+            [ -n "$GROQ_API_KEY" ] || { echo "::error title=Missing secret::GROQ_API_KEY"; exit 1; }
+            S="$(python -m studio.quickbytes.pipeline generate-tamil | tail -n1)"
+          fi
+          echo "short=$S" >> "$GITHUB_OUTPUT"
+      - name: Tamil voices (AI4Bharat Indic Parler-TTS)
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: |
+          [ -n "$HF_TOKEN" ] || { echo "::error title=Missing secret::HF_TOKEN"; exit 1; }
+          D="shorts/${{ steps.w.outputs.short }}"
+          if [ -f "$D/voices/voices.json" ] && grep -q indic-parler "$D/voices/voices.json"; then echo "voices exist"; else rm -rf "$D/voices"; python -m studio.voice.indicparler_tts "$D/conversation.json" "$D/voices"; fi
+      - name: Render + QA
+        run: python -m studio.quickbytes.pipeline render "${{ steps.w.outputs.short }}"
+      - name: Store video (GitHub Release)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          S="${{ steps.w.outputs.short }}"; D="out/$S"
+          gh release delete "$S" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$S" "$D/final.mp4" "$D/cover.jpg" "$D/quality-report.json" "$D/audio-licence-log.json" "$D/timeline.json" --title "$S" --notes "3bharth video render $(date -u +%FT%TZ)" --prerelease
+      - name: Commit script and voices
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add -A shorts state 2>/dev/null; git commit -m "3bharth video ${{ steps.w.outputs.short }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 7; done
+
+  post:
+    if: (github.event_name == 'schedule' && github.event.schedule != '30 17 * * *' && github.event.schedule != '30 5 * * *') || (github.event_name == 'workflow_dispatch' && inputs.action == 'post')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    concurrency: { group: bharth-post, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Instagram login present?
+        id: ig
+        env: { IG_USER_ID: "${{ secrets.IG_USER_ID }}", IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}" }
+        run: |
+          if [ -n "$IG_USER_ID" ] && [ -n "$IG_ACCESS_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "::notice title=Waiting for Instagram login::Add IG_USER_ID and IG_ACCESS_TOKEN secrets"; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+      - run: pip install -r requirements.txt
+        if: steps.ig.outputs.ok == 'true'
+      - name: Pick Reel and fetch video
+        if: steps.ig.outputs.ok == 'true'
+        id: p
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          S="${{ inputs.short }}"; [ -n "$S" ] || S="$(python -m studio.quickbytes.pipeline next)"
+          echo "short=$S" >> "$GITHUB_OUTPUT"
+          [ -n "$S" ] || { echo "::notice::No approved, unposted 3bharth Reel"; exit 0; }
+          mkdir -p "out/$S"; gh release download "$S" --dir "out/$S" --clobber
+      - name: Post via official Instagram Graph API
+        if: steps.ig.outputs.ok == 'true' && steps.p.outputs.short != ''
+        env: { IG_USER_ID: "${{ secrets.IG_USER_ID }}", IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}" }
+        run: python -m studio.quickbytes.pipeline publish "${{ steps.p.outputs.short }}" ${{ github.event_name == 'workflow_dispatch' && '--now' || '' }}
+      - name: Commit publish state (duplicate-post latch)
+        if: always() && steps.p.outputs.short != ''
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          bash scripts/git_commit_state.sh "3bharth video publish state ${{ steps.p.outputs.short }} [skip ci]"

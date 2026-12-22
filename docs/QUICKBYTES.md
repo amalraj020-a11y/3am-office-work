@@ -61,4 +61,4 @@ cloning so each presenter keeps the same voice). Runs on a free GitHub CPU runne
 | 03:30 and 15:30 | YouTube makes the next video public (`publishAt`), one per slot; Instagram posts the same slot once IG secrets exist |
 
 3:30 keeps it clear of the CODE THROUGH TIME Shorts at 3:00 / 15:00. Slots live in `config/studio.json` (`3bharth_slots_ist`).
-To move an already-scheduled video onto new slot times: dispatch `quickbytes-daily.yml` with `action=reschedule` and the short id.
+To move an already-scheduled video onto new slot times: dispatch `quickbytes-daily.yml` with `action=reschedule` and the short id. This needs a YouTube refresh token with the `youtube.force-ssl` scope; the current token has upload scope only, so for now move it in YouTube Studio (Content, the video, Visibility, Schedule).

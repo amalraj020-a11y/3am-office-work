@@ -1,0 +1,68 @@
+{
+  "model": "k2-fsa/OmniVoice",
+  "device": "cpu",
+  "load_seconds": 19.3,
+  "lines": [
+    {
+      "i": 0,
+      "who": "priya",
+      "seconds": 5.92,
+      "synth_seconds": 73.3
+    },
+    {
+      "i": 1,
+      "who": "arun",
+      "seconds": 4.6,
+      "synth_seconds": 62.8
+    },
+    {
+      "i": 2,
+      "who": "priya",
+      "seconds": 4.89,
+      "synth_seconds": 65.9
+    },
+    {
+      "i": 3,
+      "who": "arun",
+      "seconds": 5.8,
+      "synth_seconds": 72.3
+    },
+    {
+      "i": 4,
+      "who": "priya",
+      "seconds": 9.56,
+      "synth_seconds": 103.3
+    },
+    {
+      "i": 5,
+      "who": "arun",
+      "seconds": 3.96,
+      "synth_seconds": 58.0
+    },
+    {
+      "i": 6,
+      "who": "priya",
+      "seconds": 5.04,
+      "synth_seconds": 65.8
+    },
+    {
+      "i": 7,
+      "who": "arun",
+      "seconds": 1.4,
+      "synth_seconds": 36.0
+    },
+    {
+      "i": 8,
+      "who": "priya",
+      "seconds": 3.88,
+      "synth_seconds": 55.9
+    },
+    {
+      "i": 9,
+      "who": "arun",
+      "seconds": 4.2,
+      "synth_seconds": 59.7
+    }
+  ],
+  "total_seconds": 735.2
+}

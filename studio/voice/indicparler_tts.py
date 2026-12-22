@@ -1,7 +1,7 @@
 """Tamil dialogue voices with AI4Bharat Indic Parler-TTS (ai4bharat/indic-parler-tts, Apache-2.0: commercial use OK).
 
-Priya uses the named Tamil speaker "Jaya" (AI4Bharat's recommended Tamil voice). Tamil has no named male speaker,
-so Arun is a described male voice; a fixed seed per speaker keeps him as steady as the model allows.
+Priya uses the named Tamil speaker "Jaya" (AI4Bharat's recommended Tamil voice). Tamil has no named male speaker;
+Arun uses AI4Bharat's "Harish" voice (picked by the owner on Dec 22 from 4 auditions) with a fixed seed.
 The model is gated on Hugging Face: the owner accepts its terms once and stores a read token as the HF_TOKEN secret.
 
     python -m studio.voice.indicparler_tts shorts/<id>/conversation.json OUTDIR
@@ -13,7 +13,7 @@ from pathlib import Path
 MODEL = "ai4bharat/indic-parler-tts"
 DEFAULT_DESC = {
     "priya": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up.",
-    "arun": "A young male speaker with a slightly low pitch speaks in a friendly, expressive and slightly fast tone. Very clear audio, the voice sounds close up.",
+    "arun": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up.",
 }
 SEEDS = {"priya": 11, "arun": 23}
 

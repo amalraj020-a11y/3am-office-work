@@ -17,7 +17,7 @@ SPEAKERS = {
     "priya": {"name": "Priya", "color": [255, 112, 166],
               "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."},
     "arun": {"name": "Arun", "color": [88, 196, 255],
-             "parler": "A young male speaker with a slightly low pitch speaks in a friendly, expressive and slightly fast tone. Very clear audio, the voice sounds close up."},
+             "parler": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up."},
 }
 
 GEN_SYS = """You write 40-55 second Instagram Reels in spoken Tamil (Chennai college-student style, friendly, natural, a little playful)

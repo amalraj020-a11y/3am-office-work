@@ -132,7 +132,6 @@ jobs:
         shell: bash
         run: |
           if [ -n "$VOICE_REF_PRIYA_B64" ] && [ -n "$VOICE_REF_ARUN_B64" ]; then echo "mode=real" >> "$GITHUB_OUTPUT";
-          elif [ ! -f voice-tests/indicf5-smoke/voices.json ]; then echo "mode=smoke" >> "$GITHUB_OUTPUT";
           else echo "mode=none" >> "$GITHUB_OUTPUT"; fi
       - name: Install IndicF5 (CPU)
         if: steps.mode.outputs.mode != 'none'

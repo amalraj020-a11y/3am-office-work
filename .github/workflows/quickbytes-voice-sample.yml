@@ -1,4 +1,5 @@
 name: QUICK BYTES - Tamil voices (AI4Bharat Indic Parler-TTS on CPU)
+# Re-run marker: AI4Bharat sample requested Dec 22.
 
 # Makes Priya and Arun's voices for every conversation on the review branch that doesn't have AI4Bharat voices yet,
 # and keeps them on the branch. It never posts anything. Needs the HF_TOKEN secret (gated model).

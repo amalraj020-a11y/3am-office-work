@@ -51,9 +51,54 @@ def publish(sid: str, now: bool = False) -> int:
     print(json.dumps(res)); return 0
 
 
+YT_SLOTS = ROOT / "state" / "youtube-3bharth-slots.json"
+
+
+def youtube_slot(now=None):
+    """Next 3:00/15:00 IST slot not already taken by another 3bharth video, so there is one per slot."""
+    from ..publish import youtube
+    import datetime as dt
+    taken = set(json.loads(YT_SLOTS.read_text())) if YT_SLOTS.exists() else set()
+    slot = youtube.next_slot(now)
+    while slot.isoformat() in taken:
+        slot = youtube.next_slot(slot + dt.timedelta(minutes=1) - dt.timedelta(minutes=youtube.MIN_LEAD_MIN))
+    return slot
+
+
+def publish_youtube(sid: str) -> int:
+    from ..publish import youtube
+    s = load_any(sid)
+    if not s.get("approved_for_publish"):
+        print(f"NOT UPLOADED - {sid} is not approved"); return 3
+    prev = State(sid).get("youtube")
+    if prev.get("video_id"):
+        print(json.dumps(prev)); return 0
+    try:
+        slot = youtube_slot()
+        res = youtube.publish(sid, s, slot=slot)
+    except youtube.PublishBlocked as e:
+        print(f"NOT UPLOADED - blocked: {e}"); return 3
+    taken = json.loads(YT_SLOTS.read_text()) if YT_SLOTS.exists() else []
+    YT_SLOTS.parent.mkdir(exist_ok=True)
+    YT_SLOTS.write_text(json.dumps((taken + [res["scheduled_public_at_ist"]])[-120:], indent=2))
+    print(json.dumps(res)); return 0
+
+
+def next_for_youtube() -> str:
+    d = ROOT / "shorts"
+    for p in sorted(d.iterdir()) if d.exists() else []:
+        if not (p / "conversation.json").exists():
+            continue
+        s = load_any(p.name)
+        if s.get("approved_for_publish") and not State(s["id"]).get("youtube").get("video_id"):
+            return s["id"]
+    return ""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
-    sp.add_parser("generate"); sp.add_parser("next"); sp.add_parser("generate-tamil")
+    sp.add_parser("generate"); sp.add_parser("next"); sp.add_parser("generate-tamil"); sp.add_parser("next-youtube")
+    y = sp.add_parser("youtube"); y.add_argument("id")
     r = sp.add_parser("render"); r.add_argument("id")
     p = sp.add_parser("publish"); p.add_argument("id"); p.add_argument("--now", action="store_true")
     a = ap.parse_args(argv)
@@ -63,6 +108,10 @@ def main(argv=None):
     elif a.cmd == "generate-tamil":
         from .tamil import generate
         print(generate())
+    elif a.cmd == "next-youtube":
+        print(next_for_youtube())
+    elif a.cmd == "youtube":
+        sys.exit(publish_youtube(a.id))
     elif a.cmd == "next":
         print(next_unposted())
     elif a.cmd == "render":

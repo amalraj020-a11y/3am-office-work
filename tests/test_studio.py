@@ -334,3 +334,16 @@ def test_bharth_slots(tmp_path, monkeypatch):
     assert not ig.slot_done("3bharth", "2026-12-23T03:00")
     ig.mark_slot("3bharth", "2026-12-23T03:00")
     assert ig.slot_done("3bharth", "2026-12-23T03:00") and not ig.slot_done("3bharth", "2026-12-23T15:00")
+
+
+def test_bharth_youtube_slots(tmp_path, monkeypatch):
+    from studio.quickbytes import pipeline as P
+    from studio import core
+    import datetime as dt
+    monkeypatch.setattr(P, "YT_SLOTS", tmp_path / "s.json")
+    now = dt.datetime(2026, 12, 22, 23, 0, tzinfo=core.IST)
+    assert P.youtube_slot(now).isoformat() == "2026-12-23T03:00:00+05:30"
+    (tmp_path / "s.json").write_text(json.dumps(["2026-12-23T03:00:00+05:30"]))
+    assert P.youtube_slot(now).isoformat() == "2026-12-23T15:00:00+05:30"
+    (tmp_path / "s.json").write_text(json.dumps(["2026-12-23T03:00:00+05:30", "2026-12-23T15:00:00+05:30"]))
+    assert P.youtube_slot(now).isoformat() == "2026-12-24T03:00:00+05:30"

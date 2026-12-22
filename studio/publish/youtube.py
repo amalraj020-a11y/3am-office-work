@@ -46,7 +46,7 @@ def metadata(ep: dict, slot: dt.datetime) -> dict:
                        "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
 
 
-def publish(ep_id: str, ep: dict, session=requests, now: dt.datetime | None = None) -> dict:
+def publish(ep_id: str, ep: dict, session=requests, now: dt.datetime | None = None, slot: dt.datetime | None = None) -> dict:
     wd, st = work_dir(ep_id), State(ep_id)
     prev = st.get("youtube")
     if prev.get("video_id"):
@@ -56,7 +56,7 @@ def publish(ep_id: str, ep: dict, session=requests, now: dt.datetime | None = No
     qa = wd / "quality-report.json"
     if not qa.exists() or not json.loads(qa.read_text()).get("publishable"):
         raise PublishBlocked("QA gates not passed: " + (str(json.loads(qa.read_text()).get("failed")) if qa.exists() else "no quality-report.json"))
-    slot = next_slot(now)
+    slot = slot or next_slot(now)
     tok = access_token(session)
     video = wd / "final.mp4"
     st.set("youtube", "uploading", slot=slot.isoformat())      # latch BEFORE the irreversible upload

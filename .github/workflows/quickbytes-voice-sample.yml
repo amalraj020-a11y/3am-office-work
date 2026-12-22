@@ -59,3 +59,50 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Tamil voices (AI4Bharat Indic Parler-TTS) [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"; git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  iitm-arun:
+    # Native Tamil male voice from IIT Madras (FastSpeech2 + HiFi-GAN, CC BY 4.0). No token needed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Need a run?
+        id: need
+        run: |
+          if [ -f voice-tests/arun_iitm.json ] && [ ! -f voice-tests/arun/E_0.wav ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.need.outputs.go == 'true'
+        with: { python-version: "3.9" }
+      - name: Get the IIT Madras Tamil male model
+        if: steps.need.outputs.go == 'true'
+        run: |
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/smtiitm/Fastspeech2_HS "$RUNNER_TEMP/fs2"
+          cd "$RUNNER_TEMP/fs2" && git lfs pull --include "tamil/male/model/model.pth"
+          sed -i 's#/aryan/#/dravidian/#' inference.py
+          ls -la tamil/male/model vocoder/male/dravidian/hifigan
+      - name: Install (CPU)
+        if: steps.need.outputs.go == 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y libsndfile1
+          pip install torch==1.13.1 torchaudio==0.13.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install espnet==202209 "numpy==1.23.5" pandas scipy indic-num2words g2p_en "typeguard==2.13.3" pyyaml
+      - name: Speak Arun's 3 audition lines
+        if: steps.need.outputs.go == 'true'
+        run: |
+          OUT="$GITHUB_WORKSPACE/voice-tests/arun"; mkdir -p "$OUT"
+          cd "$RUNNER_TEMP/fs2"
+          python - <<'PY'
+          import json, subprocess, os
+          lines = json.load(open(os.environ["GITHUB_WORKSPACE"] + "/voice-tests/arun.json"))["lines"]
+          for i, t in enumerate(lines):
+              subprocess.run(["python", "inference.py", "--language", "tamil", "--gender", "male", "--sample_text", t,
+                              "--output_file", os.environ["GITHUB_WORKSPACE"] + f"/voice-tests/arun/E_{i}.wav"], check=True)
+          PY
+          ls -la "$OUT"
+      - name: Keep on this review branch
+        if: steps.need.outputs.go == 'true'
+        run: |
+          git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add voice-tests/arun/E_*.wav
+          git commit -m "Arun audition: IIT Madras Tamil male voice [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

@@ -29,7 +29,8 @@ jobs:
         if: steps.key.outputs.ok == 'true'
         run: |
           pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install git+https://github.com/huggingface/parler-tts.git soundfile "protobuf>=5.29"
+          pip install git+https://github.com/huggingface/parler-tts.git soundfile
+          pip install "sentencepiece==0.2.0"
       - name: Make voices
         if: steps.key.outputs.ok == 'true'
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }

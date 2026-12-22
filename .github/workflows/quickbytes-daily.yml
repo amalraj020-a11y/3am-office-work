@@ -33,7 +33,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-inter fonts-dejavu-core
       - run: |
           pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements.txt pillow soundfile git+https://github.com/huggingface/parler-tts.git
+          pip install -r requirements.txt pillow soundfile git+https://github.com/huggingface/parler-tts.git "protobuf>=5.29"
       - name: Write today's script (or use the one given)
         id: w
         env: { GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}" }

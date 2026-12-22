@@ -140,9 +140,9 @@ def build_audio(conv: dict, vdir: Path, wd: Path) -> dict:
     vrep = json.loads((vdir / "voices.json").read_text()) if (vdir / "voices.json").exists() else {}
     items.insert(0, {"kind": "music", "name": "brush_groove", "source": "procedurally generated (synth.py)", "licence": "Original work", "cleared": True})
     model = vrep.get("model", "unknown")
-    commercial_ok = model == "ai4bharat/indic-parler-tts"
+    commercial_ok = model in ("ai4bharat/indic-parler-tts", "ai4bharat/IndicF5")
     items.insert(0, {"kind": "voice", "name": "Priya and Arun (generated speech)", "source": model,
-                     "licence": "Apache-2.0 (commercial use allowed)" if commercial_ok else "Model licence does not allow commercial use (e.g. OmniVoice CC-BY-NC)",
+                     "licence": ("MIT (commercial use allowed); voices copied only from people who agreed" if model == "ai4bharat/IndicF5" else "Apache-2.0 (commercial use allowed)") if commercial_ok else "Model licence does not allow commercial use (e.g. OmniVoice CC-BY-NC)",
                      "cleared": commercial_ok})
     (wd / "audio-licence-log.json").write_text(json.dumps({"short": conv["id"], "generated": now_ist().isoformat(timespec="seconds"), "items": items}, indent=2, ensure_ascii=False))
     tl = {"total_seconds": total, "segments": segs, "voice_providers": [model]}

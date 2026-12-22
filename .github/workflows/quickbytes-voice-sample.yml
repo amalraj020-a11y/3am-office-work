@@ -66,7 +66,7 @@ jobs:
     container: python:3.9-bookworm
     timeout-minutes: 60
     steps:
-      - run: dpkg --add-architecture i386 && apt-get update && apt-get install -y git git-lfs libsndfile1 perl libc6:i386 libstdc++6:i386 && git config --global --add safe.directory '*'
+      - run: dpkg --add-architecture i386 && apt-get update && apt-get install -y git git-lfs libsndfile1 perl parallel valgrind libc6:i386 libstdc++6:i386 && git config --global --add safe.directory '*'
       - uses: actions/checkout@v4
       - name: Need a run?
         id: need
@@ -103,6 +103,7 @@ jobs:
                               "--output_file", os.environ["GITHUB_WORKSPACE"] + f"/voice-tests/arun/E_{i}.wav"], check=True)
           PY
           ls -la "$OUT"
+          cd ssn_parser/Tamil_Parser/ssn_parser && echo "ஃபைல" > /tmp/w && perl scripts/vuv.pl /tmp/w; cat lists/out_word 2>/dev/null; echo; ls ../../unified_parser 2>/dev/null | head || true
       - name: Keep on this review branch
         if: steps.need.outputs.go == 'true'
         run: |

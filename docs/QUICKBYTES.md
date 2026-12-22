@@ -27,3 +27,19 @@ Schedules only run from the default branch, so nothing runs until this branch is
 python -m studio.quickbytes.pipeline render qb001-vscode-shortcuts     # out/qb001-vscode-shortcuts/final.mp4
 python -m studio.quickbytes.pipeline generate                          # needs GROQ_API_KEY
 ```
+
+## Tamil conversation format (Priya and Arun)
+After the first sample was judged "AI-looking", QUICK BYTES got a second format (`studio/quickbytes/convo.py`):
+a real-looking VS Code window that performs each shortcut as it is spoken, two presenters with live voice
+waveforms, and Tamil captions that keep English key names in English. Script in
+`shorts/<id>/conversation.json` (hook chosen with the youtube-agent-skill `hookscore.py`).
+
+Voices: `studio/voice/omnivoice_tts.py` (k2-fsa/OmniVoice, voice design "female/male, young adult", then voice
+cloning so each presenter keeps the same voice). Runs on a free GitHub CPU runner via
+`.github/workflows/quickbytes-voice-sample.yml` (review branch only, never posts).
+
+### Licences - owner decision needed before commercial use
+* **OmniVoice model weights: CC-BY-NC** (non-commercial). The code is Apache-2.0. Commercial-OK Tamil
+  alternative: `ai4bharat/indic-parler-tts` (Apache-2.0, gated: needs a Hugging Face token after accepting its terms).
+* **Duix-Avatar: non-commercial** unless you register with Duix and get written permission, and it needs an
+  NVIDIA GPU PC (RTX 4070 recommended, ~100 GB disk, Docker). It cannot run on free GitHub runners.

@@ -9,6 +9,8 @@ python -m pip install -r requirements.txt bpy==5.3.1 piper-tts
 python -m studio.pipeline run ep01-full-stack-history --quality preview   # local low-res render, never publishes
 python -m pytest tests -q
 ```
+Second series: **QUICK BYTES** daily 30-second tech-tip Reels, see [QUICKBYTES](docs/QUICKBYTES.md).
+
 Docs: [AUDIT](docs/AUDIT.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [SERVICES & COSTS](docs/SERVICES_AND_COSTS.md) · [MUSIC POLICY](docs/MUSIC_POLICY.md) · [SETUP (what you must provide)](docs/SETUP.md)
 
 ## Hard rules enforced in code

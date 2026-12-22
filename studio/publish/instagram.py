@@ -21,23 +21,43 @@ def _check_env():
         raise PublishBlocked(f"Missing GitHub secrets: {', '.join(miss)} (Instagram Professional account + Meta app with instagram_content_publish)")
 
 
-def wait_until_ist(hhmm: str, max_wait_min: int = 120):
+def wait_until_ist(hhmm: str, max_wait_min: int = 120, max_late_min: int = 360):
+    """Wait for today's slot, or accept a late start.
+
+    GitHub delays scheduled runs by hours, and a run that lands after midnight IST used to look at *today's*
+    slot (15+ hours away) and give up. Now the slot is the nearest one: if we are within `max_late_min` after
+    the latest slot (yesterday's included) we publish now; if the next slot is within `max_wait_min` we wait."""
     h, m = map(int, hhmm.split(":"))
     now = now_ist()
-    target = now.replace(hour=h, minute=m, second=0, microsecond=0)
-    if target < now:
-        late = (now - target).total_seconds() / 60
-        # GitHub Actions scheduled triggers are frequently delayed by hours under load (observed up to
-        # ~5.5h on this account), not minutes. A tight 90-min cutoff was discarding every already-approved,
-        # already-rendered episode on nearly every run. Still refuse genuinely abandoned (multi-day) content.
-        if late > 360:
-            raise PublishBlocked(f"Scheduled slot {hhmm} IST passed {late:.0f} min ago; not publishing stale content automatically")
+    today = now.replace(hour=h, minute=m, second=0, microsecond=0)
+    last = today if today <= now else today - dt.timedelta(days=1)
+    nxt = today if today > now else today + dt.timedelta(days=1)
+    late = (now - last).total_seconds() / 60
+    if late <= max_late_min:
         return
-    secs = (target - now).total_seconds()
+    secs = (nxt - now).total_seconds()
     if secs > max_wait_min * 60:
-        raise PublishBlocked(f"Slot {hhmm} IST is {secs/60:.0f} min away (> {max_wait_min} min wait cap)")
+        raise PublishBlocked(f"Slot {hhmm} IST is {secs/60:.0f} min away (> {max_wait_min} min wait cap) and the last one passed {late:.0f} min ago")
     log("-", "publish", f"waiting {secs:.0f}s until {hhmm} IST")
     time.sleep(secs)
+
+
+DAILY = Path(__file__).resolve().parents[2] / "state" / "instagram-daily.json"
+
+
+def posted_today(series: str) -> bool:
+    """One Reel per series per IST day, even when several delayed scheduled runs arrive."""
+    import json
+    d = json.loads(DAILY.read_text()) if DAILY.exists() else {}
+    return d.get(series) == now_ist().date().isoformat()
+
+
+def mark_posted_today(series: str):
+    import json
+    d = json.loads(DAILY.read_text()) if DAILY.exists() else {}
+    d[series] = now_ist().date().isoformat()
+    DAILY.parent.mkdir(exist_ok=True)
+    DAILY.write_text(json.dumps(d, indent=2))
 
 
 def _api(method, path, token, session=requests, **kw):

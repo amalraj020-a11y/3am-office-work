@@ -2,7 +2,9 @@ name: Studio - publish Reel at 3 PM IST
 
 on:
   schedule:
-    - cron: "0 9 * * *"         # 14:30 IST; the job waits for 15:00 IST (never earlier, never >90 min late)
+    - cron: "0 9 * * *"         # 14:30 IST; the job waits for 15:00 IST
+    - cron: "0 10 * * *"        # 15:30 IST retry (GitHub often starts scheduled runs hours late)
+    - cron: "30 11 * * *"       # 17:00 IST retry; state/instagram-daily.json keeps it to one Reel a day
   workflow_dispatch:
     inputs:
       episode: { description: "Episode id (blank = next approved)", required: false, default: "" }

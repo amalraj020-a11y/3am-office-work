@@ -1,0 +1,74 @@
+{
+  "id": "qb001-vscode-shortcuts",
+  "series": "QUICK BYTES",
+  "number": 1,
+  "title": "3 VS Code shortcuts that feel illegal",
+  "hook": {
+    "say": "Stop scrolling. These three VS Code shortcuts feel illegal.",
+    "screen": "3 VS Code shortcuts that feel ILLEGAL"
+  },
+  "beats": [
+    {
+      "title": "Jump to any file",
+      "say": "Number one. Press Control P, type a few letters, and you jump straight to any file in your project.",
+      "visual": {
+        "kind": "keys",
+        "keys": [
+          "Ctrl",
+          "P"
+        ],
+        "note": "Quick Open"
+      }
+    },
+    {
+      "title": "Edit every match",
+      "say": "Number two. Select a word and press Control D. Each press adds the next match, so you edit them all at once.",
+      "visual": {
+        "kind": "keys",
+        "keys": [
+          "Ctrl",
+          "D"
+        ],
+        "note": "Add next match"
+      }
+    },
+    {
+      "title": "Move a whole line",
+      "say": "Number three. Hold Alt and press the up or down arrow. The whole line moves, no cut and paste.",
+      "visual": {
+        "kind": "keys",
+        "keys": [
+          "Alt",
+          "↑ / ↓"
+        ],
+        "note": "Move line up or down"
+      }
+    }
+  ],
+  "cta": {
+    "say": "On a Mac, use Command instead of Control, and Option instead of Alt. Follow for one tech trick every day.",
+    "screen": "Follow for daily tech tricks",
+    "note": "Mac:  Cmd = Ctrl   •   Option = Alt"
+  },
+  "caption": "3 VS Code shortcuts I wish I knew on day one ⚡ Ctrl+P, Ctrl+D and Alt+↑/↓ (Mac: Cmd and Option). Which shortcut do you use the most? 👇",
+  "hashtags": [
+    "#vscode",
+    "#codingtips",
+    "#programming",
+    "#developer",
+    "#learntocode",
+    "#techtips",
+    "#multimax"
+  ],
+  "claims": [
+    "Ctrl+P opens Quick Open in VS Code on Windows and Linux (Cmd+P on macOS)",
+    "Ctrl+D adds the next occurrence of the selection (Cmd+D on macOS)",
+    "Alt+Up/Down moves the current line (Option+Up/Down on macOS)"
+  ],
+  "approved_for_publish": false,
+  "review_notes": {
+    "written_by": "Claude (sample for owner review)",
+    "fact_check_verdict": "checked against VS Code default keybindings",
+    "issues": []
+  }
+}

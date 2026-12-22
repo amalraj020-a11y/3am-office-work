@@ -127,10 +127,48 @@ def test_slot_logic(monkeypatch):
     from studio.publish import instagram as ig
     import datetime as dt
     from studio import core
-    now = dt.datetime(2026, 12, 18, 17, 30, tzinfo=core.IST)
-    monkeypatch.setattr(ig, "now_ist", lambda: now)
-    with pytest.raises(ig.PublishBlocked, match="passed"):
-        ig.wait_until_ist("15:00")           # 2.5 h late -> refuse stale post
+    sleeps = []
+    monkeypatch.setattr(ig.time, "sleep", lambda s: sleeps.append(s))
+    def at(d, h, m):
+        monkeypatch.setattr(ig, "now_ist", lambda: dt.datetime(2026, 12, d, h, m, tzinfo=core.IST))
+    at(18, 17, 30); ig.wait_until_ist("15:00")            # 2.5 h late (GitHub delay) -> publish now
+    at(18, 20, 0); ig.wait_until_ist("15:00")             # 5 h late -> still inside the 6 h window
+    assert sleeps == []
+    at(19, 4, 0)
+    with pytest.raises(ig.PublishBlocked, match="away"):
+        ig.wait_until_ist("15:00")                         # 13 h late and 11 h early -> refuse
+    at(19, 14, 0); ig.wait_until_ist("15:00")             # 60 min early -> waits
+    assert sleeps == [3600]
+
+
+def test_daily_latch(tmp_path, monkeypatch):
+    from studio.publish import instagram as ig
+    monkeypatch.setattr(ig, "DAILY", tmp_path / "d.json")
+    assert not ig.posted_today("quickbytes")
+    ig.mark_posted_today("quickbytes")
+    assert ig.posted_today("quickbytes") and not ig.posted_today("cinematic")
+
+
+def test_quickbytes_validate_and_sample():
+    from studio.quickbytes import generate as g
+    s = json.loads((Path(__file__).resolve().parents[1] / "shorts/qb001-vscode-shortcuts/short.json").read_text())
+    assert g.validate(s) == []
+    bad = dict(s, beats=s["beats"][:2])
+    assert "need exactly 3 beats" in g.validate(bad)
+
+
+def test_quickbytes_generator_fake_llm(env, monkeypatch):
+    from studio.quickbytes import generate as g
+    from studio import core
+    sample = json.loads((Path(__file__).resolve().parents[1] / "shorts/qb001-vscode-shortcuts/short.json").read_text())
+    monkeypatch.setattr(g, "ROOT", core.ROOT)
+    monkeypatch.setattr(g, "QUEUE", Path(__file__).resolve().parents[1] / "config/quickbytes_topics.json")
+    (core.ROOT / "shorts").mkdir()
+    answers = [{k: sample[k] for k in ("title", "hook", "beats", "cta", "caption", "hashtags", "claims")}, {"verdict": "fail", "issues": ["x"]}]
+    monkeypatch.setattr(g, "chat", lambda *a, **k: answers.pop(0))
+    sid = g.generate()
+    out = json.loads((core.ROOT / "shorts" / sid / "short.json").read_text())
+    assert sid == "qb001-vscode-shortcuts" and out["approved_for_publish"] is False and out["review_notes"]["issues"] == ["x"]
 
 
 def test_tracker_never_marks_published_by_itself(env):

@@ -1,0 +1,376 @@
+{
+  "id": "ep15-search-engines-story",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 15,
+  "title": "How Did Search Engines Begin?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "And that’s how we find anything online today.",
+    "follow": "Follow for Episode 16"
+  },
+  "caption": "From early file listings to AI‑driven results, search engines have transformed how we discover information. What’s the most surprising change you’ve noticed?",
+  "hashtags": [
+    "#SearchHistory",
+    "#WebEvolution",
+    "#TechTimeline",
+    "#Coding",
+    "#AI",
+    "#Data",
+    "#FutureTech",
+    "#Learning"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "How did search engines evolve over time?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. How did search engines evolve over time?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "Early on, Archie indexed FTP file listings for keyword search.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "Early days",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "Later, Yahoo organized web sites into human‑curated categories.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "Growth",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "Then, AltaVista introduced full‑text indexing and relevance ranking.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "Innovation",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "Soon after, search engines added Boolean operators for advanced queries.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "Features",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "Later, link analysis methods began measuring a page’s popularity.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "Link era",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "Then, Google combined link analysis with keyword relevance.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "Breakthrough",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "Today, crawlers continuously fetch billions of pages for indexing.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "Scale",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "Modern systems rank results using machine‑learning models.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "AI",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "Personalization now tailors results to individual user behavior.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "Personal",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Future research explores semantic understanding and multimodal search.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "Future",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Crawler visits web pages",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Crawl"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Extracts text and links",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Parse"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Stores data in index",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Index"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Applies ranking algorithm",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Rank"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Personalizes with user profile",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Personal"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Delivers results instantly",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Serve"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": false,
+  "review_notes": {
+    "fact_check_verdict": "fail",
+    "issues": [
+      "Boolean operators claim may be inaccurate",
+      "Link analysis claim may be inaccurate"
+    ],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

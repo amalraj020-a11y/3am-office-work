@@ -149,6 +149,8 @@ def generate(session=requests) -> str:
             break
     if errs:
         raise RuntimeError(f"Tamil script failed validation: {errs}")
+    for ln in d["lines"]:  # code marks the voice would read out (`git restore <file>`, --amend)
+        ln["say"] = re.sub(r"\s+", " ", re.sub(r"[`<>*_#]|--", " ", ln["say"])).strip()
     v = chat(VERIFY_MODEL, VER_SYS, json.dumps({"lines": [{"who": l["who"], "english": l["english"], "screen": l["screen"]} for l in d["lines"]],
                                                  "claims": d.get("claims", [])}, ensure_ascii=False), session)
     ok = v.get("verdict") == "pass" and not v.get("issues")

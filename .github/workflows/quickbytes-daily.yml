@@ -2,13 +2,19 @@ name: 3bharth video - daily Tamil Shorts/Reels (YouTube 3:30 AM and 3:30 PM IST;
 
 # Priya (AI4Bharat "Jaya") and Arun (AI4Bharat "Harish") explain one tech trick in Tamil over a real screen demo.
 #  make : write a new script (Groq + fact-check), Tamil voices (AI4Bharat Indic Parler-TTS), render, store as a Release
-#  post : post the oldest approved, unposted Reel at the 03:00 or 15:00 IST slot via the official Instagram Graph API
+#  post : post the oldest approved, unposted Reel at the 03:30 or 15:30 IST slot via the official Instagram Graph API
 # Several post triggers per slot because GitHub often starts scheduled runs late; state/instagram-daily.json keeps it to
 # one Reel per slot. Posting needs the IG_USER_ID and IG_ACCESS_TOKEN secrets; without them the post job just skips.
 on:
   schedule:
-    - cron: "30 17 * * *"    # 23:00 IST  make the 3 AM Reel
-    - cron: "30 5 * * *"     # 11:00 IST  make the 3 PM Reel
+    # make: three triggers per slot because GitHub can start scheduled runs hours late; a run whose
+    # next slot already has a video does nothing (state/youtube-3bharth-slots.json).
+    - cron: "0 16 * * *"     # 21:30 IST  make the 3:30 AM video
+    - cron: "30 17 * * *"    # 23:00 IST  backup
+    - cron: "30 19 * * *"    # 01:00 IST  backup
+    - cron: "0 4 * * *"      # 09:30 IST  make the 3:30 PM video
+    - cron: "30 5 * * *"     # 11:00 IST  backup
+    - cron: "30 7 * * *"     # 13:00 IST  backup
     - cron: "0 21 * * *"     # 02:30 IST  post (waits for 03:00)
     - cron: "45 21 * * *"    # 03:15 IST  retry
     - cron: "30 23 * * *"    # 05:00 IST  retry
@@ -26,7 +32,7 @@ env:
 
 jobs:
   make:
-    if: (github.event_name == 'schedule' && (github.event.schedule == '30 17 * * *' || github.event.schedule == '30 5 * * *')) || (github.event_name == 'workflow_dispatch' && (inputs.action == 'make' || inputs.action == 'test'))
+    if: (github.event_name == 'schedule' && contains(fromJSON('["0 16 * * *","30 17 * * *","30 19 * * *","0 4 * * *","30 5 * * *","30 7 * * *"]'), github.event.schedule)) || (github.event_name == 'workflow_dispatch' && (inputs.action == 'make' || inputs.action == 'test'))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     concurrency: { group: bharth-make, cancel-in-progress: false }
@@ -46,6 +52,9 @@ jobs:
         run: |
           set -o pipefail
           S="${{ inputs.short }}"
+          if [ "${{ github.event_name }}" = schedule ] && [ "$(python -m studio.quickbytes.pipeline slot-needed | tail -n1)" = no ]; then
+            echo "::notice::The next 3bharth slot already has a video - nothing to make"; exit 0
+          fi
           if [ -z "$S" ]; then
             [ -n "$GROQ_API_KEY" ] || { echo "::error title=Missing secret::GROQ_API_KEY"; exit 1; }
             S="$(python -m studio.quickbytes.pipeline generate-tamil | tail -n1)"
@@ -53,25 +62,27 @@ jobs:
           [ -n "$S" ] || { echo "::error title=No script::the Tamil writer produced nothing"; exit 1; }
           echo "short=$S" >> "$GITHUB_OUTPUT"
       - name: Tamil voices (AI4Bharat Indic Parler-TTS)
+        if: steps.w.outputs.short != ''
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
         run: |
           [ -n "$HF_TOKEN" ] || { echo "::error title=Missing secret::HF_TOKEN"; exit 1; }
           D="shorts/${{ steps.w.outputs.short }}"
           if [ -f "$D/voices/voices.json" ] && grep -q indic-parler "$D/voices/voices.json"; then echo "voices exist"; else rm -rf "$D/voices"; python -m studio.voice.indicparler_tts "$D/conversation.json" "$D/voices"; fi
       - name: Render + QA
+        if: steps.w.outputs.short != ''
         run: python -m studio.quickbytes.pipeline render "${{ steps.w.outputs.short }}"
       - name: Show the script (test runs)
-        if: inputs.action == 'test'
+        if: inputs.action == 'test' && steps.w.outputs.short != ''
         run: cat "shorts/${{ steps.w.outputs.short }}/conversation.json"
       - name: Store video (GitHub Release)
-        if: inputs.action != 'test'
+        if: inputs.action != 'test' && steps.w.outputs.short != ''
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           S="${{ steps.w.outputs.short }}"; D="out/$S"
           gh release delete "$S" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$S" "$D/final.mp4" "$D/cover.jpg" "$D/quality-report.json" "$D/audio-licence-log.json" "$D/timeline.json" --title "$S" --notes "3bharth video render $(date -u +%FT%TZ)" --prerelease
       - name: Schedule on YouTube (uploaded private, goes public at the next free 3:30 / 15:30 IST slot)
-        if: inputs.action != 'test'
+        if: inputs.action != 'test' && steps.w.outputs.short != ''
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -118,7 +129,7 @@ jobs:
           bash scripts/git_commit_state.sh "3bharth video YouTube state ${{ steps.p.outputs.short }} [skip ci]"
 
   post:
-    if: (github.event_name == 'schedule' && github.event.schedule != '30 17 * * *' && github.event.schedule != '30 5 * * *') || (github.event_name == 'workflow_dispatch' && inputs.action == 'post')
+    if: (github.event_name == 'schedule' && !contains(fromJSON('["0 16 * * *","30 17 * * *","30 19 * * *","0 4 * * *","30 5 * * *","30 7 * * *"]'), github.event.schedule)) || (github.event_name == 'workflow_dispatch' && inputs.action == 'post')
     runs-on: ubuntu-latest
     timeout-minutes: 150
     concurrency: { group: bharth-post, cancel-in-progress: false }

@@ -71,6 +71,13 @@ def youtube_slot(now=None, ignore=()):
     return slot
 
 
+def slot_needed(now=None) -> bool:
+    """True when the next 3bharth slot has no video yet (lets several late-proof make triggers run safely)."""
+    from ..publish import youtube
+    taken = set(json.loads(YT_SLOTS.read_text())) if YT_SLOTS.exists() else set()
+    return youtube.next_slot(now, bharth_slots()).isoformat() not in taken
+
+
 def reschedule_youtube(sid: str) -> int:
     """Moves an already-scheduled 3bharth video onto the current slot times (used when the slots change)."""
     from ..publish import youtube
@@ -130,6 +137,7 @@ def main(argv=None):
     sp.add_parser("generate"); sp.add_parser("next"); sp.add_parser("generate-tamil"); sp.add_parser("next-youtube")
     y = sp.add_parser("youtube"); y.add_argument("id")
     yr = sp.add_parser("youtube-reschedule"); yr.add_argument("id")
+    sp.add_parser("slot-needed")
     r = sp.add_parser("render"); r.add_argument("id")
     p = sp.add_parser("publish"); p.add_argument("id"); p.add_argument("--now", action="store_true")
     a = ap.parse_args(argv)
@@ -141,6 +149,8 @@ def main(argv=None):
         print(generate())
     elif a.cmd == "next-youtube":
         print(next_for_youtube())
+    elif a.cmd == "slot-needed":
+        print("yes" if slot_needed() else "no")
     elif a.cmd == "youtube-reschedule":
         sys.exit(reschedule_youtube(a.id))
     elif a.cmd == "youtube":

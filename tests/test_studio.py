@@ -385,3 +385,15 @@ def test_tamilise_and_repair(monkeypatch):
     monkeypatch.setattr(T, "chat", lambda *a, **k: {"say": ["இது கண்ட்ரோல் பி ட்ரிக்"]})
     T.repair_say(d)
     assert d["lines"][0]["say"] == "இது கண்ட்ரோல் பி ட்ரிக்" and d["lines"][1]["say"] == "சூப்பர்"
+
+
+def test_bharth_slot_needed(tmp_path, monkeypatch):
+    from studio.quickbytes import pipeline as P
+    from studio import core
+    import datetime as dt
+    monkeypatch.setattr(P, "YT_SLOTS", tmp_path / "s.json")
+    now = dt.datetime(2026, 12, 23, 23, 30, tzinfo=core.IST)
+    assert P.slot_needed(now)
+    (tmp_path / "s.json").write_text(json.dumps(["2026-12-24T03:30:00+05:30"]))
+    assert not P.slot_needed(now)
+    assert P.slot_needed(dt.datetime(2026, 12, 24, 9, 30, tzinfo=core.IST))

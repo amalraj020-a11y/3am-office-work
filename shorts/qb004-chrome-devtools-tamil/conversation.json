@@ -1,0 +1,150 @@
+{
+  "id": "qb004-chrome-devtools-tamil",
+  "series": "3bharth video",
+  "format": "conversation",
+  "language": "ta",
+  "title": "3 Chrome DevTools Tricks",
+  "speakers": {
+    "priya": {
+      "name": "Priya",
+      "color": [
+        255,
+        112,
+        166
+      ],
+      "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."
+    },
+    "arun": {
+      "name": "Arun",
+      "color": [
+        88,
+        196,
+        255
+      ],
+      "parler": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up."
+    }
+  },
+  "lines": [
+    {
+      "who": "priya",
+      "say": "நீங்க க்ரோம் டெவ் டூல்ஸ்-ல் மூன்று ரகசிய ட்ரிக்க்ஸ் தெரியாமா? இவையா தெரிஞ்சா டெவலப்பர் பவர் அப்கிரேட்!",
+      "caption": "நீங்க Chrome DevTools-ல் மூன்று ரகசிய ட்ரிக்க்ஸ் தெரியாமா? இவையா தெரிஞ்சா டெவலப்பர் பவர் அப்கிரேட்!",
+      "english": "Are you unaware of three secret Chrome DevTools tricks? Learn them and boost your developer power!",
+      "screen": {
+        "kind": "card",
+        "text": "Chrome DevTools"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "என்னா, பக்கத்தை டிபக் பண்ணும் போது எப்போதும் ரீலோட், ஸ்டைல் மாற்றம் சிக்கலாக இருக்கும்.",
+      "caption": "என்னா, பக்கத்தை டிபக் பண்ணும் போது எப்போதும் ரீலோட், ஸ்டைல் மாற்றம் சிக்கலாக இருக்கும்.",
+      "english": "Whenever I debug a page, I keep hitting reload and style changes become a hassle.",
+      "screen": {
+        "kind": "card",
+        "text": "Debug Pain"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "கண்ட்ரோல்+ஷிஃட்+பி (கமாண்ட் பேலெட்) திறந்து, “ஷோ ரெண்டரிங்” டைப் பண்ணுங்க, ரெண்டரிங் பிரச்சினை ஒரே பார்வையில்!",
+      "caption": "Ctrl+Shift+P (Command Palette) திறந்து, “Show Rendering” டைப் பண்ணுங்க, ரெண்டரிங் பிரச்சினை ஒரே பார்வையில்!",
+      "english": "Open the Command Palette with Ctrl+Shift+P, type “Show Rendering”, and see rendering issues at a glance!",
+      "screen": {
+        "kind": "card",
+        "text": "Command Palette"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "அப்படியென்ன, ரெண்டரிங் பிரச்சினை எப்படிப் பார்க்கலாம்?",
+      "caption": "அப்படியென்ன, ரெண்டரிங் பிரச்சினை எப்படிப் பார்க்கலாம்?",
+      "english": "So, how do I actually view the rendering problems?",
+      "screen": {
+        "kind": "card",
+        "text": "How to View"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "எலெமெண்ட்ஸ் பானலில் ரைட்-கிளிக் → “ஃபோர்ஸ் எலெமெண்ட் ஸ்டேட்” → ஹோவர்/ஆக்டிவ்/செலெக்ட் எல்லாம் ஒரே நேரத்தில் சிமுலேட் பண்ணலாம்.",
+      "caption": "Elements பானலில் right-click → “Force Element State” → hover/active/select எல்லாம் ஒரே நேரத்தில் சிமுலேட் பண்ணலாம்.",
+      "english": "In the Elements panel, right‑click → “Force Element State” and you can simulate hover, active, or focus all at once.",
+      "screen": {
+        "kind": "card",
+        "text": "Force Element State"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "அதனால் சி.எஸ்.எஸ் பிழை எளிதாக கண்டுபிடிக்க முடியுமா?",
+      "caption": "அதனால் CSS பிழை எளிதாக கண்டுபிடிக்க முடியுமா?",
+      "english": "So this makes finding CSS bugs easier, right?",
+      "screen": {
+        "kind": "card",
+        "text": "CSS Debug"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "நெட்வொர்க் டேப்பில் “ப்ரிசர்வ் லாக்” ஆன் பண்ணி, பக்க ரீலோட் ஆனாலும் ரெஸ்பான்ஸ் லாக் சேமிக்கலாம்.",
+      "caption": "Network டேப்பில் “Preserve log” ஆன் பண்ணி, பக்க ரீலோட் ஆனாலும் ரெஸ்பான்ஸ் லாக் சேமிக்கலாம்.",
+      "english": "Turn on “Preserve log” in the Network tab and the response logs stay even after a page reload.",
+      "screen": {
+        "kind": "card",
+        "text": "Preserve log"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "அப்படியென்ன, ரெஸ்பான்ஸ் டைம் எப்படிப் பார்க்கலாம்?",
+      "caption": "அப்படியென்ன, ரெஸ்பான்ஸ் டைம் எப்படிப் பார்க்கலாம்?",
+      "english": "And how can I see the response time?",
+      "screen": {
+        "kind": "card",
+        "text": "View Timing"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "இப்போ இந்த 3 ட்ரிக்க்ஸ் உங்களுக்கு பயனாக இருந்தா, லைக், ஷேர், ஃபாலோ பண்ணுங்க!",
+      "caption": "இப்போ இந்த 3 ட்ரிக்க்ஸ் உங்களுக்கு பயனாக இருந்தா, Like, Share, Follow பண்ணுங்க!",
+      "english": "If these three tricks helped you, please Like, Share, and Follow!",
+      "screen": {
+        "kind": "follow"
+      },
+      "demo": "screen"
+    }
+  ],
+  "caption": "Chrome DevTools-ல் இந்த 3 ரகசிய ட்ரிக்க்ஸ் உங்களுக்கு உதவுமா? 🚀💡 #multimax #tamilcoding",
+  "hashtags": [
+    "#multimax",
+    "#tamilcoding",
+    "#chromedevtools",
+    "#webdevelopment",
+    "#codingtips",
+    "#tamiltech"
+  ],
+  "claims": [
+    "The Command Palette in Chrome DevTools opens with Ctrl+Shift+P.",
+    "The “Show Rendering” option displays rendering information such as paint flashing and layer borders.",
+    "The “Force Element State” feature lets you simulate :hover, :active, and :focus states on any element.",
+    "Enabling “Preserve log” in the Network tab keeps network request logs across page reloads."
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile",
+    "note": "Facts are checked by a second model from the English gloss; Tamil wording itself is not human-checked."
+  }
+}

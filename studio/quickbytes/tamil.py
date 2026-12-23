@@ -68,6 +68,61 @@ def validate(d: dict) -> list[str]:
     return e
 
 
+# Fallback spelling for English words the writer left in Latin letters (the voice reads Tamil script best).
+TA_WORDS = {
+    "vs": "வி எஸ்", "code": "கோட்", "vscode": "வி எஸ் கோட்", "ctrl": "கண்ட்ரோல்", "control": "கண்ட்ரோல்", "shift": "ஷிஃப்ட்",
+    "alt": "ஆல்ட்", "enter": "என்டர்", "tab": "டேப்", "key": "கீ", "keys": "கீஸ்", "shortcut": "ஷார்ட்கட்", "shortcuts": "ஷார்ட்கட்ஸ்",
+    "file": "ஃபைல்", "files": "ஃபைல்ஸ்", "folder": "ஃபோல்டர்", "git": "கிட்", "github": "கிட்ஹப்", "commit": "கமிட்", "push": "புஷ்",
+    "pull": "புல்", "branch": "பிராஞ்ச்", "merge": "மெர்ஜ்", "terminal": "டெர்மினல்", "command": "கமாண்ட்", "python": "பைதான்",
+    "java": "ஜாவா", "javascript": "ஜாவாஸ்கிரிப்ட்", "html": "ஹெச் டி எம் எல்", "css": "சி எஸ் எஸ்", "chrome": "க்ரோம்",
+    "browser": "பிரவுசர்", "extension": "எக்ஸ்டென்ஷன்", "extensions": "எக்ஸ்டென்ஷன்ஸ்", "search": "சர்ச்", "copy": "காப்பி",
+    "paste": "பேஸ்ட்", "save": "சேவ்", "delete": "டிலீட்", "line": "லைன்", "lines": "லைன்ஸ்", "run": "ரன்", "debug": "டீபக்",
+    "error": "எரர்", "bug": "பக்", "api": "ஏ பி ஐ", "app": "ஆப்", "web": "வெப்", "linux": "லினக்ஸ்", "windows": "விண்டோஸ்",
+    "mac": "மேக்", "cmd": "கமாண்ட்", "npm": "என் பி எம்", "node": "நோட்", "react": "ரியாக்ட்", "sql": "எஸ் கியூ எல்",
+    "excel": "எக்செல்", "google": "கூகுள்", "youtube": "யூடியூப்", "instagram": "இன்ஸ்டாகிராம்", "linkedin": "லிங்க்ட்இன்",
+    "resume": "ரெஸ்யூம்", "internship": "இன்டர்ன்ஷிப்", "project": "ப்ராஜெக்ட்", "laptop": "லேப்டாப்", "mouse": "மவுஸ்",
+    "keyboard": "கீபோர்ட்", "editor": "எடிட்டர்", "cursor": "கர்சர்", "palette": "பேலட்", "settings": "செட்டிங்ஸ்",
+    "multimax": "மல்டிமேக்ஸ்", "follow": "ஃபாலோ", "ok": "ஓகே", "okay": "ஓகே", "super": "சூப்பர்", "bro": "ப்ரோ",
+}
+TA_LETTERS = {"a": "ஏ", "b": "பி", "c": "சி", "d": "டி", "e": "ஈ", "f": "எஃப்", "g": "ஜி", "h": "ஹெச்", "i": "ஐ", "j": "ஜே",
+              "k": "கே", "l": "எல்", "m": "எம்", "n": "என்", "o": "ஓ", "p": "பி", "q": "கியூ", "r": "ஆர்", "s": "எஸ்", "t": "டி",
+              "u": "யூ", "v": "வி", "w": "டபிள்யூ", "x": "எக்ஸ்", "y": "ஒய்", "z": "இசட்"}
+
+
+def tamilise(say: str) -> str:
+    """Spell leftover Latin words in Tamil: known words from TA_WORDS, short acronyms letter by letter. Others stay (and fail validation)."""
+    def one(m):
+        w = m.group(0); k = w.lower()
+        if k in TA_WORDS: return TA_WORDS[k]
+        if len(w) <= 4 and (w.isupper() or len(w) <= 2): return " ".join(TA_LETTERS[c] for c in k)
+        return w
+    return re.sub(r"[A-Za-z]+", one, say)
+
+
+REPAIR_SYS = """You fix spoken Tamil lines for a Tamil text-to-speech voice. Rewrite each line so it has NO English (Latin) letters at all:
+spell English tech words as they sound in Tamil script (e.g. "VS Code" -> "வி எஸ் கோட்", "Ctrl P" -> "கண்ட்ரோல் பி", "git commit" -> "கிட் கமிட்").
+Keep the meaning and the rest of the Tamil exactly. Return ONLY JSON: {"say": [the rewritten lines, same count and order]}."""
+
+
+def repair_say(d: dict, session=requests) -> dict:
+    """Second pass for the most common failure: the writer leaves English words in Latin letters in "say"."""
+    L = d.get("lines", [])
+    bad = [i for i, ln in enumerate(L) if re.search(r"[A-Za-z]", ln.get("say", ""))]
+    if not bad:
+        return d
+    try:
+        r = chat(GEN_MODEL, REPAIR_SYS, json.dumps({"lines": [L[i]["say"] for i in bad]}, ensure_ascii=False), session)
+        fixed = r.get("say", [])
+        if len(fixed) == len(bad):
+            for i, t in zip(bad, fixed):
+                if isinstance(t, str) and has_tamil(t): L[i]["say"] = t
+    except Exception as e:  # the deterministic fallback below still runs
+        log("quickbytes", "tamil", f"repair pass failed: {e}")
+    for ln in L:
+        ln["say"] = tamilise(ln.get("say", ""))
+    return d
+
+
 def used() -> set[str]:
     d = ROOT / "shorts"
     return {re.sub(r"^qb\d+-|-tamil$", "", p.name) for p in d.iterdir() if p.is_dir()} if d.exists() else set()
@@ -82,8 +137,14 @@ def generate(session=requests) -> str:
     number = len(list((ROOT / "shorts").iterdir())) + 1 if (ROOT / "shorts").exists() else 1
     d, errs = None, []
     for _ in range(3):
-        d = chat(GEN_MODEL, GEN_SYS, json.dumps(topic, ensure_ascii=False), session)
+        ask = dict(topic)
+        if errs:
+            ask["fix_these_problems_from_your_last_try"] = errs[:12]
+        d = chat(GEN_MODEL, GEN_SYS, json.dumps(ask, ensure_ascii=False), session)
         errs = validate(d)
+        if errs and all("English letters" in e for e in errs):
+            d = repair_say(d, session)
+            errs = validate(d)
         if not errs:
             break
     if errs:

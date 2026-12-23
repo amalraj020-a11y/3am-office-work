@@ -376,3 +376,12 @@ def test_instagram_graph_base(monkeypatch):
     assert ig.graph_base().startswith("https://graph.instagram.com")
     monkeypatch.setenv("IG_ACCESS_TOKEN", "EAAxyz")
     assert ig.graph_base().startswith("https://graph.facebook.com")
+
+
+def test_tamilise_and_repair(monkeypatch):
+    from studio.quickbytes import tamil as T
+    assert T.tamilise("VS Code ல Ctrl P அழுத்து") == "வி எஸ் கோட் ல கண்ட்ரோல் பி அழுத்து"
+    d = {"lines": [{"say": "இது Ctrl P ட்ரிக்"}, {"say": "சூப்பர்"}]}
+    monkeypatch.setattr(T, "chat", lambda *a, **k: {"say": ["இது கண்ட்ரோல் பி ட்ரிக்"]})
+    T.repair_say(d)
+    assert d["lines"][0]["say"] == "இது கண்ட்ரோல் பி ட்ரிக்" and d["lines"][1]["say"] == "சூப்பர்"

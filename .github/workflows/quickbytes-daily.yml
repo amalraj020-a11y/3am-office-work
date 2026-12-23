@@ -17,7 +17,7 @@ on:
     - cron: "30 11 * * *"    # 17:00 IST  retry
   workflow_dispatch:
     inputs:
-      action: { description: "make = write+voice+render+schedule on YouTube, youtube = schedule an existing one, reschedule = move a scheduled one onto the current slot times, post = Instagram now", type: choice, options: [make, youtube, reschedule, post], default: make }
+      action: { description: "make = write+voice+render+schedule on YouTube, test = write+voice+render only (no upload, no commit), youtube = schedule an existing one, reschedule = move a scheduled one onto the current slot times, post = Instagram now", type: choice, options: [make, test, youtube, reschedule, post], default: make }
       short:  { description: "Reel id (blank = new / next)", required: false, default: "" }
 
 permissions: { contents: write }
@@ -26,7 +26,7 @@ env:
 
 jobs:
   make:
-    if: (github.event_name == 'schedule' && (github.event.schedule == '30 17 * * *' || github.event.schedule == '30 5 * * *')) || (github.event_name == 'workflow_dispatch' && inputs.action == 'make')
+    if: (github.event_name == 'schedule' && (github.event.schedule == '30 17 * * *' || github.event.schedule == '30 5 * * *')) || (github.event_name == 'workflow_dispatch' && (inputs.action == 'make' || inputs.action == 'test'))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     concurrency: { group: bharth-make, cancel-in-progress: false }
@@ -44,11 +44,13 @@ jobs:
         id: w
         env: { GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}" }
         run: |
+          set -o pipefail
           S="${{ inputs.short }}"
           if [ -z "$S" ]; then
             [ -n "$GROQ_API_KEY" ] || { echo "::error title=Missing secret::GROQ_API_KEY"; exit 1; }
             S="$(python -m studio.quickbytes.pipeline generate-tamil | tail -n1)"
           fi
+          [ -n "$S" ] || { echo "::error title=No script::the Tamil writer produced nothing"; exit 1; }
           echo "short=$S" >> "$GITHUB_OUTPUT"
       - name: Tamil voices (AI4Bharat Indic Parler-TTS)
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
@@ -58,20 +60,25 @@ jobs:
           if [ -f "$D/voices/voices.json" ] && grep -q indic-parler "$D/voices/voices.json"; then echo "voices exist"; else rm -rf "$D/voices"; python -m studio.voice.indicparler_tts "$D/conversation.json" "$D/voices"; fi
       - name: Render + QA
         run: python -m studio.quickbytes.pipeline render "${{ steps.w.outputs.short }}"
+      - name: Show the script (test runs)
+        if: inputs.action == 'test'
+        run: cat "shorts/${{ steps.w.outputs.short }}/conversation.json"
       - name: Store video (GitHub Release)
+        if: inputs.action != 'test'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           S="${{ steps.w.outputs.short }}"; D="out/$S"
           gh release delete "$S" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$S" "$D/final.mp4" "$D/cover.jpg" "$D/quality-report.json" "$D/audio-licence-log.json" "$D/timeline.json" --title "$S" --notes "3bharth video render $(date -u +%FT%TZ)" --prerelease
       - name: Schedule on YouTube (uploaded private, goes public at the next free 3:30 / 15:30 IST slot)
+        if: inputs.action != 'test'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python -m studio.quickbytes.pipeline youtube "${{ steps.w.outputs.short }}"
       - name: Commit script, voices and state
-        if: always() && steps.w.outputs.short != ''
+        if: always() && steps.w.outputs.short != '' && inputs.action != 'test'
         run: |
           git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
           git add -A shorts 2>/dev/null; git commit -m "3bharth video ${{ steps.w.outputs.short }} [skip ci]" || true

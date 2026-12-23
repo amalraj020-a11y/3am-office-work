@@ -23,7 +23,7 @@ on:
     - cron: "30 11 * * *"    # 17:00 IST  retry
   workflow_dispatch:
     inputs:
-      action: { description: "make = write+voice+render+schedule on YouTube, test = write+voice+render only (no upload, no commit), youtube = schedule an existing one, reschedule = move a scheduled one onto the current slot times, post = Instagram now", type: choice, options: [make, test, youtube, reschedule, post], default: make }
+      action: { description: "make = write+voice+render+schedule on YouTube, test = write+voice+render only (no upload, no commit), youtube = schedule an existing one, reschedule = move a scheduled one onto the current slot times, post = Instagram now, check = is each scheduled YouTube video public yet", type: choice, options: [make, test, youtube, reschedule, post, check], default: make }
       short:  { description: "Reel id (blank = new / next)", required: false, default: "" }
 
 permissions: { contents: write }
@@ -162,3 +162,18 @@ jobs:
         run: |
           git config user.name "Raj-max-pixal"; git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
           bash scripts/git_commit_state.sh "3bharth video publish state ${{ steps.p.outputs.short }} [skip ci]"
+
+  check:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Public or still private? (YouTube oEmbed answers only for public videos)
+        run: |
+          for f in state/qb*.json; do
+            v=$(python3 -c "import json,sys;y=json.load(open('$f'))['stages'].get('youtube',{});print(y.get('video_id',''),y.get('scheduled_public_at_ist',''))")
+            set -- $v; [ -n "$1" ] || continue
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=$1")
+            echo "$f video=$1 scheduled=$2 http=$code $([ "$code" = 200 ] && echo PUBLIC || echo NOT-PUBLIC)"
+          done

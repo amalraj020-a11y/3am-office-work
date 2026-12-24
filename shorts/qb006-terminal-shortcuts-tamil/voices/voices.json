@@ -1,0 +1,69 @@
+{
+  "model": "ai4bharat/indic-parler-tts",
+  "licence": "Apache-2.0",
+  "device": "cpu",
+  "load_seconds": 27.2,
+  "lines": [
+    {
+      "i": 0,
+      "who": "priya",
+      "seconds": 5.45,
+      "synth_seconds": 55.8
+    },
+    {
+      "i": 1,
+      "who": "arun",
+      "seconds": 5.41,
+      "synth_seconds": 56.2
+    },
+    {
+      "i": 2,
+      "who": "priya",
+      "seconds": 4.23,
+      "synth_seconds": 43.9
+    },
+    {
+      "i": 3,
+      "who": "arun",
+      "seconds": 4.78,
+      "synth_seconds": 49.6
+    },
+    {
+      "i": 4,
+      "who": "priya",
+      "seconds": 4.53,
+      "synth_seconds": 46.5
+    },
+    {
+      "i": 5,
+      "who": "arun",
+      "seconds": 3.92,
+      "synth_seconds": 39.0
+    },
+    {
+      "i": 6,
+      "who": "priya",
+      "seconds": 4.62,
+      "synth_seconds": 47.5
+    },
+    {
+      "i": 7,
+      "who": "arun",
+      "seconds": 7.71,
+      "synth_seconds": 80.1
+    },
+    {
+      "i": 8,
+      "who": "priya",
+      "seconds": 5.99,
+      "synth_seconds": 60.6
+    },
+    {
+      "i": 9,
+      "who": "arun",
+      "seconds": 6.39,
+      "synth_seconds": 65.4
+    }
+  ],
+  "total_seconds": 572.1
+}

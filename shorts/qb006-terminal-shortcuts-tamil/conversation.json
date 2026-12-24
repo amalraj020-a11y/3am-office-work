@@ -1,0 +1,180 @@
+{
+  "id": "qb006-terminal-shortcuts-tamil",
+  "series": "3bharth video",
+  "format": "conversation",
+  "language": "ta",
+  "title": "3 Terminal Shortcuts",
+  "speakers": {
+    "priya": {
+      "name": "Priya",
+      "color": [
+        255,
+        112,
+        166
+      ],
+      "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."
+    },
+    "arun": {
+      "name": "Arun",
+      "color": [
+        88,
+        196,
+        255
+      ],
+      "parler": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up."
+    }
+  },
+  "lines": [
+    {
+      "who": "priya",
+      "say": "நீங்கள் டெர்மினல் அதிகம் பயன்படுத்தும் மாணவர், வேகமாக வேலை முடிக்க 3 ரகசிய ஷார்ட்கட்கள்!",
+      "caption": "நீங்கள் டெர்மினல் அதிகம் பயன்படுத்தும் மாணவர், வேகமாக வேலை முடிக்க 3 ரகசிய ஷார்ட்கட்கள்!",
+      "english": "If you're a student who uses terminal a lot, here are 3 secret shortcuts to work faster!",
+      "screen": {
+        "kind": "card",
+        "text": "3 Terminal Shortcuts"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "ஆஹா, நான் ஒவ்வொரு கட்டளையையும் கைதட்டிக்கிறேன், நேரம் எங்கோ போகுது.",
+      "caption": "ஆஹா, நான் ஒவ்வொரு கட்டளையையும் கைதட்டிக்கிறேன், நேரம் எங்கோ போகுது.",
+      "english": "Ah, I type every command manually, time just disappears.",
+      "screen": {
+        "kind": "card",
+        "text": "Problem"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "கண்ட்ரோல் ஆர் அழுத்தி, முந்தைய கட்டளைகளை ரிவர்ஸ்-சேர்ச் செய்யலாம்.",
+      "caption": "Ctrl+R அழுத்தி, முந்தைய கட்டளைகளை ரிவர்ஸ்-சேர்ச் செய்யலாம்.",
+      "english": "Press Ctrl+R to reverse-search previous commands.",
+      "screen": {
+        "kind": "terminal",
+        "lines": [
+          "$ <Ctrl+R>",
+          "(reverse-i-search)`git': git commit -m 'Initial'"
+        ]
+      },
+      "keys": [
+        "Ctrl",
+        "R"
+      ],
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "அப்படியா, நான் கிட் கமிட்-ஐ மீண்டும் தேட வேண்டிய நேரம் வந்தா?",
+      "caption": "அப்படியா, நான் `git commit`-ஐ மீண்டும் தேட வேண்டிய நேரம் வந்தா?",
+      "english": "So, when I need to find a previous `git commit`?",
+      "screen": {
+        "kind": "card",
+        "text": "Question"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "கண்ட்ரோல் ஏ மூலம் வரியின் தொடக்கத்துக்கு, கண்ட்ரோல் ஈ மூலம் முடிவுக்கு பாயலாம்.",
+      "caption": "Ctrl+A மூலம் வரியின் தொடக்கத்துக்கு, Ctrl+E மூலம் முடிவுக்கு பாயலாம்.",
+      "english": "Use Ctrl+A to go to start of line, Ctrl+E to go to end.",
+      "screen": {
+        "kind": "card",
+        "text": "Ctrl+A / Ctrl+E"
+      },
+      "keys": [
+        "Ctrl",
+        "A",
+        "Ctrl",
+        "E"
+      ],
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "அதாவது, நீண்ட பாதை எழுதும்போது இது உதவுமா?",
+      "caption": "அதாவது, நீண்ட பாதை எழுதும்போது இது உதவுமா?",
+      "english": "So this helps when typing long paths?",
+      "screen": {
+        "kind": "card",
+        "text": "Clarification"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "டாப் அழுத்தினால், கோப்பு அல்லது கோப்புறையின் பெயர் தானாக முடியும்.",
+      "caption": "Tab அழுத்தினால், கோப்பு அல்லது கோப்புறையின் பெயர் தானாக முடியும்.",
+      "english": "Press Tab and the file or directory name auto-completes.",
+      "screen": {
+        "kind": "terminal",
+        "lines": [
+          "$ cd Doc",
+          "<Tab>",
+          "$ cd Documents/"
+        ]
+      },
+      "keys": [
+        "Tab"
+      ],
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "வாவ், இதை எல்லாம் ஒரே நேரத்தில் பயன்படுத்தினால் ப்ரொடக்டிவிட்டி ஸ்கை‑ராக்கெட் ஆகும் நு நினைக்கிறேன்!",
+      "caption": "வாவ், இதை எல்லாம் ஒரே நேரத்தில் பயன்படுத்தினால் productivity sky‑rocket ஆகும்னு நினைக்கிறேன்!",
+      "english": "Wow, using all together will sky‑rocket productivity!",
+      "screen": {
+        "kind": "card",
+        "text": "Excitement"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "சுருக்கமாக, கண்ட்ரோல் ஆர், கண்ட்ரோல் ஏ/ஈ, டாப் – இவை தான் உங்களின் புதிய பெஸ்ட் ஃப்ரெண்ட்ஸ்.",
+      "caption": "சுருக்கமாக, Ctrl+R, Ctrl+A/E, Tab – இவை தான் உங்களின் புதிய best friends.",
+      "english": "In short, Ctrl+R, Ctrl+A/E, Tab – these are your new best friends.",
+      "screen": {
+        "kind": "card",
+        "text": "Recap"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "இன்னும் அதிகம் தெரிஞ்சுக்க, ஃபாலோ பண்ணுங்க, காமெண்ட்-ல் உங்கள் ஃபேவரிட் ஷார்ட்கட் சொல்லுங்க!",
+      "caption": "இன்னும் அதிகம் தெரிஞ்சுக்க, follow பண்ணுங்க, comment-ல் உங்கள் favorite shortcut சொல்லுங்க!",
+      "english": "For more tips, follow us and tell us your favorite shortcut in the comments!",
+      "screen": {
+        "kind": "follow"
+      },
+      "demo": "screen"
+    }
+  ],
+  "caption": "டெர்மினல் வேகத்தை அதிகரிக்க 3 ஷார்ட்கட்கள்! உங்கள் workflow-ஐ மேம்படுத்த ready-ஆ? 🚀💻",
+  "hashtags": [
+    "#multimax",
+    "#tamilcoding",
+    "#terminaltips",
+    "#productivity",
+    "#codinglife"
+  ],
+  "claims": [
+    "Ctrl+R performs reverse search in command history in most Unix shells",
+    "Ctrl+A moves cursor to beginning of line in most Unix shells",
+    "Ctrl+E moves cursor to end of line in most Unix shells",
+    "Tab key triggers filename and command completion in most Unix shells"
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile",
+    "note": "Facts are checked by a second model from the English gloss; Tamil wording itself is not human-checked."
+  }
+}

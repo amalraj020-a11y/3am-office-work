@@ -1,0 +1,14 @@
+{
+  "episode": "ep16-open-source-story",
+  "stages": {
+    "assemble": {
+      "status": "done",
+      "updated": "2026-12-24T14:40:40+05:30"
+    },
+    "qa": {
+      "status": "done",
+      "updated": "2026-12-24T14:40:46+05:30",
+      "failed": []
+    }
+  }
+}

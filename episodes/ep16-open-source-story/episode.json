@@ -1,0 +1,372 @@
+{
+  "id": "ep16-open-source-story",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 16,
+  "title": "How Did Open Source Begin?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "Open source thrives because we all share and improve together.",
+    "follow": "Follow for Episode 17"
+  },
+  "caption": "From GNU’s 1983 vision to today’s global code sharing, open source has grown through collaboration. What open‑source project inspires you most?",
+  "hashtags": [
+    "#OpenSource",
+    "#GNU",
+    "#Linux",
+    "#Apache",
+    "#GitHub",
+    "#Coding",
+    "#TechHistory"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "When did open source really start?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. When did open source really start?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "1998 popularization of term open source; 1983 GNU Project launch; 1989 GPL license creation; 1991 Linux kernel 0.01 release; 1995 Apache HTTP Server project start; 2004 Firefox release; 2005 Git creation; 2008 GitHub launch",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "The term “open source” was popularized in 1998, but roots go earlier.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1998 - Term",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "In 1983, Richard Stallman launched the GNU Project to create free software.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1983 - GNU",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "GNU’s licenses, like the GPL in 1989, ensured code stayed free.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "1989 - GPL",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "Linus Torvalds released Linux kernel version 0.01 in 1991, inviting collaboration.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "1991 - Linux",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "The Apache HTTP Server project began in 1995, later becoming widely adopted.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "1995 - Apache",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "By early 2000s, Apache powered a large share of web traffic.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "2000s - Web",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "Mozilla released its first browser, Firefox, in 2004, built on open source.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "2004 - Firefox",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "Git, a distributed version control system, was created by Linus in 2005.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2005 - Git",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "GitHub launched in 2008, providing a social platform for open‑source projects.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "2008 - GitHub",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Today, developers worldwide share code freely, building on decades of collaboration.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "Today - Community",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Push repository to a hosting service",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Push"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Track changes with Git branches",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Branch"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Choose an open‑source license",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "License"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Fork, edit, and submit a pull request",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "PR"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Automated tests run on each contribution",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "CI"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Maintainers merge after community review",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Merge"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

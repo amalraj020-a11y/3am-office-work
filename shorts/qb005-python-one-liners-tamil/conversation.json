@@ -1,0 +1,186 @@
+{
+  "id": "qb005-python-one-liners-tamil",
+  "series": "3bharth video",
+  "format": "conversation",
+  "language": "ta",
+  "title": "3 Python One‑liners You Missed",
+  "speakers": {
+    "priya": {
+      "name": "Priya",
+      "color": [
+        255,
+        112,
+        166
+      ],
+      "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."
+    },
+    "arun": {
+      "name": "Arun",
+      "color": [
+        88,
+        196,
+        255
+      ],
+      "parler": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up."
+    }
+  },
+  "lines": [
+    {
+      "who": "priya",
+      "say": "நீங்கள் பைதான் ஆரம்பித்தீர்களா? இந்த 3 ஒர்லைனர்‌கள் உங்கள் கோடு வேகத்தை இரட்டிப்பு செய்யும்!",
+      "caption": "நீங்கள் Python ஆரம்பித்தீர்களா? இந்த 3 ஒர்லைனர்‌கள் உங்கள் கோடு வேகத்தை இரட்டிப்பு செய்யும்!",
+      "english": "Are you new to Python? These 3 one‑liners will double your coding speed!",
+      "screen": {
+        "kind": "card",
+        "text": "Hook"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "ஆமா, நான் எப்போதும் ஃபார் லூப்-ல் ஸ்டக் ஆகிறேன், வேகமாக எழுத முடியாதா?",
+      "caption": "ஆமா, நான் எப்போதும் for‑loop‑ல் stuck ஆகிறேன், வேகமாக எழுத முடியாதா?",
+      "english": "I always get stuck in for‑loops, can’t write faster?",
+      "screen": {
+        "kind": "card",
+        "text": "Problem"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "என்யூமரேட்-ஐப் பயன்படுத்தி இண்டெக்ஸ்-ஐ ஒரே நேரத்தில் பெறலாம்:",
+      "caption": "enumerate‑ஐப் பயன்படுத்தி index‑ஐ ஒரே நேரத்தில் பெறலாம்:",
+      "english": "Use enumerate to get the index in the same loop:",
+      "screen": {
+        "kind": "code",
+        "file": "example.py",
+        "lines": [
+          "for i, val in enumerate(my_list):",
+          "    print(i, val)"
+        ],
+        "highlight": [
+          0,
+          1
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "என்யூமரேட்-ன் சின்டாக்ஸ் எப்படியிருக்கு?",
+      "caption": "enumerate‑ன் syntax எப்படியிருக்கு?",
+      "english": "What’s the syntax for enumerate?",
+      "screen": {
+        "kind": "card",
+        "text": "Ask syntax"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "ஜிப்-ஐப் பயன்படுத்தி இரண்டு பட்டியல்களை ஒரே நேரத்தில் இட்டரேட் பண்ணலாம்:",
+      "caption": "zip‑ஐப் பயன்படுத்தி இரண்டு பட்டியல்களை ஒரே நேரத்தில் iterate பண்ணலாம்:",
+      "english": "Use zip to iterate two lists together:",
+      "screen": {
+        "kind": "code",
+        "file": "example.py",
+        "lines": [
+          "names = ['Anna','Bala']",
+          "ages = [25,30]",
+          "for n, a in zip(names, ages):",
+          "    print(n, a)"
+        ],
+        "highlight": [
+          2,
+          3
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "ஜிப்-னு சொல்லும் போது, இரண்டு பட்டியல்களை எப்படி மெர்ஜ் பண்ணலாம்?",
+      "caption": "zip‑னு சொல்லும் போது, இரண்டு பட்டியல்களை எப்படி merge பண்ணலாம்?",
+      "english": "How does zip merge two lists?",
+      "screen": {
+        "kind": "card",
+        "text": "Ask zip"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "லிஸ்ட் கம்ப்ரிஹென்ஷன்-ல் ஃபில்டர் சேர்த்து ஒரே வரியில் லிஸ்ட் உருவாக்கலாம்:",
+      "caption": "list comprehension‑ல் filter சேர்த்து ஒரே வரியில் list உருவாக்கலாம்:",
+      "english": "Add a filter in a list comprehension to create a list in one line:",
+      "screen": {
+        "kind": "code",
+        "file": "example.py",
+        "lines": [
+          "evens = [x for x in range(10) if x%2==0]"
+        ],
+        "highlight": [
+          0
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "லிஸ்ட் கம்ப்ரிஹென்ஷன்-ல் கண்டிஷன் சேர்க்கலாமா?",
+      "caption": "list comprehension‑ல் condition சேர்க்கலாமா?",
+      "english": "Can we add a condition in list comprehension?",
+      "screen": {
+        "kind": "card",
+        "text": "Ask condition"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "இப்போ இந்த 3 ட்ரிக்ஸ்-னு மெமரைஸ் பண்ணுங்க, உங்கள் ஸ்கிரிப்ட்ஸ் சுலபம்!",
+      "caption": "இப்போ இந்த 3 tricks‑னு memorize பண்ணுங்க, உங்கள் scripts சுலபம்!",
+      "english": "Memorize these 3 tricks now, your scripts will be easy!",
+      "screen": {
+        "kind": "card",
+        "text": "Wrap up"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "ஃபாலோ பண்ணுங்க, அடுத்தது என்ன தெரியுமா?",
+      "caption": "Follow பண்ணுங்க, அடுத்தது என்ன தெரியுமா?",
+      "english": "Follow me, want to know what’s next?",
+      "screen": {
+        "kind": "follow"
+      },
+      "demo": "screen"
+    }
+  ],
+  "caption": "Python-ல் வேகமாக கோடு எழுத 3 சிறப்பு ஒர்லைனர்‌கள்! enumerate, zip, list comprehension-ஐ இப்போ பயன்படுத்தி பார்க்கலாம் 🚀 உங்களுக்கு எது பிடித்தது? #multimax #tamilcoding",
+  "hashtags": [
+    "#multimax",
+    "#tamilcoding",
+    "#python",
+    "#codingtips",
+    "#tamiltech",
+    "#learnpython",
+    "#programming"
+  ],
+  "claims": [
+    "enumerate returns both index and value while iterating",
+    "zip aggregates elements from multiple iterables into tuples",
+    "list comprehension creates a new list in a single readable line",
+    "using these one‑liners reduces the amount of explicit looping code and can improve readability and speed in typical Python scripts"
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile",
+    "note": "Facts are checked by a second model from the English gloss; Tamil wording itself is not human-checked."
+  }
+}

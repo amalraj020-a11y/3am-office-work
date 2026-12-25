@@ -397,3 +397,14 @@ def test_bharth_slot_needed(tmp_path, monkeypatch):
     (tmp_path / "s.json").write_text(json.dumps(["2026-12-24T03:30:00+05:30"]))
     assert not P.slot_needed(now)
     assert P.slot_needed(dt.datetime(2026, 12, 24, 9, 30, tzinfo=core.IST))
+
+
+def test_refill_topics(tmp_path, monkeypatch):
+    from studio.quickbytes import tamil as T
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps({"topics": [{"slug": "a-b", "brief": "x"}]}))
+    monkeypatch.setattr(T, "QUEUE", q)
+    monkeypatch.setattr(T, "used", lambda: set())
+    monkeypatch.setattr(T, "chat", lambda *a, **k: {"topics": [{"slug": "css-grid-tricks", "brief": "3 CSS grid tricks"}, {"slug": "a-b", "brief": "dup"}, {"slug": "Bad Slug", "brief": "y"}]})
+    assert T.refill_topics() == 1
+    assert [t["slug"] for t in json.loads(q.read_text())["topics"]] == ["a-b", "css-grid-tricks"]

@@ -128,16 +128,12 @@ def used() -> set[str]:
     return {re.sub(r"^qb\d+-|-tamil$", "", p.name) for p in d.iterdir() if p.is_dir()} if d.exists() else set()
 
 
-def generate(session=requests) -> str:
-    topics = json.loads(QUEUE.read_text())["topics"]
-    have = used()
-    topic = next((t for t in topics if t["slug"] not in have), None)
-    if not topic:
-        raise RuntimeError("topic queue exhausted - add topics to config/quickbytes_topics.json")
-    number = len(list((ROOT / "shorts").iterdir())) + 1 if (ROOT / "shorts").exists() else 1
+def _write_once(topic: dict, session, issues=None):
     d, errs = None, []
     for _ in range(3):
         ask = dict(topic)
+        if issues:
+            ask["a_fact_checker_rejected_your_last_script_for"] = issues[:8]
         if errs:
             ask["fix_these_problems_from_your_last_try"] = errs[:12]
         d = chat(GEN_MODEL, GEN_SYS, json.dumps(ask, ensure_ascii=False), session)
@@ -153,6 +149,47 @@ def generate(session=requests) -> str:
         ln["say"] = re.sub(r"\s+", " ", re.sub(r"[`<>*_#]|--", " ", ln["say"])).strip()
     v = chat(VERIFY_MODEL, VER_SYS, json.dumps({"lines": [{"who": l["who"], "english": l["english"], "screen": l["screen"]} for l in d["lines"]],
                                                  "claims": d.get("claims", [])}, ensure_ascii=False), session)
+    return d, v
+
+
+TOPIC_SYS = """You plan short Tamil tech-tip Reels for students and junior developers in India (series "3bharth video").
+Suggest NEW topics, each one practical trick with exactly 3 tips that are true for current default versions of free tools
+(editors, Git, terminal, browsers, Python, JavaScript, SQL, Linux, Windows, Excel/Sheets, interview and resume skills for developers).
+Never repeat or closely overlap the topics you are given. Return ONLY JSON: {"topics": [{"slug": "kebab-case, 2-4 words", "brief": "English, <= 14 words"}]}"""
+
+
+def refill_topics(session=requests, want: int = 12) -> int:
+    """Adds new topics when fewer than 4 unused ones are left, so the daily videos never stop."""
+    q = json.loads(QUEUE.read_text())
+    have = used() | {t["slug"] for t in q["topics"]}
+    left = [t for t in q["topics"] if t["slug"] not in used()]
+    if len(left) >= 4:
+        return 0
+    r = chat(GEN_MODEL, TOPIC_SYS, json.dumps({"existing": [t["brief"] for t in q["topics"]], "count": want}, ensure_ascii=False), session)
+    new = [t for t in r.get("topics", []) if isinstance(t, dict) and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+){1,4}", t.get("slug", ""))
+           and t.get("brief") and t["slug"] not in have]
+    q["topics"] += new[:want]
+    QUEUE.write_text(json.dumps(q, indent=2, ensure_ascii=False) + "\n")
+    log("quickbytes", "tamil", f"added {len(new[:want])} topics")
+    return len(new[:want])
+
+
+def generate(session=requests) -> str:
+    try:
+        refill_topics(session)
+    except Exception as e:  # an empty queue below still fails loudly
+        log("quickbytes", "tamil", f"topic refill failed: {e}")
+    topics = json.loads(QUEUE.read_text())["topics"]
+    have = used()
+    topic = next((t for t in topics if t["slug"] not in have), None)
+    if not topic:
+        raise RuntimeError("topic queue exhausted - add topics to config/quickbytes_topics.json")
+    number = len(list((ROOT / "shorts").iterdir())) + 1 if (ROOT / "shorts").exists() else 1
+    d, v = None, {}
+    for _ in range(3):  # a script the fact-checker rejects is rewritten with its issues, up to 3 times
+        d, v = _write_once(topic, session, v.get("issues"))
+        if v.get("verdict") == "pass" and not v.get("issues"):
+            break
     ok = v.get("verdict") == "pass" and not v.get("issues")
     sid = f"qb{number:03d}-{topic['slug']}-tamil"
     conv = {"id": sid, "series": "3bharth video", "format": "conversation", "language": "ta", "title": d.get("title", topic["brief"]),

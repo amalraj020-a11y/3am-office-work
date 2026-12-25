@@ -1,0 +1,209 @@
+{
+  "id": "qb008-css-centering-tamil",
+  "series": "3bharth video",
+  "format": "conversation",
+  "language": "ta",
+  "title": "3 Ways to Center a Div",
+  "speakers": {
+    "priya": {
+      "name": "Priya",
+      "color": [
+        255,
+        112,
+        166
+      ],
+      "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."
+    },
+    "arun": {
+      "name": "Arun",
+      "color": [
+        88,
+        196,
+        255
+      ],
+      "parler": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up."
+    }
+  },
+  "lines": [
+    {
+      "who": "priya",
+      "say": "நீங்கள் சி எஸ் எஸ்-ல் டிவ்-ஐ மையப்படுத்த முடியாதா? இப்போதே 3 மந்திரங்கள்!",
+      "caption": "நீங்கள் CSS-ல் div-ஐ மையப்படுத்த முடியாதா? இப்போதே 3 மந்திரங்கள்!",
+      "english": "Can't center a div in CSS? Here are 3 magic tricks!",
+      "screen": {
+        "kind": "card",
+        "text": "3 Ways to Center"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "என் ப்ராஜெக்டில் எல்லா எலெமெண்டும் இடது பக்கத்திலேயே போகுது, என்ன செய்யலாம்?",
+      "caption": "என் ப்ராஜெக்டில் எல்லா எலெமெண்டும் இடது பக்கத்திலேயே போகுது, என்ன செய்யலாம்?",
+      "english": "All elements stick to the left in my project, what can I do?",
+      "screen": {
+        "kind": "card",
+        "text": "Problem"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "முதலாவது, ஃபெக்ஸ்பாக்ஸ் பயன்படுத்தி: கன்டெய்னர்-ஐ ஃபெக்ஸ் ஆக அமைத்து, ஜஸ்டிஃப்-கான்டெண்ட், அலைய்ன்-இடம்ஸ்-ஐ சென்டர் ஆக்குங்கள்.",
+      "caption": "முதலாவது, Flexbox பயன்படுத்தி: container-ஐ flex ஆக அமைத்து, justify-content, align-items-ஐ center ஆக்குங்கள்.",
+      "english": "First, use Flexbox: set container to flex and center with justify-content and align-items.",
+      "screen": {
+        "kind": "code",
+        "file": "style.css",
+        "lines": [
+          ".container {",
+          "  display: flex;",
+          "  justify-content: center;",
+          "  align-items: center;",
+          "  height: 100vh;",
+          "}",
+          " .box {",
+          "  width: 200px;",
+          "  height: 200px;",
+          "  background: #4caf50;",
+          "}"
+        ],
+        "highlight": [
+          1,
+          2,
+          3
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "ஃபெக்ஸ்-டிரெக்ஷன் வர்டிக்கல்-ஆக மாற்றினாலும் மையம் இருக்கும்?",
+      "caption": "flex-direction vertical-ஆக மாற்றினாலும் மையம் இருக்கும்?",
+      "english": "Will it stay centered if I change flex-direction to column?",
+      "screen": {
+        "kind": "card",
+        "text": "Flex direction?"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "இரண்டாவது, சி எஸ் எஸ் கிரிட்-இல் ப்ளேஸ்-இடம்ஸ்: சென்டர்; மட்டும் போதும்!",
+      "caption": "இரண்டாவது, CSS Grid-இல் place-items: center; மட்டும் போதும்!",
+      "english": "Second, in CSS Grid just use place-items: center;",
+      "screen": {
+        "kind": "code",
+        "file": "grid.css",
+        "lines": [
+          ".grid {",
+          "  display: grid;",
+          "  place-items: center;",
+          "  height: 100vh;",
+          "}",
+          " .box {",
+          "  width: 200px;",
+          "  height: 200px;",
+          "  background: #ff5722;",
+          "}"
+        ],
+        "highlight": [
+          1,
+          2,
+          3
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "கிரிட்-கேப் சேர்த்தாலும் மையம் பாதிக்குமா?",
+      "caption": "grid-gap சேர்த்தாலும் மையம் பாதிக்குமா?",
+      "english": "Will adding grid-gap affect the centering?",
+      "screen": {
+        "kind": "card",
+        "text": "Grid gap?"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "மூன்றாவது, மார்ஜின்:ஆட்டோ: விட்த் கொடுத்து, மார்ஜின்:ஆட்டோ வைத்தால் ஹோரிசோண்டல் மையம் கிடைக்கும்.",
+      "caption": "மூன்றாவது, margin:auto: width கொடுத்து, margin:auto வைத்தால் horizontal மையம் கிடைக்கும்.",
+      "english": "Third, margin:auto: give width and set margin:auto to center horizontally.",
+      "screen": {
+        "kind": "code",
+        "file": "margin.css",
+        "lines": [
+          ".box {",
+          "  width: 200px;",
+          "  margin: 0 auto;",
+          "  height: 200px;",
+          "  background: #2196f3;",
+          "}"
+        ],
+        "highlight": [
+          1,
+          2
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "வர்டிக்கல் மையம் வேண்டுமா? ஹைட் அல்லது லைன்-ஹைட் பயன்படுத்தலாமா?",
+      "caption": "vertical மையம் வேண்டுமா? height அல்லது line-height பயன்படுத்தலாமா?",
+      "english": "For vertical centering, should I use height or line-height?",
+      "screen": {
+        "kind": "card",
+        "text": "Vertical centering?"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "இந்த 3 முறையும் ரெஸ்பான்சிவ், மாடர்ன் ப்ரௌசர்ஸ்-ல் 100% சப்போர்ட்.",
+      "caption": "இந்த 3 முறையும் responsive, modern browsers-ல் 100% support.",
+      "english": "All three methods are responsive and fully supported in modern browsers.",
+      "screen": {
+        "kind": "card",
+        "text": "Full support"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "சரி, இப்போது முயற்சி பண்ணி, ரிசல்ட்ஸ் ஷேர் பண்ணுங்க! ஃபாலோ பண்ணுங்க!",
+      "caption": "சரி, இப்போது முயற்சி பண்ணி, results share பண்ணுங்க! Follow பண்ணுங்க!",
+      "english": "Alright, try it out and share results! Follow us!",
+      "screen": {
+        "kind": "follow"
+      },
+      "demo": "screen"
+    }
+  ],
+  "caption": "CSS-ல் div-ஐ எளிதாக மையப்படுத்த 3 வழிகள்! உங்கள் பிடித்த முறை எது? 🎨💻",
+  "hashtags": [
+    "#multimax",
+    "#tamilcoding",
+    "#css",
+    "#webdev",
+    "#codingtips",
+    "#learncoding",
+    "#devlife"
+  ],
+  "claims": [
+    "Flexbox centering works with justify-content and align-items",
+    "CSS Grid place-items:center centers both axes",
+    "margin:auto centers a block element horizontally when width is set",
+    "All three methods are supported in modern browsers (Chrome, Firefox, Safari, Edge)"
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile",
+    "note": "Facts are checked by a second model from the English gloss; Tamil wording itself is not human-checked."
+  }
+}

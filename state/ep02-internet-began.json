@@ -12,8 +12,8 @@
     },
     "publish_attempt": {
       "status": "blocked",
-      "updated": "2026-12-25T21:40:55+05:30",
-      "reason": "Slot 15:00 IST is 1039 min away (> 120 min wait cap) and the last one passed 401 min ago"
+      "updated": "2026-12-25T22:40:41+05:30",
+      "reason": "Slot 15:00 IST is 979 min away (> 120 min wait cap) and the last one passed 461 min ago"
     },
     "youtube": {
       "status": "done",

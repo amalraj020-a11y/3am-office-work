@@ -1,0 +1,373 @@
+{
+  "id": "ep18-rest-vs-graphql",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 18,
+  "title": "How Did GraphQL Begin?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "So GraphQL grew to fill mobile data gaps.",
+    "follow": "Follow for Episode 19"
+  },
+  "caption": "From REST's 2000 birth to GraphQL's 2015 open‑source launch, we explored why mobile bandwidth pressures sparked a new query language. How are you using GraphQL to streamline your apps?",
+  "hashtags": [
+    "#GraphQL",
+    "#REST",
+    "#APIDesign",
+    "#MobileDev",
+    "#WebHistory",
+    "#Coding",
+    "#TechEvolution",
+    "#Facebook"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "Why did GraphQL appear after REST?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. Why did GraphQL appear after REST?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "REST defined in 2000 by Roy Fielding's dissertation.; Smartphones surged by 2010, increasing data demands.; Facebook created GraphQL in 2012.; GraphQL was open‑sourced in 2015.; Mobile networks had limited bandwidth and high latency in early 2010s.",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "In 2000, Roy Fielding defined REST architecture.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "2000 - REST",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "REST worked well for web pages and servers.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "Early Web",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "By 2010, smartphones demanded faster data transfers.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "2010 - Mobile",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "Mobile networks had limited bandwidth and high latency.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "Bandwidth",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "Facebook engineers needed a more efficient API in 2012.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "2012 - FB",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "They created GraphQL to let clients request exact data.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "GraphQL",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "GraphQL lets you ask for nested fields in one call.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "Query",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "In 2015, Facebook open‑sourced GraphQL for everyone.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2015 - Open",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "Developers adopted it to reduce over‑fetching and under‑fetching.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "Adoption",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Now GraphQL coexists with REST, each solving different needs.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "Today",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Define a schema with types and fields",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Schema"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Write a query specifying required data",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Query"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Parse and validate query against schema",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Parse"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Execute resolvers to fetch each field",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Exec"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Combine results into hierarchical JSON response",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Result"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Send response back to client efficiently",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Send"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

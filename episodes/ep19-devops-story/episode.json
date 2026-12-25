@@ -1,0 +1,373 @@
+{
+  "id": "ep19-devops-story",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 19,
+  "title": "How Was DevOps Born?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "Ready to automate your own deployment journey?",
+    "follow": "Follow for Episode 20"
+  },
+  "caption": "From the rigid Waterfall of the 1970s to today's fast feedback loops, DevOps grew through Agile, early CI tools, and container tech. Which step in this evolution excites you most?",
+  "hashtags": [
+    "#DevOps",
+    "#CI",
+    "#CD",
+    "#InfrastructureAsCode",
+    "#Docker",
+    "#Agile",
+    "#Automation",
+    "#TechHistory"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "How did DevOps evolve from Waterfall to modern pipelines?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. How did DevOps evolve from Waterfall to modern pipelines?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "1970s Waterfall model introduced; 2001 Agile Manifesto published; Early 2000s CruiseControl released; 2005 Puppet released; 2009 Chef released; 2009 term DevOps coined; 2010s CI linked to automated deployments; 2013 Docker launched; Mid‑2010s Infrastructure as Code popularized",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "1970s: Teams followed the Waterfall model, strict phases.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1970s - Waterfall",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "2001: The Agile Manifesto introduced iterative development.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "2001 - Agile",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "Early 2000s: Continuous Integration tools like CruiseControl appeared.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "2000s - CI",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "2005: Puppet enabled automated configuration management.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "2005 - Puppet",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "2009: Chef arrived, simplifying server provisioning.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "2009 - Chef",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "2009: The term DevOps was coined at a conference.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "2009 - DevOps",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "2010s: Teams began linking CI to automated deployments.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "2010s - CD",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "2013: Docker launched, popularizing containerized environments.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2013 - Docker",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "Mid‑2010s: Infrastructure as Code treated servers like code.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "2010s - IaC",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Today: DevOps combines culture, automation, and rapid feedback loops.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "Now - DevOps",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Code pushed to repository",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Commit"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Automated tests run",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Test"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Build creates container image",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Build"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Infrastructure as Code provisions environment",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Deploy"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Continuous delivery releases to production",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Release"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Monitoring alerts and feedback loop",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Monitor"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

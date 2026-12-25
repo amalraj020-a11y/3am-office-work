@@ -1,0 +1,14 @@
+{
+  "episode": "ep19-devops-story",
+  "stages": {
+    "assemble": {
+      "status": "done",
+      "updated": "2026-12-26T02:55:11+05:30"
+    },
+    "qa": {
+      "status": "done",
+      "updated": "2026-12-26T02:55:17+05:30",
+      "failed": []
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "qb007-google-search-operators-tamil",
+  "series": "3bharth video",
+  "format": "conversation",
+  "language": "ta",
+  "title": "3 Must‑Use Google Search Operators",
+  "speakers": {
+    "priya": {
+      "name": "Priya",
+      "color": [
+        255,
+        112,
+        166
+      ],
+      "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."
+    },
+    "arun": {
+      "name": "Arun",
+      "color": [
+        88,
+        196,
+        255
+      ],
+      "parler": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up."
+    }
+  },
+  "lines": [
+    {
+      "who": "priya",
+      "say": "நீங்க டெவலப்பர் ஆனா, கோட் தேடலுக்கு இவை 3 ட்ரிக்ஸ் தெரியாமா?",
+      "caption": "நீங்க டெவலப்பர் ஆனா, கோட் தேடலுக்கு இவை 3 ட்ரிக்ஸ் தெரியாமா?",
+      "english": "Are you a developer who hasn't heard these 3 search tricks?",
+      "screen": {
+        "kind": "card",
+        "text": ""
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "ஆமா, ஆனா எப்போவும் சரியான ரெசல்ட் கிடைக்காது.",
+      "caption": "ஆமா, ஆனா எப்போவும் சரியான ரெசல்ட் கிடைக்காது.",
+      "english": "Yeah, but I never get the right results.",
+      "screen": {
+        "kind": "card",
+        "text": ""
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "முதலாவது: சைட்: ஆபரேட்டர். உங்கள் பிடித்த டொமைனில் மட்டும் தேடலாம்.",
+      "caption": "site:stackoverflow.com react hook",
+      "english": "First: site: operator. Search within a specific domain.",
+      "screen": {
+        "kind": "card",
+        "text": "site:stackoverflow.com react hook"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "அப்படியென்ன, இது எப்படி வேலை செய்கிறது?",
+      "caption": "அப்படியென்ன, இது எப்படி வேலை செய்கிறது?",
+      "english": "How does that work?",
+      "screen": {
+        "kind": "card",
+        "text": ""
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "இரண்டாவது: கோட் (க்வோட்ஸ்) ஆபரேட்டர். முழு வாசகத்தை துல்லியமாகப் பிடிக்கும்.",
+      "caption": "\"useEffect cleanup\"",
+      "english": "Second: quotes operator. Matches the exact phrase.",
+      "screen": {
+        "kind": "card",
+        "text": "\"useEffect cleanup\""
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "ஆமா, ஆனால் பல முடிவுகள் வரலாம்?",
+      "caption": "ஆமா, ஆனால் பல முடிவுகள் வரலாம்?",
+      "english": "But won't it return too many results?",
+      "screen": {
+        "kind": "card",
+        "text": ""
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "மூன்றாவது: மைனஸ் ஆபரேட்டர். அன்வாண்டெட் ரிசல்ட்ஸ் நீக்கலாம்.",
+      "caption": "react useEffect -class",
+      "english": "Third: minus operator. Excludes unwanted results.",
+      "screen": {
+        "kind": "card",
+        "text": "react useEffect -class"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "சூப்பர், இவை எல்லாம் எளிதாகப் பயன்படுத்தலாம்!",
+      "caption": "சூப்பர், இவை எல்லாம் எளிதாகப் பயன்படுத்தலாம்!",
+      "english": "Great, these are easy to use!",
+      "screen": {
+        "kind": "card",
+        "text": ""
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "இந்த 3 ஆபரேட்டர்களை சேர்த்து, உங்கள் தேடலை பவர் அப் பண்ணுங்க.",
+      "caption": "இந்த 3 ஆபரேட்டர்களை சேர்த்து, உங்கள் தேடலை பவர் அப் பண்ணுங்க.",
+      "english": "Combine these 3 operators to power‑up your search.",
+      "screen": {
+        "kind": "card",
+        "text": ""
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "இன்னும் பல ட்ரிக்ஸ் தெரிஞ்சுக்க, பின்தொடருங்க!",
+      "caption": "இன்னும் பல ட்ரிக்ஸ் தெரிஞ்சுக்க, பின்தொடருங்க!",
+      "english": "Follow for more tricks!",
+      "screen": {
+        "kind": "follow"
+      },
+      "demo": "screen"
+    }
+  ],
+  "caption": "Google-ல் சைட்:, கோட், மைனஸ் ஆபரேட்டர்கள் பயன்படுத்தி கோட் தேடலை பவர் அப் பண்ணுங்க! உங்களுக்கு வேறு தேடல் ட்ரிக்ஸ் தெரிகிறதா? 🤔💡",
+  "hashtags": [
+    "#multimax",
+    "#tamilcoding",
+    "#google",
+    "#searchtips",
+    "#developers",
+    "#coding",
+    "#tamiltech"
+  ],
+  "claims": [
+    "The site: operator limits Google search results to the specified domain.",
+    "Using double quotes around a phrase returns only results that contain the exact phrase.",
+    "The minus (-) operator excludes results that contain the specified term."
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile",
+    "note": "Facts are checked by a second model from the English gloss; Tamil wording itself is not human-checked."
+  }
+}

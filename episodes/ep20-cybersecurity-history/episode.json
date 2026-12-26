@@ -1,0 +1,372 @@
+{
+  "id": "ep20-cybersecurity-history",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 20,
+  "title": "How Did Cybersecurity Begin?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "Stay curious, and keep your code safe across time!",
+    "follow": "Follow for Episode 21"
+  },
+  "caption": "From the Creeper worm in 1971 to today’s ransomware, cybersecurity has evolved dramatically. Which early security milestone surprised you the most? Share your thoughts!",
+  "hashtags": [
+    "#Cybersecurity",
+    "#History",
+    "#Tech",
+    "#Infosec",
+    "#Coding",
+    "#TimeTravel",
+    "#Learning"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "When did people first start protecting computers from attacks?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. When did people first start protecting computers from attacks?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "1971: Creeper spread across ARPANET.; 1972: Reaper program created to delete Creeper.; 1978: First mass email spam sent.; 1988: Morris worm infected thousands of computers.; Late 1980s: First commercial antivirus programs like McAfee VirusScan released.; Late 1980s: Packet‑filtering firewalls emerged.; 1995: Phishing scams began targeting internet users.; 1998: Snort IDS released as open‑source.; 1989: AIDS Trojan ransomware encrypted files for ransom.",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "In 1971, Creeper spread across ARPANET, showing early self-replication.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1971 - Creeper",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "The following year, Reaper chased Creeper, marking the first antivirus effort.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1972 - Reaper",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "In 1978, the first mass email spam was sent, proving misuse of networks.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "1978 - Spam",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "By 1988, the Morris worm infected thousands, highlighting need for defenses.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "1988 - Morris",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "Late 1980s saw the first commercial antivirus programs, like McAfee VirusScan.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "Late 80s - AV",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "Around the same time, packet‑filtering firewalls emerged to block unwanted traffic.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "Late 80s - FW",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "In 1995, phishing scams began targeting users on early internet services.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "1995 - Phish",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "1998 introduced Snort, the first widely used open‑source IDS.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "1998 - IDS",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "The 1989 AIDS Trojan encrypted files for ransom, the earliest ransomware example.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "1989 - Ransom",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "Today, ransomware, cryptojacking, and supply‑chain attacks dominate the modern threat landscape.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "2020s - Threats",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. Detect anomalies with behavior analytics",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Detect"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Block malicious traffic via next‑gen firewalls",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Block"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Quarantine infected endpoints automatically",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Quarantine"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Patch vulnerabilities continuously across systems",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Patch"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Backup data securely and regularly",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Backup"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "Respond quickly with incident response playbooks",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Respond"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

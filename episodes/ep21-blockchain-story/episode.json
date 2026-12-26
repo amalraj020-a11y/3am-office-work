@@ -1,0 +1,373 @@
+{
+  "id": "ep21-blockchain-story",
+  "series": "CODE THROUGH TIME",
+  "tagline": "Every Technology Has a Story.",
+  "number": 21,
+  "title": "How Was Blockchain Born?",
+  "category": "TYPE B - 3D Animated IT Educational Story",
+  "end_cards": {
+    "closing_line": "And that’s how blocks chain together across time!",
+    "follow": "Follow for Episode 22"
+  },
+  "caption": "From early hash‑linked timestamps to today’s smart‑contract platforms, blockchain evolved dramatically. How do you see this technology shaping the future?",
+  "hashtags": [
+    "#Blockchain",
+    "#Bitcoin",
+    "#Ethereum",
+    "#SmartContracts",
+    "#Crypto",
+    "#TechHistory",
+    "#DeFi",
+    "#Web3"
+  ],
+  "voices": {
+    "dev": {
+      "label": "The Developer",
+      "pitch": 1.0,
+      "tempo": 1.0,
+      "piper_voice": "en_US-ryan-medium",
+      "espeak": "en-us+m3"
+    },
+    "bot": {
+      "label": "The Robotic Companion",
+      "pitch": 1.22,
+      "tempo": 1.04,
+      "piper_voice": "en_US-lessac-medium",
+      "espeak": "en-us+f4"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s03",
+      "title": "The Big Question",
+      "set": "desk",
+      "min_seconds": 5.5,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "typing"
+        },
+        {
+          "t": 2.2,
+          "name": "riser"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s03l1",
+          "who": "dev",
+          "text": "What exactly is a blockchain and how does it work?",
+          "gap_before": 1.0,
+          "caption": true,
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Robotic Companion Appears",
+      "set": "desk",
+      "min_seconds": 10.0,
+      "music": null,
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        },
+        {
+          "t": 0.6,
+          "name": "chime"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s04l1",
+          "who": "dev",
+          "text": "Hey! I have one question. What exactly is a blockchain and how does it work?",
+          "gap_before": 1.2,
+          "caption": true
+        },
+        {
+          "id": "s04l2",
+          "who": "bot",
+          "text": "That's a long story! Do you want to see how it all started?",
+          "gap_before": 0.35,
+          "caption": true
+        },
+        {
+          "id": "s04l3",
+          "who": "dev",
+          "text": "Of course!",
+          "gap_before": 0.25,
+          "caption": true
+        },
+        {
+          "id": "s04l4",
+          "who": "bot",
+          "text": "Then come with me!",
+          "gap_before": 0.25,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Time Travel",
+      "set": "portal",
+      "min_seconds": 6.0,
+      "music": "portal_surge",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "charge"
+        },
+        {
+          "t": 2.0,
+          "name": "portal"
+        },
+        {
+          "t": 4.2,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s05l1",
+          "who": "bot",
+          "text": "Hold on tight! Chrono Core, activate!",
+          "gap_before": 0.4,
+          "caption": true
+        },
+        {
+          "id": "s05l2",
+          "who": "dev",
+          "text": "Whoaaa!",
+          "gap_before": 0.3,
+          "caption": true
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The History of Full Stack Development",
+      "set": "history",
+      "min_seconds": 20.0,
+      "music": "history_pulse",
+      "sfx": [],
+      "facts": "1991 timestamping by Haber and Stornetta; 1998 Wei Dai described B‑Money; 2004 Hal Finney created reusable proof‑of‑work; 2008 Satoshi Nakamoto published Bitcoin whitepaper; 2009 Genesis block created; 2010 Laszlo Hanyecz bought pizza with 10,000 bitcoins; 2013 Nick Szabo’s smart contract ideas; 2015 Ethereum launched; 2017 DeFi apps exploded; 2021 rollups and sidechains improved throughput",
+      "lines": [
+        {
+          "id": "s06l01",
+          "who": "bot",
+          "text": "In 1991, researchers Haber and Stornetta linked document hashes.",
+          "gap_before": 0.3,
+          "caption": true,
+          "era": 0,
+          "label": "1991 - Timestamp",
+          "icon": "card"
+        },
+        {
+          "id": "s06l02",
+          "who": "bot",
+          "text": "In 1998, Wei Dai described a decentralized digital cash system.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 1,
+          "label": "1998 - B-Money",
+          "icon": "card"
+        },
+        {
+          "id": "s06l03",
+          "who": "bot",
+          "text": "In 2004, Hal Finney created reusable proof‑of‑work timestamps.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 2,
+          "label": "2004 - RPOW",
+          "icon": "card"
+        },
+        {
+          "id": "s06l04",
+          "who": "bot",
+          "text": "In 2008, Satoshi Nakamoto published the Bitcoin whitepaper introducing hash chains.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 3,
+          "label": "2008 - Bitcoin",
+          "icon": "card"
+        },
+        {
+          "id": "s06l05",
+          "who": "bot",
+          "text": "In 2009, the first Bitcoin block anchored the chain with a hash.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 4,
+          "label": "2009 - Genesis",
+          "icon": "card"
+        },
+        {
+          "id": "s06l06",
+          "who": "bot",
+          "text": "In 2010, Laszlo Hanyecz bought pizza using 10,000 bitcoins.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 5,
+          "label": "2010 - Pizza",
+          "icon": "card"
+        },
+        {
+          "id": "s06l07",
+          "who": "bot",
+          "text": "In 2013, Nick Szabo’s smart contract ideas inspired blockchain platforms.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 6,
+          "label": "2013 - Szabo",
+          "icon": "card"
+        },
+        {
+          "id": "s06l08",
+          "who": "bot",
+          "text": "In 2015, Ethereum launched, enabling programmable smart contracts on-chain.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 7,
+          "label": "2015 - Ethereum",
+          "icon": "card"
+        },
+        {
+          "id": "s06l09",
+          "who": "bot",
+          "text": "In 2017, decentralized finance apps exploded using Ethereum’s contracts.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 8,
+          "label": "2017 - DeFi",
+          "icon": "card"
+        },
+        {
+          "id": "s06l10",
+          "who": "bot",
+          "text": "In 2021, rollups and sidechains improved blockchain throughput dramatically.",
+          "gap_before": 0.25,
+          "caption": true,
+          "era": 9,
+          "label": "2021 - Scaling",
+          "icon": "card"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Modern Full Stack",
+      "set": "stack",
+      "min_seconds": 10.0,
+      "music": "stack_build",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "whoosh"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s07l1",
+          "who": "bot",
+          "text": "Back home. User signs transaction with private key",
+          "gap_before": 0.4,
+          "caption": true,
+          "node": 0,
+          "label": "Sign"
+        },
+        {
+          "id": "s07l2",
+          "who": "bot",
+          "text": "Transaction propagates across peer‑to‑peer network",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 1,
+          "label": "Propagate"
+        },
+        {
+          "id": "s07l3",
+          "who": "bot",
+          "text": "Validators group transactions into a new block",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 2,
+          "label": "Block"
+        },
+        {
+          "id": "s07l4",
+          "who": "bot",
+          "text": "Consensus algorithm selects block via proof‑of‑work",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 3,
+          "label": "Consensus"
+        },
+        {
+          "id": "s07l5",
+          "who": "bot",
+          "text": "Block’s hash links to previous block",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 4,
+          "label": "Link"
+        },
+        {
+          "id": "s07l6",
+          "who": "bot",
+          "text": "All nodes update immutable ledger state",
+          "gap_before": 0.2,
+          "caption": true,
+          "node": 5,
+          "label": "Update"
+        }
+      ],
+      "generic": true
+    },
+    {
+      "id": "s08",
+      "title": "Ending",
+      "set": "desk",
+      "min_seconds": 9.0,
+      "music": "outro_lift",
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "whoosh"
+        },
+        {
+          "t": 5.0,
+          "name": "hit"
+        }
+      ],
+      "lines": [
+        {
+          "id": "s08l1",
+          "who": "dev",
+          "text": "Ohh! I get it now!",
+          "gap_before": 0.8,
+          "caption": true
+        },
+        {
+          "id": "s08l2",
+          "who": "bot",
+          "text": "Follow for the next episode!",
+          "gap_before": 2.6,
+          "caption": true
+        }
+      ]
+    }
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile"
+  }
+}

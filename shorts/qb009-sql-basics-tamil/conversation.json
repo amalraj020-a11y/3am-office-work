@@ -1,0 +1,155 @@
+{
+  "id": "qb009-sql-basics-tamil",
+  "series": "3bharth video",
+  "format": "conversation",
+  "language": "ta",
+  "title": "3 Essential SQL Clauses",
+  "speakers": {
+    "priya": {
+      "name": "Priya",
+      "color": [
+        255,
+        112,
+        166
+      ],
+      "parler": "Jaya speaks in a friendly, expressive and slightly fast tone with a moderate pitch. Very clear audio, the voice sounds close up."
+    },
+    "arun": {
+      "name": "Arun",
+      "color": [
+        88,
+        196,
+        255
+      ],
+      "parler": "Harish speaks in a friendly, expressive and animated tone at a moderate speed with a moderate pitch. Very clear audio, the voice sounds close up."
+    }
+  },
+  "lines": [
+    {
+      "who": "priya",
+      "say": "நீங்கள் எஸ்க்யூஎல் கற்றுக்கொள்ளத் தொடங்கியவரா? இந்த மூன்று கிளாஸ்கள் இல்லாமல் வேலைக்கு போக முடியாது!",
+      "caption": "நீங்கள் SQL கற்றுக்கொள்ளத் தொடங்கியவரா? இந்த 3 கிளாஸ்கள் இல்லாமல் வேலைக்கு போக முடியாது!",
+      "english": "Are you just starting to learn SQL? You can't get a job without these 3 clauses!",
+      "screen": {
+        "kind": "card",
+        "text": "SQL Basics"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "ஆமா, நான் எப்போதும் செலெக்ட் ஃரோம் டேபிள்; மட்டும் தான் எழுதுவேன், முடிவுகள் குழப்பமாக இருக்குது.",
+      "caption": "ஆமா, நான் எப்போதும் SELECT * FROM table; மட்டும் தான் எழுதுவேன், முடிவுகள் குழப்பமாக இருக்குது.",
+      "english": "I always just write SELECT * FROM table; and the results are messy.",
+      "screen": {
+        "kind": "card",
+        "text": "Problem"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "முதலில் வெர் க்ளாஸ், நிபந்தனை வைத்து தரவை வடிகட்டலாம்.",
+      "caption": "முதலில் WHERE clause, நிபந்தனை வைத்து தரவை வடிகட்டலாம்.",
+      "english": "First, the WHERE clause lets you filter rows with a condition.",
+      "screen": {
+        "kind": "code",
+        "file": "query.sql",
+        "lines": [
+          "SELECT name, age FROM users WHERE age > 25;"
+        ],
+        "highlight": [
+          0
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "அப்படியென்றால், பல நிபந்தனைகள் எப்படி சேர்ப்பது?",
+      "caption": "அப்படியென்றால், பல நிபந்தனைகள் எப்படி சேர்ப்பது?",
+      "english": "So, how do I combine multiple conditions?",
+      "screen": {
+        "kind": "card",
+        "text": "Question"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "குரூப் பை க்ளாஸ், ஒரே மதிப்பை அடிப்படையாகக் கொண்டு தொகுக்கலாம்.",
+      "caption": "GROUP BY clause, ஒரே மதிப்பை அடிப்படையாகக் கொண்டு தொகுக்கலாம்.",
+      "english": "The GROUP BY clause groups rows that share the same value.",
+      "screen": {
+        "kind": "code",
+        "file": "query.sql",
+        "lines": [
+          "SELECT department, COUNT(*) FROM employees GROUP BY department;"
+        ],
+        "highlight": [
+          0
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "அதன் பின் கௌண்ட்() அல்லது சம்() பயன்படுத்தலாமா?",
+      "caption": "அதன் பின் COUNT() அல்லது SUM() பயன்படுத்தலாமா?",
+      "english": "Can I use COUNT() or SUM() after that?",
+      "screen": {
+        "kind": "card",
+        "text": "Follow‑up"
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "priya",
+      "say": "ஆர்டர் பை க்ளாஸ், முடிவுகளை ஏறுவரிசை அல்லது இறங்குவரிசை வரிசைப்படுத்தலாம்.",
+      "caption": "ORDER BY clause, முடிவுகளை ஏறுவரிசை அல்லது இறங்குவரிசை வரிசைப்படுத்தலாம்.",
+      "english": "The ORDER BY clause sorts results ascending or descending.",
+      "screen": {
+        "kind": "code",
+        "file": "query.sql",
+        "lines": [
+          "SELECT name, salary FROM staff ORDER BY salary DESC;"
+        ],
+        "highlight": [
+          0
+        ]
+      },
+      "demo": "screen"
+    },
+    {
+      "who": "arun",
+      "say": "இப்போ இந்த மூன்று கிளாஸ்களைப் பயன்படுத்தி, உங்கள் எஸ்க்யூஎல் க்வெரி-கள் சுத்தமாகும்! ஃபாலோ பண்ணுங்க!",
+      "caption": "இப்போ இந்த 3 கிளாஸ்களைப் பயன்படுத்தி, உங்கள் SQL query-கள் சுத்தமாகும்! Follow பண்ணுங்க!",
+      "english": "Now use these 3 clauses and your SQL queries will be clean! Follow us!",
+      "screen": {
+        "kind": "follow"
+      },
+      "demo": "screen"
+    }
+  ],
+  "caption": "SQL இல் WHERE, GROUP BY, ORDER BY எப்படி பயன்படுத்துவது தெரியுமா? 🚀💡 #multimax #tamilcoding #sql #codingtips #learnsql",
+  "hashtags": [
+    "#multimax",
+    "#tamilcoding",
+    "#sql",
+    "#codingtips",
+    "#learnsql"
+  ],
+  "claims": [
+    "WHERE clause filters rows based on a condition.",
+    "GROUP BY clause groups rows that have the same values in specified columns.",
+    "ORDER BY clause sorts the result set in ascending or descending order."
+  ],
+  "approved_for_publish": true,
+  "review_notes": {
+    "fact_check_verdict": "pass",
+    "issues": [],
+    "generated_by": "llama-3.3-70b-versatile",
+    "verified_by": "llama-3.3-70b-versatile",
+    "note": "Facts are checked by a second model from the English gloss; Tamil wording itself is not human-checked."
+  }
+}

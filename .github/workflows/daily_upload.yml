@@ -1,0 +1,119 @@
+name: 3.45 work - daily AI tools & dev tips Shorts (YouTube 3:45 AM and 3:45 PM IST)
+
+# Generates a 9:16 motion-card Short styled from the 5 saved reference Shorts
+# (warm editorial canvas, dark emphasis beats, sans + italic serif accents, word-by-word captions)
+# and schedules it on YouTube as private + publishAt for the next free 03:45 or 15:45 IST slot.
+# Reuses existing repo secrets: GROQ_API_KEY, YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
+
+on:
+  schedule:
+    # Build ~1h early (GitHub cron can start late). upload_youtube.py latches each slot in 3.45-work/state/.
+    - cron: "45 20 * * *"   # 02:15 IST -> prepares the 03:45 IST Short
+    - cron: "30 21 * * *"   # 03:00 IST -> backup
+    - cron: "45 8 * * *"    # 14:15 IST -> prepares the 15:45 IST Short
+    - cron: "30 9 * * *"    # 15:00 IST -> backup
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "make = generate+render+schedule, test = generate+render only (no upload), upload = upload latest"
+        type: choice
+        options: [make, test, upload]
+        default: make
+      topic:
+        description: "Optional custom topic override (blank = next from 3.45-work/config/topics_queue.json)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: work-345-daily
+  cancel-in-progress: false
+
+env:
+  WORK_DIR: ${{ github.workspace }}/3.45-work
+  OUT_DIR: ${{ github.workspace }}/out_345
+
+jobs:
+  build_and_upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-inter fonts-dejavu-core fonts-liberation
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install requests pillow edge-tts google-api-python-client google-auth-oauthlib
+
+      - name: Check if next 03:45 / 15:45 IST slot already has a video
+        id: slot
+        run: |
+          NEEDED=$(python3 3.45-work/scripts/upload_youtube.py --check-slot)
+          echo "needed=$NEEDED" >> "$GITHUB_OUTPUT"
+          echo "Slot needed: $NEEDED"
+
+      - name: Generate script (Groq LLM)
+        id: script
+        if: (github.event_name == 'workflow_dispatch') || (steps.slot.outputs.needed == 'yes')
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          mkdir -p "$OUT_DIR"
+          python3 3.45-work/scripts/generate_script.py \
+            --topic "${{ inputs.topic }}" \
+            --out "$OUT_DIR/script.json"
+          ID=$(python3 -c "import json; print(json.load(open('$OUT_DIR/script.json'))['id'])")
+          echo "video_id=$ID" >> "$GITHUB_OUTPUT"
+
+      - name: Render 1080x1920 Short (style blueprint + synced captions)
+        if: steps.script.outputs.video_id != ''
+        run: |
+          python3 3.45-work/scripts/render_short.py \
+            --script "$OUT_DIR/script.json" \
+            --style "3.45-work/config/style_blueprint.json" \
+            --out "$OUT_DIR/final.mp4"
+
+      - name: Save rendered video as GitHub Release
+        if: steps.script.outputs.video_id != '' && inputs.action != 'test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="w345-${{ steps.script.outputs.video_id }}"
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" "$OUT_DIR/final.mp4" "$OUT_DIR/script.json" \
+            --title "$TAG" \
+            --notes "3.45 work render $(date -u +%FT%TZ)" \
+            --prerelease
+
+      - name: Schedule upload on YouTube (03:45 / 15:45 IST)
+        if: steps.script.outputs.video_id != '' && inputs.action != 'test'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python3 3.45-work/scripts/upload_youtube.py \
+            --video "$OUT_DIR/final.mp4" \
+            --script "$OUT_DIR/script.json"
+
+      - name: Commit updated state and topic queue
+        if: always() && steps.script.outputs.video_id != '' && inputs.action != 'test'
+        run: |
+          git config user.name "Raj-max-pixal"
+          git config user.email "256284238+Raj-max-pixal@users.noreply.github.com"
+          git add 3.45-work/state 3.45-work/config/topics_queue.json
+          git diff --cached --quiet && exit 0
+          git commit -m "3.45 work state ${{ steps.script.outputs.video_id }} [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || true

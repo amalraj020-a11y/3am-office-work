@@ -1,1 +1,36 @@
-
+{
+  "name": "3.45-work editorial shorts",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "min_seconds": 22, "max_seconds": 45 },
+  "slots_ist": ["03:45", "15:45"],
+  "palette": {
+    "light_bg": "#F7F4F0",
+    "light_card": "#FFFFFF",
+    "light_text": "#18181B",
+    "accent": "#E86A4A",
+    "dark_bg": "#120D1F",
+    "dark_card": "#1E1633",
+    "dark_text": "#F4F2F8",
+    "muted": "#6B7280",
+    "pill_bg": "#FEECE7",
+    "pill_text": "#C24124"
+  },
+  "typography": {
+    "sans": "DejaVuSans-Bold.ttf",
+    "serif_italic": "LiberationSerif-BoldItalic.ttf",
+    "mono": "DejaVuSansMono.ttf"
+  },
+  "structure": [
+    { "beat": "hook", "theme": "light", "seconds": 4 },
+    { "beat": "points", "theme": "light_alt_dark", "seconds": 24 },
+    { "beat": "cta", "theme": "light", "seconds": 4 }
+  ],
+  "skills_reference": [
+    "remotion-best-practices",
+    "video-shotcraft",
+    "motionmaxxing",
+    "ffmpeg",
+    "earshot",
+    "faster-whisper",
+    "openverse"
+  ]
+}

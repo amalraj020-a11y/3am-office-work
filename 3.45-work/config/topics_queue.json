@@ -1,0 +1,11 @@
+{
+  "used": [],
+  "topics": [
+    { "slug": "ai-coding-agents", "tag": "AI LAUNCH", "brief": "3 ways AI coding agents speed up daily debugging and PR reviews" },
+    { "slug": "shot-recipe-motion", "tag": "DEV TIP", "brief": "Stop prompting 'make it cinematic' - use named motion shot recipes" },
+    { "slug": "ffmpeg-one-liners", "tag": "DEV TIP", "brief": "3 FFmpeg one-liners every creator and developer should save" },
+    { "slug": "openverse-cc0-media", "tag": "AI TOOLS", "brief": "How to grab free CC0 music and images with Openverse in seconds" },
+    { "slug": "faster-whisper-captions", "tag": "AI TOOLS", "brief": "Generate accurate video captions 4x faster with faster-whisper" },
+    { "slug": "git-worktree-trick", "tag": "DEV TIP", "brief": "Use git worktree to work on two branches without stashing" }
+  ]
+}

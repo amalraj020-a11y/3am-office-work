@@ -3,7 +3,8 @@
     "ai-coding-agents",
     "shot-recipe-motion",
     "ffmpeg-one-liners",
-    "openverse-cc0-media"
+    "openverse-cc0-media",
+    "faster-whisper-captions"
   ],
   "topics": [
     {

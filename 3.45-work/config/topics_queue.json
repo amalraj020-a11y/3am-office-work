@@ -4,7 +4,8 @@
     "shot-recipe-motion",
     "ffmpeg-one-liners",
     "openverse-cc0-media",
-    "faster-whisper-captions"
+    "faster-whisper-captions",
+    "git-worktree-trick"
   ],
   "topics": [
     {
